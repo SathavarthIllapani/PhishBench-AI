@@ -1,0 +1,355 @@
+{
+  "dataset": "Synthetic demonstration",
+  "synthetic": true,
+  "seed": 42,
+  "fingerprint": "bb3a8abbd978d65de1c9e90f46758599a0c42e678a939f6a03d73642e99e7c59",
+  "split": "source",
+  "split_detail": "Source held out: Collection C",
+  "features": 8,
+  "dropped_empty_features": [],
+  "audit": {
+    "rows": 3600,
+    "phishing": 712,
+    "legitimate": 2888,
+    "phishing_rate": 0.19778,
+    "by_source": {
+      "Collection A": {
+        "rows": 1734,
+        "phishing": 172,
+        "legitimate": 1562,
+        "phishing_rate": 0.09919
+      },
+      "Collection B": {
+        "rows": 1204,
+        "phishing": 286,
+        "legitimate": 918,
+        "phishing_rate": 0.23754
+      },
+      "Collection C": {
+        "rows": 662,
+        "phishing": 254,
+        "legitimate": 408,
+        "phishing_rate": 0.38369
+      }
+    }
+  },
+  "train": {
+    "rows": 2938,
+    "phishing": 458,
+    "legitimate": 2480,
+    "phishing_rate": 0.15589,
+    "by_source": {
+      "Collection A": {
+        "rows": 1734,
+        "phishing": 172,
+        "legitimate": 1562,
+        "phishing_rate": 0.09919
+      },
+      "Collection B": {
+        "rows": 1204,
+        "phishing": 286,
+        "legitimate": 918,
+        "phishing_rate": 0.23754
+      }
+    }
+  },
+  "test": {
+    "rows": 662,
+    "phishing": 254,
+    "legitimate": 408,
+    "phishing_rate": 0.38369,
+    "by_source": {
+      "Collection C": {
+        "rows": 662,
+        "phishing": 254,
+        "legitimate": 408,
+        "phishing_rate": 0.38369
+      }
+    }
+  },
+  "discarded_rows": 0,
+  "duplicate_feature_rows": 0,
+  "warnings": [
+    "Results use a fixed 0.5 decision threshold; no tuning on held-out data.",
+    "Review numeric columns for provenance, identifiers and label leakage before research use.",
+    "Artificial demo only; measured scores are not real phishing detection evidence."
+  ],
+  "models": [
+    {
+      "name": "Logistic regression \u00b7 baseline",
+      "f1": 0.50829,
+      "precision": 0.85185,
+      "recall": 0.3622,
+      "false_positive_rate": 0.03922,
+      "balanced_accuracy": 0.66149,
+      "pr_auc": 0.77012,
+      "roc_auc": 0.83589,
+      "confusion": {
+        "tn": 392,
+        "fp": 16,
+        "fn": 162,
+        "tp": 92
+      },
+      "source_metrics": {
+        "Collection C": {
+          "rows": 662,
+          "f1": 0.50829,
+          "precision": 0.85185,
+          "recall": 0.3622,
+          "false_positive_rate": 0.03922,
+          "balanced_accuracy": 0.66149,
+          "pr_auc": 0.77012,
+          "roc_auc": 0.83589,
+          "confusion": {
+            "tn": 392,
+            "fp": 16,
+            "fn": 162,
+            "tp": 92
+          }
+        }
+      },
+      "importance": [
+        {
+          "feature": "measurement_1",
+          "weight": 0.83304
+        },
+        {
+          "feature": "measurement_3",
+          "weight": 0.76731
+        },
+        {
+          "feature": "measurement_2",
+          "weight": 0.72422
+        },
+        {
+          "feature": "measurement_6",
+          "weight": 0.54872
+        },
+        {
+          "feature": "measurement_4",
+          "weight": 0.29976
+        },
+        {
+          "feature": "measurement_7",
+          "weight": 0.05621
+        },
+        {
+          "feature": "measurement_8",
+          "weight": 0.03478
+        },
+        {
+          "feature": "measurement_5",
+          "weight": 0.03347
+        }
+      ],
+      "importance_type": "Absolute standardized coefficient"
+    },
+    {
+      "name": "Random forest \u00b7 baseline",
+      "f1": 0.3839,
+      "precision": 0.89855,
+      "recall": 0.24409,
+      "false_positive_rate": 0.01716,
+      "balanced_accuracy": 0.61347,
+      "pr_auc": 0.71494,
+      "roc_auc": 0.79389,
+      "confusion": {
+        "tn": 401,
+        "fp": 7,
+        "fn": 192,
+        "tp": 62
+      },
+      "source_metrics": {
+        "Collection C": {
+          "rows": 662,
+          "f1": 0.3839,
+          "precision": 0.89855,
+          "recall": 0.24409,
+          "false_positive_rate": 0.01716,
+          "balanced_accuracy": 0.61347,
+          "pr_auc": 0.71494,
+          "roc_auc": 0.79389,
+          "confusion": {
+            "tn": 401,
+            "fp": 7,
+            "fn": 192,
+            "tp": 62
+          }
+        }
+      },
+      "importance": [
+        {
+          "feature": "measurement_1",
+          "weight": 0.18333
+        },
+        {
+          "feature": "measurement_3",
+          "weight": 0.17844
+        },
+        {
+          "feature": "measurement_2",
+          "weight": 0.17251
+        },
+        {
+          "feature": "measurement_6",
+          "weight": 0.13174
+        },
+        {
+          "feature": "measurement_7",
+          "weight": 0.09353
+        },
+        {
+          "feature": "measurement_4",
+          "weight": 0.08986
+        },
+        {
+          "feature": "measurement_5",
+          "weight": 0.08307
+        },
+        {
+          "feature": "measurement_8",
+          "weight": 0.06752
+        }
+      ],
+      "importance_type": "Impurity-based importance"
+    },
+    {
+      "name": "Logistic regression \u00b7 weighted",
+      "f1": 0.7029,
+      "precision": 0.65101,
+      "recall": 0.76378,
+      "false_positive_rate": 0.2549,
+      "balanced_accuracy": 0.75444,
+      "pr_auc": 0.77246,
+      "roc_auc": 0.83688,
+      "confusion": {
+        "tn": 304,
+        "fp": 104,
+        "fn": 60,
+        "tp": 194
+      },
+      "source_metrics": {
+        "Collection C": {
+          "rows": 662,
+          "f1": 0.7029,
+          "precision": 0.65101,
+          "recall": 0.76378,
+          "false_positive_rate": 0.2549,
+          "balanced_accuracy": 0.75444,
+          "pr_auc": 0.77246,
+          "roc_auc": 0.83688,
+          "confusion": {
+            "tn": 304,
+            "fp": 104,
+            "fn": 60,
+            "tp": 194
+          }
+        }
+      },
+      "importance": [
+        {
+          "feature": "measurement_1",
+          "weight": 0.89958
+        },
+        {
+          "feature": "measurement_3",
+          "weight": 0.79203
+        },
+        {
+          "feature": "measurement_2",
+          "weight": 0.70599
+        },
+        {
+          "feature": "measurement_6",
+          "weight": 0.53662
+        },
+        {
+          "feature": "measurement_4",
+          "weight": 0.29414
+        },
+        {
+          "feature": "measurement_5",
+          "weight": 0.02879
+        },
+        {
+          "feature": "measurement_7",
+          "weight": 0.02767
+        },
+        {
+          "feature": "measurement_8",
+          "weight": 0.02195
+        }
+      ],
+      "importance_type": "Absolute standardized coefficient"
+    },
+    {
+      "name": "Random forest \u00b7 weighted",
+      "f1": 0.49046,
+      "precision": 0.79646,
+      "recall": 0.35433,
+      "false_positive_rate": 0.05637,
+      "balanced_accuracy": 0.64898,
+      "pr_auc": 0.71307,
+      "roc_auc": 0.79133,
+      "confusion": {
+        "tn": 385,
+        "fp": 23,
+        "fn": 164,
+        "tp": 90
+      },
+      "source_metrics": {
+        "Collection C": {
+          "rows": 662,
+          "f1": 0.49046,
+          "precision": 0.79646,
+          "recall": 0.35433,
+          "false_positive_rate": 0.05637,
+          "balanced_accuracy": 0.64898,
+          "pr_auc": 0.71307,
+          "roc_auc": 0.79133,
+          "confusion": {
+            "tn": 385,
+            "fp": 23,
+            "fn": 164,
+            "tp": 90
+          }
+        }
+      },
+      "importance": [
+        {
+          "feature": "measurement_1",
+          "weight": 0.20378
+        },
+        {
+          "feature": "measurement_3",
+          "weight": 0.19793
+        },
+        {
+          "feature": "measurement_2",
+          "weight": 0.15751
+        },
+        {
+          "feature": "measurement_6",
+          "weight": 0.1313
+        },
+        {
+          "feature": "measurement_4",
+          "weight": 0.08734
+        },
+        {
+          "feature": "measurement_7",
+          "weight": 0.0763
+        },
+        {
+          "feature": "measurement_5",
+          "weight": 0.07425
+        },
+        {
+          "feature": "measurement_8",
+          "weight": 0.07158
+        }
+      ],
+      "importance_type": "Impurity-based importance"
+    }
+  ]
+}

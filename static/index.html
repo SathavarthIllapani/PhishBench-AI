@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishBench AI</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">PB</div><div><strong>PhishBench AI</strong><small>Research workspace</small></div></div><span class="status">Offline benchmark</span></header>
+<main>
+  <div class="intro"><div><p class="eyebrow">DATASET ROBUSTNESS</p><h1>How bias changes detection.</h1><p>Compare phishing classifiers on the same held-out data. Measure the trade-off between missed detections and false alarms.</p></div><button id="export" class="secondary" disabled>Export JSON</button></div>
+  <div class="layout">
+    <aside>
+      <h2>Experiment settings</h2>
+      <form id="form">
+        <label>Dataset<select id="dataset"><option value="demo">Synthetic demonstration</option><option value="upload">Import feature CSV</option></select></label>
+        <div id="upload" hidden>
+          <label>CSV file<input type="file" id="file" accept=".csv,text/csv"></label>
+          <label>Label column<input id="label" value="label"></label>
+          <label>Phishing label value<input id="positive" value="1"></label>
+          <p class="muted small">Use numeric features and a binary label. For PhiUSIIL, the phishing label is 0.</p>
+        </div>
+        <label>Evaluation split<select id="split"><option value="source">Unseen source</option><option value="group">Unseen group or domain</option><option value="random">Stratified random</option><option value="auto">Automatic</option></select></label>
+        <label id="holdLabel">Held-out source (optional)<input id="holdout" placeholder="Automatic: smallest source"></label>
+        <label>Random seed<input id="seed" value="42" type="number" min="0" max="4294967295" required></label>
+        <button class="primary" id="run" type="submit">Run benchmark</button>
+        <p id="error" role="alert" class="error"></p>
+      </form>
+      <div class="note"><strong>Research protocol</strong><p>Train on the training partition only. Evaluate the same holdout with and without class weighting. No live URLs are opened.</p></div>
+    </aside>
+    <section class="content" aria-live="polite">
+      <div class="banner" id="banner">Loading demonstration results…</div>
+      <div class="metrics" id="summary"></div>
+      <div class="panel"><div class="panel-head"><div><h2>Class distribution</h2><p class="muted">Phishing share in each partition</p></div><div class="legend"><i></i> Phishing <i class="neutral"></i> Legitimate</div></div><div id="distribution"></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Model comparison</h2><p class="muted">Fixed decision threshold: 0.5 · same held-out test set</p></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Model</th><th>F1</th><th>Recall</th><th>False positive rate</th><th>PR-AUC (AP)</th><th>ROC-AUC</th></tr></thead><tbody id="models"></tbody></table></div></div>
+      <div class="panel"><h2>Recall versus false alarms</h2><div class="legend"><i></i> Recall <i class="risk"></i> False positive rate</div><div id="bars"></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Confusion matrix</h2><p class="muted">Actual versus predicted classes</p></div><select id="modelSelect" aria-label="Select model for detail"></select></div><div id="matrix"></div></div>
+      <div class="panel"><h2>Model feature importance</h2><p id="importanceType" class="muted"></p><div id="importance"></div><p class="muted small">Association, not causal explanation. Importance values are not comparable across model types.</p></div>
+      <div class="panel"><h2>Results by source</h2><div class="table-scroll"><table><thead><tr><th>Held-out source</th><th>Records</th><th>F1</th><th>Recall</th><th>False positive rate</th></tr></thead><tbody id="sourceRows"></tbody></table></div></div>
+      <div class="panel"><h2>Experiment limitations</h2><ul id="warnings"></ul><p class="muted small" id="fingerprint"></p></div>
+    </section>
+  </div>
+</main>
+<footer>PhishBench AI · v0.1.0 · Defensive dataset evaluation prototype</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

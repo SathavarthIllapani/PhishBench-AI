@@ -1,0 +1,11 @@
+Prototype validation
+Python 3.12.16
+NumPy 2.3.5
+pandas 2.2.3
+scikit-learn 1.8.0
+FastAPI 0.141.1
+Uvicorn 0.52.1
+8/8 unit tests passed.
+JavaScript syntax validated.
+FastAPI route and CSV import smoke tests passed including invalid CSV rejection.
+Real dataset not tested; demo is synthetic. Browser visual rendering not verified.
