@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishBench · Who gets a false alarm?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142f38;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:26px 24px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d3ce;padding-bottom:16px}header strong{font-size:20px}small,.tag{color:#48616a;font-size:13px}.tag{font-weight:750;letter-spacing:1.3px;text-transform:uppercase}
+h1{font:normal clamp(36px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:26px 0 12px}h2{font-size:21px;margin:0}p{margin:8px 0 14px}select,button{font:inherit;border:1px solid #afbfbc;padding:8px 12px;background:white;border-radius:8px;color:inherit;max-width:100%;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 22px}.panel,article{border-radius:14px;background:white;padding:20px;border:1px solid #d4deda}
+article{border-top:5px solid var(--c)}article:first-child{--c:#00736c}article:last-child{--c:#b34925}
+.big{font-size:32px;font-weight:740;color:var(--c)}.panel{background:#143644;color:#fff;padding:24px}.panel small,.panel .tag{color:#bcd6db}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:14px 0}input{width:100%;accent-color:#66d7c6;cursor:pointer}output{float:right;font-weight:bold;color:#80e8d1}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid #50707b;padding:15px 0}.numbers strong{display:block;font-size:28px}
+.bar{height:15px;display:flex;background:#e8a071;border-radius:4px;overflow:hidden;margin:6px 0 12px}.bar div{background:#5fd0bd}
+details{padding:15px 0;border-bottom:1px solid #cbd7d1}summary{font-weight:bold;cursor:pointer}a{color:#006963}
+footer{margin-top:18px}label{display:block}b{font-weight:700}.panel button{background:transparent;color:#fff;border-color:#82a1ab;font-size:14px}
+@media(max-width:650px){main{padding:18px 14px}.grid,.controls{grid-template-columns:1fr;gap:12px}.numbers{grid-template-columns:1fr 1fr}.panel,article{padding:16px}.big{font-size:27px}}
+</style>
+<main>
+<header><strong>PhishBench <span style="color:#00736c">/</span> Bias Lab</strong><span class="tag">Offline research demo · PhiUSIIL</span></header>
+<h1>Who gets a false alarm?</h1>
+<p>Two groups can have almost identical F1 scores while legitimate sites face very different odds of being flagged. Pick a detector to compare the same test records.</p>
+<div class="row"><span class="tag">01 &nbsp; Observed results · 19 address features</span><select aria-label="Detector" id="model"></select></div>
+<div class="grid" id="cards"></div>
+<section class="panel">
+<div class="row"><span class="tag">02 &nbsp; What if the traffic changed?</span><button id="reset">Reset scenario</button></div>
+<h2>Imagine 10,000 visits</h2>
+<p>Move the sliders to change who visits. The detector stays fixed. These are illustrative estimates.</p>
+<div class="controls">
+<label>Phishing share <output id="po"></output><input id="prevalence" type="range" min="0.1" max="99.9" step=".1" value="1"></label>
+<label>Unfamiliar measurements <output id="uo"></output><input id="mix" type="range" min="0" max="100" value="50"></label>
+</div>
+<div class="numbers" aria-live="polite" id="numbers"></div>
+<div class="row"><span style="color:#80e8d1">Correct alerts</span><span style="color:#ffc89e">False alarms</span></div>
+<div class="bar"><div id="good"></div></div>
+<div id="explain"></div>
+<small>Rounded expected counts. The unfamiliar share applies equally to phishing and legitimate visits. We hold each group’s detection and false-alarm rates constant.</small>
+</section>
+<details open><summary>Why the distinction matters</summary>
+<p id="context"></p>
+<p>“Familiar” means a training record had exactly the same 19 numeric measurements. It does not mean the same website appeared in both sets. “Unfamiliar” means no such match. Neither group shares exact domains with training.</p>
+</details>
+<details><summary>Method, limitations and reproducibility</summary>
+<p>PhiUSIIL, duplicate-aware split, seed 42, decision threshold 0.5. Grouping used the original 47 features before training the address-only models. This exploratory breakdown was added after seeing the overlap. The groups differ in more than measurement familiarity.</p>
+<p>F1 balances precision and recall. The false-alarm rate divides false alarms by legitimate records. The scenario mixes the two observed within-class rates using the slider weights, then multiplies by the hypothetical class totals. It does not retrain a model or forecast deployment.</p>
+<p>Run <code>python build_demo.py</code> from the project root to rebuild from <code>results/shortcuts.json</code>. Only aggregate counts are embedded. No addresses are opened.</p>
+<p>Research context · <a href="https://arxiv.org/abs/2401.08363">Kulkarni, Balachandran, Divakaran and Das (2024)</a> · <a href="https://archive.ics.uci.edu/dataset/967/">UCI dataset</a> · <a href="https://github.com/SathavarthIllapani/PhishBench-AI">Project</a></p>
+</details>
+<footer><small>Sathavarth Illapani · Independent research prototype · No institutional affiliation or endorsement implied.</small></footer>
+</main>
+<script>
+const data={"Logistic regression \u00b7 baseline": {"matched": {"tp": 13378, "fn": 104, "fp": 1, "tn": 33462}, "unmatched": {"tp": 11133, "fn": 109, "fp": 9, "tn": 293}}, "Random forest \u00b7 baseline": {"matched": {"tp": 13391, "fn": 91, "fp": 5, "tn": 33458}, "unmatched": {"tp": 11188, "fn": 54, "fp": 26, "tn": 276}}, "Logistic regression \u00b7 weighted": {"matched": {"tp": 13378, "fn": 104, "fp": 2, "tn": 33461}, "unmatched": {"tp": 11141, "fn": 101, "fp": 10, "tn": 292}}, "Random forest \u00b7 weighted": {"matched": {"tp": 13391, "fn": 91, "fp": 5, "tn": 33458}, "unmatched": {"tp": 11194, "fn": 48, "fp": 37, "tn": 265}}}, $=id=>document.getElementById(id), fmt=x=>Math.round(x).toLocaleString('en-US'), pct=x=>(100*x).toFixed(3)+'%';
+for(const name of Object.keys(data)) $('model').add(new Option(name,name));
+$('model').value='Random forest · baseline';
+function update(){
+ const {matched:a,unmatched:b}=data[$('model').value];
+ $('cards').innerHTML=[a,b].map(({tp,fn,fp,tn},i)=>
+ '<article><h2>'+(i?'Unfamiliar':'Familiar')+' measurements</h2><div class="row"><div><small>Phishing F1</small><div class="big">'+pct(2*tp/(2*tp+fp+fn))+'</div></div><div><small>False-alarm rate</small><div class="big">'+pct(fp/(fp+tn))+'</div></div></div><b>'+fmt(fp)+' of '+fmt(fp+tn)+'</b> legitimate records flagged<br><small>'+fmt(fn)+' of '+fmt(tp+fn)+' phishing records missed</small></article>').join('');
+ const u=+$('mix').value/100,p=+$('prevalence').value/100;
+ $('po').value=(100*p).toFixed(1)+'%';$('uo').value=Math.round(100*u)+'%';
+ const blend=f=>(1-u)*f(a)+u*f(b), hit=10000*p*blend(x=>x.tp/(x.tp+x.fn)), falseAlarm=10000*(1-p)*blend(x=>x.fp/(x.fp+x.tn)), missed=10000*p-hit, precision=hit/(hit+falseAlarm);
+ $('numbers').innerHTML=[['Phishing caught',fmt(hit)],['Phishing missed',fmt(missed)],['False alarms',fmt(falseAlarm)],['Alert precision',(100*precision).toFixed(1)+'%']].map(([l,n])=>'<div><small>'+l+'</small><strong>'+n+'</strong></div>').join('');
+ $('good').style.width=100*precision+'%';
+ $('explain').textContent='About '+(100*(1-precision)).toFixed(1)+'% of alerts would be false in this scenario.';
+ const n=b.tn+b.fp, total=n+b.fn+b.tp;
+ $('context').textContent='Only '+fmt(n)+' of '+fmt(total)+' unfamiliar records are legitimate. Calling every record in that group phishing would score '+pct(2*(total-n)/(2*total-n))+' F1 and flag every legitimate site. One additional false alarm changes the observed rate by '+(100/n).toFixed(2)+' percentage points.';
+}
+for(const id of ['model','mix','prevalence']) $(id).oninput=update;
+$('reset').onclick=()=>{$('mix').value=50;$('prevalence').value=1;update()};
+update();
+</script></html>

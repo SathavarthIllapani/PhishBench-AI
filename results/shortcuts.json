@@ -1,0 +1,1343 @@
+{
+  "seed": 42,
+  "threshold": 0.5,
+  "repeats": 5,
+  "preparation": {
+    "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "raw_rows": 235795,
+    "original_label_counts": {
+      "1": 134850,
+      "0": 100945
+    },
+    "label_semantics": {
+      "0": "phishing",
+      "1": "legitimate"
+    },
+    "removed_exact_url_duplicates": 425,
+    "conflicting_duplicate_url_labels": 0,
+    "remaining_rows": 235370,
+    "remaining_label_counts": {
+      "1": 134850,
+      "0": 100520
+    },
+    "distinct_normalized_exact_domains": 220086,
+    "numeric_features_kept": [
+      "URLLength",
+      "DomainLength",
+      "IsDomainIP",
+      "CharContinuationRate",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef"
+    ],
+    "excluded_probability_and_similarity_fields": [
+      "URLSimilarityIndex",
+      "TLDLegitimateProb",
+      "URLCharProb"
+    ],
+    "excluded_non_numeric_columns": [
+      "FILENAME",
+      "URL",
+      "Domain",
+      "TLD",
+      "Title"
+    ],
+    "group_definition": "Normalized exact domain field; not a registrable-domain or temporal split.",
+    "note": "Exclusions are conservative safeguards, not proof that other columns are leakage-free."
+  },
+  "split": {
+    "rows": 235370,
+    "component_count": 184939,
+    "largest_component_rows": 1192,
+    "original_exact_domain_groups": 220086,
+    "distinct_feature_fingerprints": 196849,
+    "feature_fingerprints_with_conflicting_labels": 0,
+    "train_rows": 176881,
+    "test_rows": 58489,
+    "train_phishing": 75796,
+    "test_phishing": 24724,
+    "exact_domain_overlap": 0,
+    "test_feature_hashes_matching_train_rows": 0,
+    "strategy": "Connected components over normalized exact-domain identifiers and exact numeric feature fingerprints; label-independent grouping.",
+    "limitations": "Hash-based equality; possible tiny collision risk. Related domains, near duplicates, feature provenance and temporal/source shift are not resolved."
+  },
+  "permutation_groups": {
+    "images": [
+      "NoOfImage"
+    ],
+    "links": [
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef"
+    ],
+    "size": [
+      "LineOfCode",
+      "LargestLineLength"
+    ],
+    "resources": [
+      "NoOfCSS",
+      "NoOfJS"
+    ],
+    "combined": [
+      "NoOfImage",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "LineOfCode",
+      "LargestLineLength",
+      "NoOfCSS",
+      "NoOfJS"
+    ]
+  },
+  "experiments": {
+    "full": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "LineOfCode",
+        "LargestLineLength",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef"
+      ],
+      "test_rows_matching_training_features": 0,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99919,
+          "precision": 0.99939,
+          "recall": 0.99899,
+          "false_positive_rate": 0.00044,
+          "balanced_accuracy": 0.99927,
+          "pr_auc": 0.99998,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33750,
+            "fp": 15,
+            "fn": 25,
+            "tp": 24699
+          },
+          "permutation": {
+            "images": {
+              "drops_pp": [
+                0.1784939503416627,
+                0.18056823087982954,
+                0.21099035917299114,
+                0.19880518811890013,
+                0.21097852555799212
+              ],
+              "mean_drop_pp": 0.19596725081427513
+            },
+            "links": {
+              "drops_pp": [
+                0.7895776023369105,
+                0.7340865031182031,
+                0.7626457351946891,
+                0.7689489350383383,
+                0.7873442875385495
+              ],
+              "mean_drop_pp": 0.7685206126453381
+            },
+            "size": {
+              "drops_pp": [
+                0.2408682479417945,
+                0.24682677069340908,
+                0.24292477498901732,
+                0.29563928649526394,
+                0.26114737166959
+              ],
+              "mean_drop_pp": 0.257481290357815
+            },
+            "resources": {
+              "drops_pp": [
+                0.2700389501436695,
+                0.25778488113795683,
+                0.2659395263950204,
+                0.2862528800634645,
+                0.2719744914587374
+              ],
+              "mean_drop_pp": 0.27039814583976973
+            },
+            "combined": {
+              "drops_pp": [
+                4.216088336368129,
+                4.184969826699946,
+                4.2641813804297435,
+                4.190841765858133,
+                4.124746966131909
+              ],
+              "mean_drop_pp": 4.1961656550975714
+            }
+          },
+          "f1_drop_pp": 0.0
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99974,
+          "precision": 0.99988,
+          "recall": 0.9996,
+          "false_positive_rate": 9e-05,
+          "balanced_accuracy": 0.99975,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion": {
+            "tn": 33762,
+            "fp": 3,
+            "fn": 10,
+            "tp": 24714
+          },
+          "permutation": {
+            "images": {
+              "drops_pp": [
+                0.01010938256212901,
+                0.016179184355047393,
+                0.008087669615408632,
+                0.014155835249984872,
+                0.016179184355047393
+              ],
+              "mean_drop_pp": 0.01294225122752346
+            },
+            "links": {
+              "drops_pp": [
+                1.0947319048525417,
+                1.0437052166607397,
+                1.0165418939466542,
+                1.0328248629134285,
+                1.0204525494000638
+              ],
+              "mean_drop_pp": 1.0416512855546856
+            },
+            "size": {
+              "drops_pp": [
+                5.1697581091865725,
+                5.307908587428778,
+                5.152545020737431,
+                5.272392388809277,
+                5.207559040135523
+              ],
+              "mean_drop_pp": 5.222032629259516
+            },
+            "resources": {
+              "drops_pp": [
+                0.01617746635925732,
+                0.020224246345623698,
+                0.018199015697273335,
+                0.016174030784599225,
+                0.020224246345623698
+              ],
+              "mean_drop_pp": 0.018199801106475455
+            },
+            "combined": {
+              "drops_pp": [
+                24.820669373436132,
+                24.643756794875337,
+                24.66034515191131,
+                24.80049785699657,
+                24.67407798551352
+              ],
+              "mean_drop_pp": 24.719869432546574
+            }
+          },
+          "f1_drop_pp": 0.0
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99931,
+          "precision": 0.99939,
+          "recall": 0.99923,
+          "false_positive_rate": 0.00044,
+          "balanced_accuracy": 0.99939,
+          "pr_auc": 0.99998,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33750,
+            "fp": 15,
+            "fn": 19,
+            "tp": 24705
+          },
+          "permutation": {
+            "images": {
+              "drops_pp": [
+                0.386094614857746,
+                0.3371783425488606,
+                0.3656296208052412,
+                0.3696893804674639,
+                0.3697071813705377
+              ],
+              "mean_drop_pp": 0.3656598280099699
+            },
+            "links": {
+              "drops_pp": [
+                1.5681553804885118,
+                1.545198375961221,
+                1.5680209118754784,
+                1.5592712235386497,
+                1.5742831907155863
+              ],
+              "mean_drop_pp": 1.5629858165158894
+            },
+            "size": {
+              "drops_pp": [
+                0.3824970485035939,
+                0.35198135199661085,
+                0.41104098529182176,
+                0.4492232775401006,
+                0.41698663228363353
+              ],
+              "mean_drop_pp": 0.4023458591231521
+            },
+            "resources": {
+              "drops_pp": [
+                0.40037565255033325,
+                0.3778270303413489,
+                0.39414190291102713,
+                0.40428375842689324,
+                0.4022821979880242
+              ],
+              "mean_drop_pp": 0.39578210844352535
+            },
+            "combined": {
+              "drops_pp": [
+                7.272181503341624,
+                7.086483446941916,
+                7.282756082187136,
+                7.239536916773015,
+                7.140662225002547
+              ],
+              "mean_drop_pp": 7.204324034849248
+            }
+          },
+          "f1_drop_pp": 0.0
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.99968,
+          "precision": 0.99972,
+          "recall": 0.99964,
+          "false_positive_rate": 0.00021,
+          "balanced_accuracy": 0.99971,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion": {
+            "tn": 33758,
+            "fp": 7,
+            "fn": 9,
+            "tp": 24715
+          },
+          "permutation": {
+            "images": {
+              "drops_pp": [
+                0.02427577166657091,
+                0.02427577166657091,
+                0.024278062790983324,
+                0.02224980433221946,
+                0.02832353388608766
+              ],
+              "mean_drop_pp": 0.024680588868486453
+            },
+            "links": {
+              "drops_pp": [
+                0.6509015943506169,
+                0.6490759378730004,
+                0.6283851598985146,
+                0.5916378901509756,
+                0.6466964831143174
+              ],
+              "mean_drop_pp": 0.633339413077485
+            },
+            "size": {
+              "drops_pp": [
+                0.6599336791720756,
+                0.6859946879757883,
+                0.6779459123957721,
+                0.6456143887783816,
+                0.6478588150142905
+              ],
+              "mean_drop_pp": 0.6634694966672616
+            },
+            "resources": {
+              "drops_pp": [
+                0.016177303084763395,
+                0.022243178313063883,
+                0.024266609022305374,
+                0.024266609022305374,
+                0.014157798736635918
+              ],
+              "mean_drop_pp": 0.02022229963581479
+            },
+            "combined": {
+              "drops_pp": [
+                24.07283532768606,
+                23.82241138111205,
+                23.92660763711456,
+                24.087286552722176,
+                23.885399774043993
+              ],
+              "mean_drop_pp": 23.95890813453577
+            }
+          },
+          "f1_drop_pp": 0.0
+        }
+      }
+    },
+    "url_only": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS"
+      ],
+      "test_rows_matching_training_features": 46945,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99547,
+          "precision": 0.99959,
+          "recall": 0.99138,
+          "false_positive_rate": 0.0003,
+          "balanced_accuracy": 0.99554,
+          "pr_auc": 0.99906,
+          "roc_auc": 0.9989,
+          "confusion": {
+            "tn": 33755,
+            "fp": 10,
+            "fn": 213,
+            "tp": 24511
+          },
+          "f1_drop_pp": 0.3719284296563541,
+          "by_feature_match": {
+            "matched": {
+              "rows": 46945,
+              "phishing": 13482,
+              "f1": 0.99609,
+              "precision": 0.99993,
+              "recall": 0.99229,
+              "false_positive_rate": 3e-05,
+              "balanced_accuracy": 0.99613,
+              "pr_auc": 0.99782,
+              "roc_auc": 0.99816,
+              "confusion": {
+                "tn": 33462,
+                "fp": 1,
+                "fn": 104,
+                "tp": 13378
+              }
+            },
+            "unmatched": {
+              "rows": 11544,
+              "phishing": 11242,
+              "f1": 0.99473,
+              "precision": 0.99919,
+              "recall": 0.9903,
+              "false_positive_rate": 0.0298,
+              "balanced_accuracy": 0.98025,
+              "pr_auc": 0.99992,
+              "roc_auc": 0.99712,
+              "confusion": {
+                "tn": 293,
+                "fp": 9,
+                "fn": 109,
+                "tp": 11133
+              }
+            }
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99643,
+          "precision": 0.99874,
+          "recall": 0.99414,
+          "false_positive_rate": 0.00092,
+          "balanced_accuracy": 0.99661,
+          "pr_auc": 0.99906,
+          "roc_auc": 0.9988,
+          "confusion": {
+            "tn": 33734,
+            "fp": 31,
+            "fn": 145,
+            "tp": 24579
+          },
+          "f1_drop_pp": 0.3304579692386622,
+          "by_feature_match": {
+            "matched": {
+              "rows": 46945,
+              "phishing": 13482,
+              "f1": 0.99643,
+              "precision": 0.99963,
+              "recall": 0.99325,
+              "false_positive_rate": 0.00015,
+              "balanced_accuracy": 0.99655,
+              "pr_auc": 0.99784,
+              "roc_auc": 0.99791,
+              "confusion": {
+                "tn": 33458,
+                "fp": 5,
+                "fn": 91,
+                "tp": 13391
+              }
+            },
+            "unmatched": {
+              "rows": 11544,
+              "phishing": 11242,
+              "f1": 0.99644,
+              "precision": 0.99768,
+              "recall": 0.9952,
+              "false_positive_rate": 0.08609,
+              "balanced_accuracy": 0.95455,
+              "pr_auc": 0.99992,
+              "roc_auc": 0.99714,
+              "confusion": {
+                "tn": 276,
+                "fp": 26,
+                "fn": 54,
+                "tp": 11188
+              }
+            }
+          }
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99559,
+          "precision": 0.99951,
+          "recall": 0.99171,
+          "false_positive_rate": 0.00036,
+          "balanced_accuracy": 0.99568,
+          "pr_auc": 0.99908,
+          "roc_auc": 0.99893,
+          "confusion": {
+            "tn": 33753,
+            "fp": 12,
+            "fn": 205,
+            "tp": 24519
+          },
+          "f1_drop_pp": 0.37179974665144666,
+          "by_feature_match": {
+            "matched": {
+              "rows": 46945,
+              "phishing": 13482,
+              "f1": 0.99605,
+              "precision": 0.99985,
+              "recall": 0.99229,
+              "false_positive_rate": 6e-05,
+              "balanced_accuracy": 0.99611,
+              "pr_auc": 0.99786,
+              "roc_auc": 0.9982,
+              "confusion": {
+                "tn": 33461,
+                "fp": 2,
+                "fn": 104,
+                "tp": 13378
+              }
+            },
+            "unmatched": {
+              "rows": 11544,
+              "phishing": 11242,
+              "f1": 0.99504,
+              "precision": 0.9991,
+              "recall": 0.99102,
+              "false_positive_rate": 0.03311,
+              "balanced_accuracy": 0.97895,
+              "pr_auc": 0.99993,
+              "roc_auc": 0.99727,
+              "confusion": {
+                "tn": 292,
+                "fp": 10,
+                "fn": 101,
+                "tp": 11141
+              }
+            }
+          }
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.99633,
+          "precision": 0.99829,
+          "recall": 0.99438,
+          "false_positive_rate": 0.00124,
+          "balanced_accuracy": 0.99657,
+          "pr_auc": 0.99911,
+          "roc_auc": 0.99883,
+          "confusion": {
+            "tn": 33723,
+            "fp": 42,
+            "fn": 139,
+            "tp": 24585
+          },
+          "f1_drop_pp": 0.33440201942395165,
+          "by_feature_match": {
+            "matched": {
+              "rows": 46945,
+              "phishing": 13482,
+              "f1": 0.99643,
+              "precision": 0.99963,
+              "recall": 0.99325,
+              "false_positive_rate": 0.00015,
+              "balanced_accuracy": 0.99655,
+              "pr_auc": 0.99794,
+              "roc_auc": 0.99795,
+              "confusion": {
+                "tn": 33458,
+                "fp": 5,
+                "fn": 91,
+                "tp": 13391
+              }
+            },
+            "unmatched": {
+              "rows": 11544,
+              "phishing": 11242,
+              "f1": 0.99622,
+              "precision": 0.99671,
+              "recall": 0.99573,
+              "false_positive_rate": 0.12252,
+              "balanced_accuracy": 0.93661,
+              "pr_auc": 0.99991,
+              "roc_auc": 0.99669,
+              "confusion": {
+                "tn": 265,
+                "fp": 37,
+                "fn": 48,
+                "tp": 11194
+              }
+            }
+          }
+        }
+      }
+    },
+    "without_images": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "LineOfCode",
+        "LargestLineLength",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef"
+      ],
+      "test_rows_matching_training_features": 1,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99913,
+          "precision": 0.99931,
+          "recall": 0.99895,
+          "false_positive_rate": 0.0005,
+          "balanced_accuracy": 0.99922,
+          "pr_auc": 0.99997,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33748,
+            "fp": 17,
+            "fn": 26,
+            "tp": 24698
+          },
+          "f1_drop_pp": 0.006066447350838722
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99978,
+          "precision": 0.9998,
+          "recall": 0.99976,
+          "false_positive_rate": 0.00015,
+          "balanced_accuracy": 0.9998,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion": {
+            "tn": 33760,
+            "fp": 5,
+            "fn": 6,
+            "tp": 24718
+          },
+          "f1_drop_pp": -0.004047925330141755
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99921,
+          "precision": 0.99923,
+          "recall": 0.99919,
+          "false_positive_rate": 0.00056,
+          "balanced_accuracy": 0.99931,
+          "pr_auc": 0.99998,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33746,
+            "fp": 19,
+            "fn": 20,
+            "tp": 24704
+          },
+          "f1_drop_pp": 0.010107664893943547
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.99978,
+          "precision": 0.9998,
+          "recall": 0.99976,
+          "false_positive_rate": 0.00015,
+          "balanced_accuracy": 0.9998,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99999,
+          "confusion": {
+            "tn": 33760,
+            "fp": 5,
+            "fn": 6,
+            "tp": 24718
+          },
+          "f1_drop_pp": -0.010112491324698603
+        }
+      }
+    },
+    "without_links": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "LineOfCode",
+        "LargestLineLength",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS"
+      ],
+      "test_rows_matching_training_features": 76,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99919,
+          "precision": 0.99947,
+          "recall": 0.99891,
+          "false_positive_rate": 0.00039,
+          "balanced_accuracy": 0.99926,
+          "pr_auc": 0.99997,
+          "roc_auc": 0.99996,
+          "confusion": {
+            "tn": 33752,
+            "fp": 13,
+            "fn": 27,
+            "tp": 24697
+          },
+          "f1_drop_pp": 6.546864261824936e-06
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99958,
+          "precision": 0.9996,
+          "recall": 0.99956,
+          "false_positive_rate": 0.0003,
+          "balanced_accuracy": 0.99963,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99999,
+          "confusion": {
+            "tn": 33755,
+            "fp": 10,
+            "fn": 11,
+            "tp": 24713
+          },
+          "f1_drop_pp": 0.016175748502444964
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99919,
+          "precision": 0.99931,
+          "recall": 0.99907,
+          "false_positive_rate": 0.0005,
+          "balanced_accuracy": 0.99928,
+          "pr_auc": 0.99997,
+          "roc_auc": 0.99996,
+          "confusion": {
+            "tn": 33748,
+            "fp": 17,
+            "fn": 23,
+            "tp": 24701
+          },
+          "f1_drop_pp": 0.012138213044088353
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.9996,
+          "precision": 0.99964,
+          "recall": 0.99956,
+          "false_positive_rate": 0.00027,
+          "balanced_accuracy": 0.99964,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99999,
+          "confusion": {
+            "tn": 33756,
+            "fp": 9,
+            "fn": 11,
+            "tp": 24713
+          },
+          "f1_drop_pp": 0.008089633135144325
+        }
+      }
+    },
+    "without_size": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfCSS",
+        "NoOfJS",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef"
+      ],
+      "test_rows_matching_training_features": 5829,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99915,
+          "precision": 0.99935,
+          "recall": 0.99895,
+          "false_positive_rate": 0.00047,
+          "balanced_accuracy": 0.99924,
+          "pr_auc": 0.99997,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33749,
+            "fp": 16,
+            "fn": 26,
+            "tp": 24698
+          },
+          "f1_drop_pp": 0.004045471095115438
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99966,
+          "precision": 0.99976,
+          "recall": 0.99956,
+          "false_positive_rate": 0.00018,
+          "balanced_accuracy": 0.99969,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99998,
+          "confusion": {
+            "tn": 33759,
+            "fp": 6,
+            "fn": 11,
+            "tp": 24713
+          },
+          "f1_drop_pp": 0.008089060373905888
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99921,
+          "precision": 0.99927,
+          "recall": 0.99915,
+          "false_positive_rate": 0.00053,
+          "balanced_accuracy": 0.99931,
+          "pr_auc": 0.99997,
+          "roc_auc": 0.99997,
+          "confusion": {
+            "tn": 33747,
+            "fp": 18,
+            "fn": 21,
+            "tp": 24703
+          },
+          "f1_drop_pp": 0.010110855199452207
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.9996,
+          "precision": 0.99964,
+          "recall": 0.99956,
+          "false_positive_rate": 0.00027,
+          "balanced_accuracy": 0.99964,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99999,
+          "confusion": {
+            "tn": 33756,
+            "fp": 9,
+            "fn": 11,
+            "tp": 24713
+          },
+          "f1_drop_pp": 0.008089633135144325
+        }
+      }
+    },
+    "without_resources": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "LineOfCode",
+        "LargestLineLength",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo",
+        "NoOfImage",
+        "NoOfSelfRef",
+        "NoOfEmptyRef",
+        "NoOfExternalRef"
+      ],
+      "test_rows_matching_training_features": 107,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99935,
+          "precision": 0.99968,
+          "recall": 0.99903,
+          "false_positive_rate": 0.00024,
+          "balanced_accuracy": 0.9994,
+          "pr_auc": 0.99998,
+          "roc_auc": 0.99998,
+          "confusion": {
+            "tn": 33757,
+            "fp": 8,
+            "fn": 24,
+            "tp": 24700
+          },
+          "f1_drop_pp": -0.016174027825466286
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99966,
+          "precision": 0.99968,
+          "recall": 0.99964,
+          "false_positive_rate": 0.00024,
+          "balanced_accuracy": 0.9997,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "confusion": {
+            "tn": 33757,
+            "fp": 8,
+            "fn": 9,
+            "tp": 24715
+          },
+          "f1_drop_pp": 0.008086278969410277
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99927,
+          "precision": 0.99935,
+          "recall": 0.99919,
+          "false_positive_rate": 0.00047,
+          "balanced_accuracy": 0.99936,
+          "pr_auc": 0.99998,
+          "roc_auc": 0.99998,
+          "confusion": {
+            "tn": 33749,
+            "fp": 16,
+            "fn": 20,
+            "tp": 24704
+          },
+          "f1_drop_pp": 0.004044980179596092
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.99968,
+          "precision": 0.99968,
+          "recall": 0.99968,
+          "false_positive_rate": 0.00024,
+          "balanced_accuracy": 0.99972,
+          "pr_auc": 0.99999,
+          "roc_auc": 0.99999,
+          "confusion": {
+            "tn": 33757,
+            "fp": 8,
+            "fn": 8,
+            "tp": 24716
+          },
+          "f1_drop_pp": -1.308790342768873e-06
+        }
+      }
+    },
+    "without_combined": {
+      "columns": [
+        "URLLength",
+        "DomainLength",
+        "IsDomainIP",
+        "CharContinuationRate",
+        "TLDLength",
+        "NoOfSubDomain",
+        "HasObfuscation",
+        "NoOfObfuscatedChar",
+        "ObfuscationRatio",
+        "NoOfLettersInURL",
+        "LetterRatioInURL",
+        "NoOfDegitsInURL",
+        "DegitRatioInURL",
+        "NoOfEqualsInURL",
+        "NoOfQMarkInURL",
+        "NoOfAmpersandInURL",
+        "NoOfOtherSpecialCharsInURL",
+        "SpacialCharRatioInURL",
+        "IsHTTPS",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "URLTitleMatchScore",
+        "HasFavicon",
+        "Robots",
+        "IsResponsive",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "HasDescription",
+        "NoOfPopup",
+        "NoOfiFrame",
+        "HasExternalFormSubmit",
+        "HasSocialNet",
+        "HasSubmitButton",
+        "HasHiddenFields",
+        "HasPasswordField",
+        "Bank",
+        "Pay",
+        "Crypto",
+        "HasCopyrightInfo"
+      ],
+      "test_rows_matching_training_features": 20559,
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "f1": 0.99838,
+          "precision": 0.99895,
+          "recall": 0.99782,
+          "false_positive_rate": 0.00077,
+          "balanced_accuracy": 0.99852,
+          "pr_auc": 0.99994,
+          "roc_auc": 0.99994,
+          "confusion": {
+            "tn": 33739,
+            "fp": 26,
+            "fn": 54,
+            "tp": 24670
+          },
+          "f1_drop_pp": 0.08096836037220223
+        },
+        "Random forest \u00b7 baseline": {
+          "f1": 0.99866,
+          "precision": 0.99903,
+          "recall": 0.9983,
+          "false_positive_rate": 0.00071,
+          "balanced_accuracy": 0.9988,
+          "pr_auc": 0.99996,
+          "roc_auc": 0.99996,
+          "confusion": {
+            "tn": 33741,
+            "fp": 24,
+            "fn": 42,
+            "tp": 24682
+          },
+          "f1_drop_pp": 0.10722818599295802
+        },
+        "Logistic regression \u00b7 weighted": {
+          "f1": 0.99834,
+          "precision": 0.99858,
+          "recall": 0.9981,
+          "false_positive_rate": 0.00104,
+          "balanced_accuracy": 0.99853,
+          "pr_auc": 0.99994,
+          "roc_auc": 0.99994,
+          "confusion": {
+            "tn": 33730,
+            "fp": 35,
+            "fn": 47,
+            "tp": 24677
+          },
+          "f1_drop_pp": 0.09710636211068824
+        },
+        "Random forest \u00b7 weighted": {
+          "f1": 0.99858,
+          "precision": 0.99883,
+          "recall": 0.99834,
+          "false_positive_rate": 0.00086,
+          "balanced_accuracy": 0.99874,
+          "pr_auc": 0.99996,
+          "roc_auc": 0.99996,
+          "confusion": {
+            "tn": 33736,
+            "fp": 29,
+            "fn": 41,
+            "tp": 24683
+          },
+          "f1_drop_pp": 0.10923868406274018
+        }
+      }
+    }
+  },
+  "versions": {
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "training_profile": {
+    "legitimate": {
+      "NoOfImage": {
+        "observed": 101085,
+        "median": 25.0
+      },
+      "NoOfSelfRef": {
+        "observed": 101085,
+        "median": 76.0
+      },
+      "NoOfEmptyRef": {
+        "observed": 101085,
+        "median": 1.0
+      },
+      "NoOfExternalRef": {
+        "observed": 101085,
+        "median": 45.0
+      },
+      "LineOfCode": {
+        "observed": 101085,
+        "median": 1103.0
+      },
+      "LargestLineLength": {
+        "observed": 101085,
+        "median": 3068.0
+      },
+      "NoOfCSS": {
+        "observed": 101085,
+        "median": 6.0
+      },
+      "NoOfJS": {
+        "observed": 101085,
+        "median": 14.0
+      }
+    },
+    "phishing": {
+      "NoOfImage": {
+        "observed": 75796,
+        "median": 0.0
+      },
+      "NoOfSelfRef": {
+        "observed": 75796,
+        "median": 0.0
+      },
+      "NoOfEmptyRef": {
+        "observed": 75796,
+        "median": 0.0
+      },
+      "NoOfExternalRef": {
+        "observed": 75796,
+        "median": 0.0
+      },
+      "LineOfCode": {
+        "observed": 75796,
+        "median": 11.0
+      },
+      "LargestLineLength": {
+        "observed": 75796,
+        "median": 134.0
+      },
+      "NoOfCSS": {
+        "observed": 75796,
+        "median": 0.0
+      },
+      "NoOfJS": {
+        "observed": 75796,
+        "median": 0.0
+      }
+    }
+  }
+}

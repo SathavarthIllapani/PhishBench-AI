@@ -4,6 +4,10 @@
 
 PhishBench is a research tool that checks whether a machine-learning phishing detector is being *tested fairly*, not just whether it gets a high score.
 
+## Try the offline Bias Lab
+
+Download [PhishBench-Lab.html](demo/PhishBench-Lab.html) using GitHub’s **Download raw file** button and open it in a browser. No Python installation is needed for this demo. Compare the two observed false-alarm rates, then adjust the traffic mix to see an illustrative scenario. Run `python build_demo.py` to rebuild it from the Phase 6 report.
+
 ## The idea in 30 seconds
 
 **Phishing** is when a fake website pretends to be a real one (a bank, a shop, your email) to steal your password or money. Computers can learn to spot these sites from thousands of examples.
@@ -34,7 +38,7 @@ On a public dataset of 235,370 websites (after removing repeated addresses):
 | Random Forest | 10 | 3 | 99.974% |
 | Random Forest (weighted) | 9 | 7 | 99.968% |
 
-**Why I don't treat this as a success story yet.** The Random Forest relies most on measurements such as lines of code, number of images and number of links. My hypothesis is that legitimate pages in this dataset are simply "richer" than phishing pages. A model could learn that shortcut and then fail against a carefully built fake page. This has not been tested yet.
+**Why I don't treat this as a success story yet.** The Random Forest relies most on measurements such as lines of code, number of images and number of links. My hypothesis is that legitimate pages in this dataset are simply "richer" than phishing pages. A model could learn that shortcut and then fail against a carefully built fake page. Phase 6 below tests how much these measurements matter on PhiUSIIL. We have not tested the carefully built fake-page scenario.
 
 The two splits also use different test sets, so their scores cannot be compared to measure how much the overlap inflated results.
 
@@ -109,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 22 automated tests with:
+Full outputs are in [`results/`](results/). Run the 31 automated tests with:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -178,6 +182,16 @@ We repeated the cross-dataset experiment ten times, changing only the random see
 
 See the [results and reproduction guide](RELIABILITY.md) for F1 ranges, paired comparisons and what the confidence intervals can tell us. The [aggregate report](results/reliability.json) includes the exact counts for every run.
 
+## Phase 6 — Is the detector just counting pictures and links?
+
+The median legitimate training page had 25 images and 1,103 lines of code. The median phishing page had no images and 11 lines of code. Could that difference explain the high score?
+
+We gave the baseline random forest the same 58,489 test records each time. With all 47 measurements it made **13 mistakes**. After we removed eight measurements covering images, links, page size, CSS and JavaScript and retrained it, it made **66 mistakes**. Using only 19 address measurements, it made **176 mistakes**.
+
+There is a catch. In the address-only test, 46,945 test records had the same measurements as a training record, even though the domains were different. On the 11,544 remaining records, the address-only forest scored 99.644% F1. But only 302 of those records were legitimate, and the model flagged 26 of them. That is an **8.61% false-alarm rate** despite the high F1. The small number of legitimate examples and the different class mixes make this an exploratory finding.
+
+See the [full comparison and explanation](SHORTCUTS.md) and [saved results](results/shortcuts.json). These tests investigate one dataset. They cannot tell us how well a detector will handle future sites.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -197,7 +211,7 @@ See the [results and reproduction guide](RELIABILITY.md) for F1 ranges, paired c
 - [x] Dashboard and offline benchmark
 - [x] Dataset audit
 - [x] Duplicate-aware, domain-separated testing
-- [ ] Test which features act as shortcuts
+- [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
 - [ ] Test on newer data collected independently
@@ -212,6 +226,8 @@ duplicate_aware.py   stricter grouping and benchmark
 cross_dataset.py     bidirectional evaluation across datasets
 reliability.py       repeat training and resample test hosts
 RELIABILITY.md       Phase 5 results and reproduction guide
+shortcuts.py         feature removal and shuffling experiments
+SHORTCUTS.md         Phase 6 evidence and reproduction guide
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports
