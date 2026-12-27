@@ -1,14 +1,25 @@
+# Local data and model artifacts: do not commit source datasets or archives.
+data/*
+!data/.gitkeep
+*.csv
+*.zip
+*.pkl
+*.joblib
+*.parquet
+*.npz
+# Python and local environments
 .venv/
+venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .DS_Store
-data/*.csv
-results/*.json
-!results/demo.json
-
-*.zip
-*.csv
 .env
 .env.*
+# Generated results are local; retain only reviewed aggregate reports.
+results/*.json
+!results/demo.json
 !results/phiusiil_audit.json
 !results/phiusiil_group.json
+
+!results/phiusiil_duplicate_aware.json

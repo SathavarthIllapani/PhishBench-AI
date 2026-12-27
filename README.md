@@ -1,79 +1,241 @@
 # PhishBench: A Leakage-Aware and Bias-Aware Benchmarking Framework for Evaluating the Generalization of Machine Learning-Based Phishing Detection Systems
-**Version 0.2.0 — defensive research prototype**
 
-An independent project inspired by Kulkarni et al., *Mitigating Bias in Machine Learning Models for Phishing Webpage Detection* (COMSNETS 2024, DOI: 10.1109/COMSNETS59351.2024.10427170). This project does not claim affiliation with IIT Dharwad or implementation of the authors' exact tool.
+**One simple goal: trust the test, not just the score.**
 
-## Quick start (macOS, Linux)
-Use Python 3.10–3.12. From the extracted project directory:
+PhishBench is an offline research tool that helps us measure whether machine-learning systems can reliably recognize phishing websites they have not encountered before. It is designed for learners, researchers, and developers who want to understand why a very high test score can still be misleading.
+
+## Imagine this situation
+
+Someone receives a message that appears to come from their bank. They follow a link and land on a website asking for their account information. If the page is fraudulent, sharing that information could put their account at risk. This is called **phishing**.
+
+A machine-learning detector learns from examples of legitimate and phishing websites. But imagine a student taking an exam with questions they have already memorized. Their score may be excellent, even if they cannot solve new questions.
+
+An AI model can have the same problem if very similar website records appear in both its training examples and its final test. It can also develop a bias when its training data represents some types of websites much more often than others.
+
+**Our main motive is to make the evaluation fairer, more transparent, and more realistic.** Instead of claiming success based only on a high number, we investigate what the model learned, how the dataset was prepared, and whether the model generalizes to unfamiliar records.
+
+PhishBench is a defensive research prototype, **not** a browser protection product or a tool that creates phishing websites. It never visits website addresses from the dataset, executes webpage code, or collects credentials.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Public labelled dataset: numeric website measurements"] --> B["Data quality and imbalance audit"]
+    B --> C["Exclude identifiers and inspect potential leakage"]
+    C --> D["Separate training and unseen test groups"]
+    D --> E["Train baseline and class-weighted models"]
+    E --> F["Evaluate on the held-out test data"]
+    F --> G["Read dashboard or export reproducible JSON results"]
+```
+
+1. **Collect examples:** use a published dataset containing numerical measurements and labels saying whether a record is legitimate or phishing.
+2. **Check data quality:** count missing values, duplicated records, and class imbalance. Remove exact repeated URL records and exclude fields with uncertain provenance in the initial PhiUSIIL experiment.
+3. **Separate learning from testing:** keep an unseen portion aside while the models learn. Phase 3 groups exact normalized domains and identical numeric feature fingerprints together so neither can cross the train/test boundary.
+4. **Train and compare:** use Logistic Regression and Random Forest, with and without training-only class weighting.
+5. **Measure the results:** report how often the model catches phishing records and mistakenly flags legitimate ones.
+6. **Audit and improve:** look for suspiciously high scores, repeat experiments under stricter evaluation conditions, and document what is still uncertain.
+
+### What do these terms mean?
+
+| Term | In simple words |
+|---|---|
+| Phishing | A scam that attempts to trick someone into sharing sensitive information. |
+| Dataset | A collection of examples that a computer can learn from. |
+| Feature | A measurable property represented as a number, such as a count or length. |
+| Label | The known answer: legitimate or phishing. |
+| Training | Teaching the model using labelled examples. |
+| Testing | Checking its performance on examples set aside from training. |
+| Bias | A systematic difference or skew in the data or model's behavior. |
+| Data leakage | Information that should be unavailable during training nevertheless influences learning or evaluation, making scores potentially misleading. |
+| Generalization | How well a model performs on new, unfamiliar examples. |
+| False positive | A legitimate record incorrectly flagged as phishing. |
+
+## Quick start: try it in 5 steps
+
+You do not need to understand AI or cybersecurity to run the demonstration.
+
+### 1. Requirements
+
+- Python 3.10–3.12 (download from [python.org](https://www.python.org/downloads/) if needed).
+- Git (download from [git-scm.com](https://git-scm.com/downloads/) if needed).
+- A web browser.
+- Internet access for installing dependencies initially. Experiments run offline.
+
+Check Python using a terminal (macOS/Linux) or PowerShell (Windows):
+
+```bash
+python3 --version
+git --version
+```
+
+On Windows, use `py --version` if `python3` is unavailable.
+
+### 2. Download the project
+
+```bash
+git clone https://github.com/SathavarthIllapani/PhishBench-AI.git
+cd PhishBench-AI
+```
+
+Alternatively, click **Code → Download ZIP** on GitHub, extract it, and open a terminal inside the extracted folder.
+
+### 3. Install the required Python libraries
+
+**macOS / Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+A virtual environment keeps project libraries separate from other applications on your computer. On Windows, for the later Python commands, use `.\.venv\Scripts\python.exe` instead of `python` if the environment is not activated.
+
+### 4. Start PhishBench
+
+**macOS / Linux** (with the virtual environment activated):
+
+```bash
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000 in your browser. The dashboard starts with a reproducible synthetic demonstration. Change settings, run experiments, inspect metrics and export JSON. Keep the server on loopback; the prototype is not designed for public deployment.
+**Windows:**
 
-## Run an experiment from the terminal
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+When the terminal displays `Uvicorn running on http://127.0.0.1:8000`, open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in a browser. Keep the terminal running. Press Ctrl+C in the terminal when finished.
+
+### 5. Explore the dashboard
+
+The dashboard starts with 3,600 artificial numeric examples. These are **synthetic demonstration data, not real websites**. Select a split, click **Run benchmark**, and read the model comparison and confusion matrix. Export JSON if you want to keep the results.
+
+If the page does not load, make sure the server is still running, you are inside the project directory, and dependencies installed successfully. If port 8000 is in use, start the server with `--port 8001` and open that port instead.
+
+## Work with a real dataset
+
+We use the openly available [UCI PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset). The source archive is not included in the repository. Review its license and cite the dataset when using it.
+
+1. Open the UCI page and download the ZIP file.
+2. Place the downloaded archive in your local `data/` folder or provide its path in the commands below.
+3. Run the initial exact-domain benchmark:
 
 ```bash
-python -m phishbench --output results/my_demo.json
+python prepare_phiusiil.py "data/phiusiil+phishing+url+dataset.zip"
+```
+
+The command also accepts the original CSV instead of ZIP. Replace the example path if your file name differs. Real data experiments may take several minutes or longer.
+
+For a faster exploratory run on a fixed 30,000-row subset:
+
+```bash
+python prepare_phiusiil.py "data/phiusiil+phishing+url+dataset.zip" --max-rows 30000
+```
+
+A subset result must not be reported as a full-dataset result.
+
+### Phase 3: stricter duplicate-aware experiment
+
+```bash
+python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
+```
+
+This groups exact normalized domains and equal numeric feature fingerprints, including groups connected indirectly, before splitting. Outputs are recorded in `results/phiusiil_duplicate_aware.json`. No actual website is visited.
+
+To try a different dataset, import a locally prepared CSV through the dashboard. Use numeric feature columns, a binary label, and optional source/group/domain metadata. Supply the actual phishing label value explicitly. The dashboard accepts files up to 40 MB; use the command-line interface for larger files. See `python -m phishbench --help` for CLI settings.
+
+## What the results mean
+
+| Metric | Simple meaning |
+|---|---|
+| Recall | Of the phishing records in the test, how many did the model catch? |
+| Precision | Of the records flagged as phishing, how many were actually phishing? |
+| F1 score | A single measure balancing precision and recall. |
+| False positive rate | Of the legitimate records, how many were wrongly flagged? |
+| Confusion matrix | Counts of correct and incorrect classifications for each class. |
+
+### Our initial real-data findings (Phase 2)
+
+- 235,795 original records, 235,370 after removing 425 exact duplicate URL records.
+- 47 numeric features retained; 175,590 training records and 59,780 test records.
+- Exact normalized domain overlap was zero, but **10,538 test records (17.6%) shared identical numeric feature fingerprints with training records**.
+- Random Forest and Logistic Regression both achieved over 99.9% F1 in this particular experiment. These numbers do **not** prove real-world detection effectiveness; identical measured features, dataset artifacts, collection bias and related sites may make the benchmark too easy.
+
+See [the dataset audit](results/phiusiil_audit.json) and [initial benchmark JSON](results/phiusiil_group.json). Differences in library versions can lead to small differences in model results.
+
+### Stricter duplicate-aware findings (Phase 3)
+
+The full cleaned dataset was split using **184,939 connected groups**. The new holdout contains 58,489 test records and 176,881 training records. Both exact domain overlap and matching feature fingerprints between training and test were **zero**.
+
+| Model | Phishing F1 | Recall | False positive rate |
+|---|---:|---:|---:|
+| Logistic Regression | 99.919% | 99.899% | 0.044% |
+| Weighted Logistic Regression | 99.931% | 99.923% | 0.044% |
+| Random Forest | 99.974% | 99.960% | 0.009% |
+| Weighted Random Forest | 99.968% | 99.964% | 0.021% |
+
+See [the Phase 3 benchmark JSON](results/phiusiil_duplicate_aware.json). All 12 automated checks passed in the development environment. The remaining near-perfect scores demand independent cross-dataset and feature-provenance evaluation, not a claim of real-world security.
+
+## What is completed and what comes next?
+
+| Research milestone | Status |
+|---|---|
+| Local dashboard and offline ML benchmark | Implemented |
+| Real UCI data preparation and initial audit | Implemented |
+| Exact-domain and feature-fingerprint disjoint grouping | Implemented |
+| Registrable-domain and near-duplicate separation | Planned |
+| Cross-dataset and time-based validation | Planned |
+| Repeated experiments and uncertainty intervals | Planned |
+| Publication-oriented literature review and research report | Ongoing |
+
+The current prototype is not a validated security product, a published paper, or a claim that our method is novel. Exact-domain grouping is not the same as registrable-domain grouping. Equal feature fingerprints may represent distinct websites. Grouping avoids a specific overlap problem but does not establish the size of any score inflation or eliminate all leakage. The Phase 2 and Phase 3 held-out sets differ, so comparing them directly cannot establish a causal effect. We need further evaluation with independent data.
+
+## Technology and project structure
+
+- **Python, pandas, NumPy:** prepare and audit numerical data.
+- **Scikit-learn:** train classifiers and calculate evaluation metrics.
+- **FastAPI + Uvicorn:** serve the dashboard locally.
+- **HTML, CSS, JavaScript:** display an interface for experiments.
+
+```text
+PhishBench-AI/
+├── app.py                     Local web server
+├── requirements.txt           Python dependencies
+├── phishbench/                Core experiment engine
+├── prepare_phiusiil.py         Real dataset preparation
+├── duplicate_aware.py         Phase 3 grouping and benchmark
+├── static/                    Browser dashboard
+├── tests/                     Automated checks
+├── results/                   Aggregate experiment reports
+├── data/                      Local datasets (not tracked by Git)
+└── RESEARCH_PLAN.md           Research goals and next steps
+```
+
+Run automated checks with:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-The bundled results/demo.json is generated by the same benchmark pipeline. All synthetic records are abstract numeric measurements, not samples of real websites. The demonstration is useful only to verify the experimental workflow.
+Please do not commit raw datasets, private credentials, local environments, or trained model archives. Only use authorized public datasets and pre-extracted numerical data. Report findings honestly, including negative results.
 
-## Import real published datasets
+## Research inspiration and references
 
-1. Download the dataset from its official repository, review its license and citation, and extract the CSV locally.
-2. A suggested next benchmark is [UCI PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/dataset/967/phiusiil-phishing-url-dataset) (235,795 instances according to its dataset description). Its label 0 denotes phishing and label 1 legitimate. Use the actual header spelling.
-3. Review every feature for label leakage and identifiers. Keep only permitted numeric feature columns, the binary label, and optional source/group/domain metadata. Do not visit URLs or execute webpage content.
-4. Import the prepared CSV in the dashboard, or run:
+This is an independent defensive research project inspired by published research. No affiliation with IIT Dharwad, or reproduction of the authors' exact tool, is claimed.
 
-```bash
-python -m phishbench --csv data/your_prepared.csv --label label --phishing-value 0 --split auto --output results/real_data.json
-```
+- Kulkarni et al., *Mitigating Bias in Machine Learning Models for Phishing Webpage Detection*, COMSNETS 2024. [arXiv](https://arxiv.org/abs/2401.08363)
+- Kulkarni et al., *From ML to LLM: Evaluating the Robustness of Phishing Web Page Detection Models against Adversarial Attacks*, ACM DTRAP 2025. [DOI](https://doi.org/10.1145/3737295)
+- Prasad & Chandra, PhiUSIIL, *Computers & Security* 136 (2024). [DOI](https://doi.org/10.1016/j.cose.2023.103545) · [Dataset](https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset)
+- Yuan et al., Multi-SpacePhish, ACM DTRAP 2024. [DOI](https://doi.org/10.1145/3638253)
+- Dalton et al., PhreshPhish (2025). [arXiv](https://arxiv.org/abs/2507.10854)
+- *Auditing Cross-Dataset Generalization in Explainable Phishing URL Detection* (2026). [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11746849)
 
-Raw text columns (including URL strings) are not features. Known identifiers are excluded; researcher review is still required because arbitrary numeric proxies might leak labels. The default CLI import supports up to 300,000 records and 120 numeric features. Upload is limited to 40 MB. Benchmarking a large dataset may take time; if sampling, document the seed, selection and class/source sampling strategy. Do not misrepresent a subset as the full dataset.
-
-The format is one row per record, e.g.:
-
-```csv
-label,source,group,measurement_1,measurement_2
-0,Source A,g001,0.12,0.45
-1,Source A,g002,0.61,0.83
-```
-
-At least 20 rows overall and both classes in train/test are required. Set phishing value explicitly; do not guess label semantics. For source holdout, a complete source column is required. For group evaluation, a complete group or domain column is required; use stable privacy-preserving group IDs for equivalent domains. Choose random only as an exploratory baseline when no useful grouping metadata exists.
-
-## Methodology
-- Audit total counts, class prevalence and source proportions.
-- Partition once into held-out data; hold out source or group when possible.
-- Fit imputation, scaling and training-only class weights on train data.
-- Compare Logistic Regression and Random Forest with identical hyperparameters, with and without class weighting.
-- Fixed threshold 0.5, no holdout-based tuning.
-- Report phishing precision, recall, F1, false positive rate, balanced accuracy, average precision (PR-AUC summary), ROC-AUC, confusion matrix and per-source results.
-- Use model-native global feature importance as an initial debugging aid, not causal explanation or SHAP.
-- Store seed, processed dataset fingerprint, split description and results in JSON.
-- Use non-deployable numeric demo records. No scraping, credential capture, imitation webpages, live attacks or outbound requests are part of this tool.
-
-## Limitations and next steps
-This is an MVP, not a validated security product or publication. Class weighting can increase recall while increasing false positives; it is not guaranteed to improve every metric. Source/group holdout is not temporal validation. Deduplication, repeated seeds or grouped cross-validation, confidence intervals, external validation, leakage audits, data provenance documentation and a real benchmark are required before making research claims. A later version could add time-aware splits and SHAP safely on offline feature tables.
-
-The authors' 2025 follow-up, *From ML to LLM: Evaluating the Robustness of Phishing Web Page Detection Models against Adversarial Attacks*, DOI [10.1145/3737295](https://doi.org/10.1145/3737295), must be reviewed before asserting novelty.
-
-## Structure
-- phishbench/benchmark.py — dataset preparation, split, training and metrics
-- phishbench/__main__.py — CLI
-- app.py — local FastAPI interface
-- static/ — dashboard
-- tests/ — regression and validation checks
-- results/demo.json — recorded demonstration result
-- RESEARCH_PLAN.md — next-stage experiment plan
-
-## References
-- Original paper: https://arxiv.org/abs/2401.08363
-- IIT Dharwad publication record: https://beta2.iitdh.ac.in/mitigating-bias-machine-learning-models-phishing-webpage-detection
-- UCI PhiUSIIL dataset: https://archive.ics.uci.edu/dataset/967/phiusiil-phishing-url-dataset
+The goal is to build a transparent experimental framework that helps researchers understand security models, not just report a large accuracy number.

@@ -1,8 +1,8 @@
 # Research plan — PhishBench AI
-Working title: **Evaluating dataset imbalance and source generalization in machine-learning-based phishing detection**
+Working title: **PhishBench: A Leakage-Aware and Bias-Aware Benchmarking Framework for Evaluating the Generalization of Machine Learning-Based Phishing Detection Systems**
 
 ## Research question
-How do training-only class reweighting and source-disjoint evaluation affect the recall/false-positive trade-off compared with a naive baseline?
+How do measured phishing detection performance and false-positive trade-offs change when dataset duplication, domain overlap, imbalance and distribution shift are controlled?
 
 ## Hypotheses (not results)
 - Random-split estimates may be optimistic relative to source-disjoint estimates.
@@ -27,3 +27,15 @@ How do training-only class reweighting and source-disjoint evaluation affect the
 
 ## Ethical boundary
 Use public/authorized labeled measurements or non-deployable synthetic feature records. Do not host lookalike pages, collect credentials, contact victims, or access active phishing URLs for this study. This work evaluates defenses, not phishing deployment.
+
+## Related literature and novelty check
+- Kulkarni et al. (2024), https://arxiv.org/abs/2401.08363
+- Kulkarni et al. (2025), https://doi.org/10.1145/3737295
+- Yuan et al. (2024), https://doi.org/10.1145/3638253
+- PhreshPhish (2025), https://arxiv.org/abs/2507.10854
+- Auditing Cross-Dataset Generalization (2026), https://ieeexplore.ieee.org/abstract/document/11746849
+
+Duplicate-aware evaluation and dataset leakage auditing are established research topics; no novelty claim is made. Next implement disjoint connected components based on exact feature vectors and domain groups; compare protocols on a common holdout where feasible and report limitations.
+
+## Phase 3 milestone — completed
+The duplicate-aware engine forms connected components using both exact normalized domain groups and label-independent numeric feature fingerprints. Across 235,370 cleaned records, the resulting 184,939 components produce a 176,881-row training split and 58,489-row test split, with zero exact-domain overlap and zero matching feature fingerprints between partitions. Four classifiers were evaluated; near-perfect scores persist, motivating independent dataset validation and feature-provenance audits. Different test partitions mean this is not a causal estimate of score inflation. Registrable-domain grouping, near-duplicate detection, and time/source validation remain pending.
