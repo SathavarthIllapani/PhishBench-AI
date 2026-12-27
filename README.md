@@ -109,7 +109,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 16 automated tests with:
+Full outputs are in [`results/`](results/). Run the 22 automated tests with:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -166,21 +166,29 @@ python cross_dataset.py --phiusiil "data/phiusiil+phishing+url+dataset.zip" --ur
 
 The host-only protocol retained 226,364 and 103,478 source training records, respectively. Both directions retain zero exact URL and normalized exact host overlap. Equal numeric measurements may remain (reported explicitly). These are initial exploratory results, and different retained source samples and class proportions confound direct comparisons.
 
-See [strict report](results/cross_dataset.json) and [host-only report](results/cross_dataset_host_only.json). All 16 automated checks passed in the development environment.
+See [strict report](results/cross_dataset.json) and [host-only report](results/cross_dataset_host_only.json). All 16 Phase 4 checks passed in the development environment.
 
 Cross-dataset results are much lower than the previous single-dataset F1 scores. However, the shared 10-feature representation and changed training distributions differ from Phase 3's 47 features, so this cannot isolate the effect of distribution shift or leakage. The new results are initial single-seed experiments, not proof of production performance.
+
+## Phase 5 — Can we trust a single run?
+
+We repeated the cross-dataset experiment ten times, changing only the random seed. Then we took the original models and sampled the test websites again 2,000 times, keeping pages from the same host together.
+
+**The answer depended on the model and test dataset.** Logistic regression made the same predictions across all ten seeds. When trained on URL-Phish and tested on PhiUSIIL under the strict rule, the weighted random forest changed up to 36,098 of 235,370 predictions compared with the first run. Some changes corrected mistakes and others introduced them.
+
+See the [results and reproduction guide](RELIABILITY.md) for F1 ranges, paired comparisons and what the confidence intervals can tell us. The [aggregate report](results/reliability.json) includes the exact counts for every run.
 
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
-- **Fixed settings:** random seed 42 and a 0.5 decision threshold, with no tuning on the test set.
+- **Fixed settings:** seed 42 for the original reports, seeds 42–51 for Phase 5 and a 0.5 decision threshold, with no tuning on the test set.
 - **Safe by design:** it works only on stored data. It never visits the listed websites or collects anyone's information.
 
 ## Limitations
 
 - Tested on two datasets. The cross-dataset experiment uses 10 URL measurements, while the original benchmark uses 47 features.
 - Related domains (such as subdomains of one site) and *near*-duplicates can still cross the split.
-- No testing over time, against attackers, or with repeated runs and confidence intervals.
+- No testing over time or against attackers. Phase 5 intervals cover resampling exact test hosts for one fitted model at a time.
 - Bias handling is currently limited to class weighting and per-source reporting.
 - This is a research prototype, **not** a security product, and it does not claim a new method.
 
@@ -193,7 +201,7 @@ Cross-dataset results are much lower than the previous single-dataset F1 scores.
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
 - [ ] Test on newer data collected independently
-- [ ] Repeated runs with uncertainty ranges
+- [x] Repeated cross-dataset runs and host-based uncertainty ranges
 
 ## Project layout
 
@@ -202,6 +210,8 @@ phishbench/          core experiment engine
 prepare_phiusiil.py  real dataset cleaning and benchmark
 duplicate_aware.py   stricter grouping and benchmark
 cross_dataset.py     bidirectional evaluation across datasets
+reliability.py       repeat training and resample test hosts
+RELIABILITY.md       Phase 5 results and reproduction guide
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports
