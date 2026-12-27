@@ -5,3 +5,10 @@ __pycache__/
 data/*.csv
 results/*.json
 !results/demo.json
+
+*.zip
+*.csv
+.env
+.env.*
+!results/phiusiil_audit.json
+!results/phiusiil_group.json

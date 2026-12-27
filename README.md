@@ -1,5 +1,5 @@
-# PhishBench AI
-**Version 0.1.0 — defensive research prototype**
+# PhishBench: A Leakage-Aware and Bias-Aware Benchmarking Framework for Evaluating the Generalization of Machine Learning-Based Phishing Detection Systems
+**Version 0.2.0 — defensive research prototype**
 
 An independent project inspired by Kulkarni et al., *Mitigating Bias in Machine Learning Models for Phishing Webpage Detection* (COMSNETS 2024, DOI: 10.1109/COMSNETS59351.2024.10427170). This project does not claim affiliation with IIT Dharwad or implementation of the authors' exact tool.
 

@@ -1,0 +1,339 @@
+{
+  "dataset": "UCI PhiUSIIL (deduplicated exact URLs)",
+  "synthetic": false,
+  "seed": 42,
+  "fingerprint": "84e3cc71bf597ceeed3ba38497bb80f4b31f258f3ed5413069f66a4829aefea4",
+  "split": "group",
+  "split_detail": "Disjoint group holdout",
+  "features": 47,
+  "dropped_empty_features": [],
+  "audit": {
+    "rows": 235370,
+    "phishing": 100520,
+    "legitimate": 134850,
+    "phishing_rate": 0.42707,
+    "by_source": {}
+  },
+  "train": {
+    "rows": 175590,
+    "phishing": 74430,
+    "legitimate": 101160,
+    "phishing_rate": 0.42389,
+    "by_source": {}
+  },
+  "test": {
+    "rows": 59780,
+    "phishing": 26090,
+    "legitimate": 33690,
+    "phishing_rate": 0.43643,
+    "by_source": {}
+  },
+  "discarded_rows": 0,
+  "duplicate_feature_rows": 38521,
+  "warnings": [
+    "Results use a fixed 0.5 decision threshold; no tuning on held-out data.",
+    "Review numeric columns for provenance, identifiers and label leakage before research use.",
+    "Repeated feature rows detected; inspect duplicates and possible train/test leakage.",
+    "Exact feature-vector overlap across train/test may inflate results; see preparation audit.",
+    "Only exact normalized domain groups are disjoint. Related subdomains and temporal overlap may remain.",
+    "Probability and similarity fields with uncertain training provenance excluded; remaining features require leakage audit."
+  ],
+  "models": [
+    {
+      "name": "Logistic regression \u00b7 baseline",
+      "f1": 0.99931,
+      "precision": 0.99962,
+      "recall": 0.999,
+      "false_positive_rate": 0.0003,
+      "balanced_accuracy": 0.99935,
+      "pr_auc": 0.99998,
+      "roc_auc": 0.99998,
+      "confusion": {
+        "tn": 33680,
+        "fp": 10,
+        "fn": 26,
+        "tp": 26064
+      },
+      "importance": [
+        {
+          "feature": "IsHTTPS",
+          "weight": 7.4574
+        },
+        {
+          "feature": "DegitRatioInURL",
+          "weight": 5.29521
+        },
+        {
+          "feature": "LetterRatioInURL",
+          "weight": 4.72486
+        },
+        {
+          "feature": "SpacialCharRatioInURL",
+          "weight": 3.77778
+        },
+        {
+          "feature": "NoOfSelfRef",
+          "weight": 3.47991
+        },
+        {
+          "feature": "NoOfImage",
+          "weight": 3.21556
+        },
+        {
+          "feature": "NoOfExternalRef",
+          "weight": 3.1288
+        },
+        {
+          "feature": "LineOfCode",
+          "weight": 3.03985
+        }
+      ],
+      "importance_type": "Absolute standardized coefficient"
+    },
+    {
+      "name": "Random forest \u00b7 baseline",
+      "f1": 0.99975,
+      "precision": 0.99985,
+      "recall": 0.99966,
+      "false_positive_rate": 0.00012,
+      "balanced_accuracy": 0.99977,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion": {
+        "tn": 33686,
+        "fp": 4,
+        "fn": 9,
+        "tp": 26081
+      },
+      "importance": [
+        {
+          "feature": "LineOfCode",
+          "weight": 0.14715
+        },
+        {
+          "feature": "NoOfImage",
+          "weight": 0.12943
+        },
+        {
+          "feature": "NoOfExternalRef",
+          "weight": 0.12262
+        },
+        {
+          "feature": "NoOfSelfRef",
+          "weight": 0.10201
+        },
+        {
+          "feature": "NoOfCSS",
+          "weight": 0.10072
+        },
+        {
+          "feature": "NoOfJS",
+          "weight": 0.06043
+        },
+        {
+          "feature": "NoOfOtherSpecialCharsInURL",
+          "weight": 0.04273
+        },
+        {
+          "feature": "HasDescription",
+          "weight": 0.03905
+        }
+      ],
+      "importance_type": "Impurity-based importance"
+    },
+    {
+      "name": "Logistic regression \u00b7 weighted",
+      "f1": 0.99941,
+      "precision": 0.99958,
+      "recall": 0.99923,
+      "false_positive_rate": 0.00033,
+      "balanced_accuracy": 0.99945,
+      "pr_auc": 0.99997,
+      "roc_auc": 0.99997,
+      "confusion": {
+        "tn": 33679,
+        "fp": 11,
+        "fn": 20,
+        "tp": 26070
+      },
+      "importance": [
+        {
+          "feature": "IsHTTPS",
+          "weight": 6.8494
+        },
+        {
+          "feature": "NoOfSelfRef",
+          "weight": 4.94754
+        },
+        {
+          "feature": "NoOfImage",
+          "weight": 4.62226
+        },
+        {
+          "feature": "LineOfCode",
+          "weight": 4.61454
+        },
+        {
+          "feature": "DegitRatioInURL",
+          "weight": 4.43131
+        },
+        {
+          "feature": "NoOfExternalRef",
+          "weight": 4.28925
+        },
+        {
+          "feature": "LargestLineLength",
+          "weight": 4.02309
+        },
+        {
+          "feature": "LetterRatioInURL",
+          "weight": 3.79738
+        }
+      ],
+      "importance_type": "Absolute standardized coefficient"
+    },
+    {
+      "name": "Random forest \u00b7 weighted",
+      "f1": 0.99981,
+      "precision": 0.99988,
+      "recall": 0.99973,
+      "false_positive_rate": 9e-05,
+      "balanced_accuracy": 0.99982,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion": {
+        "tn": 33687,
+        "fp": 3,
+        "fn": 7,
+        "tp": 26083
+      },
+      "importance": [
+        {
+          "feature": "LineOfCode",
+          "weight": 0.15136
+        },
+        {
+          "feature": "NoOfImage",
+          "weight": 0.13449
+        },
+        {
+          "feature": "NoOfExternalRef",
+          "weight": 0.12559
+        },
+        {
+          "feature": "NoOfSelfRef",
+          "weight": 0.10328
+        },
+        {
+          "feature": "NoOfCSS",
+          "weight": 0.08617
+        },
+        {
+          "feature": "NoOfJS",
+          "weight": 0.05526
+        },
+        {
+          "feature": "HasDescription",
+          "weight": 0.04235
+        },
+        {
+          "feature": "HasCopyrightInfo",
+          "weight": 0.03208
+        }
+      ],
+      "importance_type": "Impurity-based importance"
+    }
+  ],
+  "preparation": {
+    "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "raw_rows": 235795,
+    "original_label_counts": {
+      "1": 134850,
+      "0": 100945
+    },
+    "label_semantics": {
+      "0": "phishing",
+      "1": "legitimate"
+    },
+    "removed_exact_url_duplicates": 425,
+    "conflicting_duplicate_url_labels": 0,
+    "remaining_rows": 235370,
+    "remaining_label_counts": {
+      "1": 134850,
+      "0": 100520
+    },
+    "distinct_normalized_exact_domains": 220086,
+    "numeric_features_kept": [
+      "URLLength",
+      "DomainLength",
+      "IsDomainIP",
+      "CharContinuationRate",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef"
+    ],
+    "excluded_probability_and_similarity_fields": [
+      "URLSimilarityIndex",
+      "TLDLegitimateProb",
+      "URLCharProb"
+    ],
+    "excluded_non_numeric_columns": [
+      "FILENAME",
+      "URL",
+      "Domain",
+      "TLD",
+      "Title"
+    ],
+    "group_definition": "Normalized exact domain field; not a registrable-domain or temporal split.",
+    "note": "Exclusions are conservative safeguards, not proof that other columns are leakage-free.",
+    "benchmark_rows": 235370,
+    "subset_seed": null,
+    "feature_overlap": {
+      "test_rows_matching_train_feature_hash": 10538,
+      "test_rows": 59780,
+      "test_match_fraction": 0.17628,
+      "exact_group_overlap": 0,
+      "note": "Hash-based exact numeric-feature overlap, independent of labels; possible tiny collision risk."
+    }
+  }
+}

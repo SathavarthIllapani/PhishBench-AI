@@ -1,0 +1,92 @@
+{
+  "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "raw_rows": 235795,
+  "original_label_counts": {
+    "1": 134850,
+    "0": 100945
+  },
+  "label_semantics": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "removed_exact_url_duplicates": 425,
+  "conflicting_duplicate_url_labels": 0,
+  "remaining_rows": 235370,
+  "remaining_label_counts": {
+    "1": 134850,
+    "0": 100520
+  },
+  "distinct_normalized_exact_domains": 220086,
+  "numeric_features_kept": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "CharContinuationRate",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS",
+    "LineOfCode",
+    "LargestLineLength",
+    "HasTitle",
+    "DomainTitleMatchScore",
+    "URLTitleMatchScore",
+    "HasFavicon",
+    "Robots",
+    "IsResponsive",
+    "NoOfURLRedirect",
+    "NoOfSelfRedirect",
+    "HasDescription",
+    "NoOfPopup",
+    "NoOfiFrame",
+    "HasExternalFormSubmit",
+    "HasSocialNet",
+    "HasSubmitButton",
+    "HasHiddenFields",
+    "HasPasswordField",
+    "Bank",
+    "Pay",
+    "Crypto",
+    "HasCopyrightInfo",
+    "NoOfImage",
+    "NoOfCSS",
+    "NoOfJS",
+    "NoOfSelfRef",
+    "NoOfEmptyRef",
+    "NoOfExternalRef"
+  ],
+  "excluded_probability_and_similarity_fields": [
+    "URLSimilarityIndex",
+    "TLDLegitimateProb",
+    "URLCharProb"
+  ],
+  "excluded_non_numeric_columns": [
+    "FILENAME",
+    "URL",
+    "Domain",
+    "TLD",
+    "Title"
+  ],
+  "group_definition": "Normalized exact domain field; not a registrable-domain or temporal split.",
+  "note": "Exclusions are conservative safeguards, not proof that other columns are leakage-free.",
+  "benchmark_rows": 235370,
+  "subset_seed": null,
+  "feature_overlap": {
+    "test_rows_matching_train_feature_hash": 10538,
+    "test_rows": 59780,
+    "test_match_fraction": 0.17628,
+    "exact_group_overlap": 0,
+    "note": "Hash-based exact numeric-feature overlap, independent of labels; possible tiny collision risk."
+  }
+}
