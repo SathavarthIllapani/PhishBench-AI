@@ -1,0 +1,266 @@
+{
+  "schema_version": "offline-lexical-v1",
+  "seed": 42,
+  "features": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "datasets": {
+    "phiusiil": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "source": "UCI PhiUSIIL (official dataset, DOI 10.1016/j.cose.2023.103545)"
+    },
+    "urlphish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+      "source": "URL-Phish V2 (matches uploaded count 116600; DOI 10.17632/65z9twcx3r.2)"
+    }
+  },
+  "protocol": "Recompute a common label-independent numeric URL measurement schema offline; discard training-source rows with exact URL, normalized exact-host or exact feature-fingerprint matches in target. Never tune on target; fixed 0.5 threshold. Full cleaned target retained.",
+  "warnings": [
+    "Source collection and target collection can differ in class prevalence and data collection methods.",
+    "Exact hosts and feature fingerprints are separated, but registrable-domain, near-duplicate, and temporal overlaps may remain.",
+    "Using target input fingerprints to define disjoint partitions is a dataset audit, not target-label model fitting; this is not a blind prospective test.",
+    "The shared feature schema differs from the 47-feature Phase 3 benchmark; cross-dataset scores cannot be directly attributed to a single factor.",
+    "Single seed initial result, not a validated measure of deployment performance.",
+    "Equal coarse feature vectors need not indicate identical websites. Strict purging can remove many valid records and shift the training class distribution."
+  ],
+  "directions": [
+    {
+      "direction": "PhiUSIIL \u2192 URL-Phish",
+      "split": {
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0,
+        "protocol": "strict"
+      },
+      "train": {
+        "rows": 42132,
+        "phishing": 40389,
+        "legitimate": 1743,
+        "phishing_rate": 0.95863
+      },
+      "test": {
+        "rows": 115231,
+        "phishing": 16590,
+        "legitimate": 98641,
+        "phishing_rate": 0.143972
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "f1": 0.28485,
+          "precision": 0.16856,
+          "recall": 0.91869,
+          "false_positive_rate": 0.76216,
+          "balanced_accuracy": 0.57826,
+          "pr_auc": 0.246,
+          "roc_auc": 0.53675,
+          "confusion": {
+            "tn": 23461,
+            "fp": 75180,
+            "fn": 1349,
+            "tp": 15241
+          },
+          "accuracy": 0.33586
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "f1": 0.2616,
+          "precision": 0.1508,
+          "recall": 0.98656,
+          "false_positive_rate": 0.93441,
+          "balanced_accuracy": 0.52607,
+          "pr_auc": 0.15352,
+          "roc_auc": 0.539,
+          "confusion": {
+            "tn": 6470,
+            "fp": 92171,
+            "fn": 223,
+            "tp": 16367
+          },
+          "accuracy": 0.19818
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "f1": 0.23983,
+          "precision": 0.14412,
+          "recall": 0.71398,
+          "false_positive_rate": 0.71312,
+          "balanced_accuracy": 0.50043,
+          "pr_auc": 0.23889,
+          "roc_auc": 0.54965,
+          "confusion": {
+            "tn": 28298,
+            "fp": 70343,
+            "fn": 4745,
+            "tp": 11845
+          },
+          "accuracy": 0.34837
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "f1": 0.26108,
+          "precision": 0.1505,
+          "recall": 0.98415,
+          "false_positive_rate": 0.93427,
+          "balanced_accuracy": 0.52494,
+          "pr_auc": 0.13847,
+          "roc_auc": 0.48351,
+          "confusion": {
+            "tn": 6484,
+            "fp": 92157,
+            "fn": 263,
+            "tp": 16327
+          },
+          "accuracy": 0.19796
+        }
+      ]
+    },
+    {
+      "direction": "URL-Phish \u2192 PhiUSIIL",
+      "split": {
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0,
+        "protocol": "strict"
+      },
+      "train": {
+        "rows": 28580,
+        "phishing": 5367,
+        "legitimate": 23213,
+        "phishing_rate": 0.187789
+      },
+      "test": {
+        "rows": 235370,
+        "phishing": 100520,
+        "legitimate": 134850,
+        "phishing_rate": 0.427072
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "f1": 0.49566,
+          "precision": 0.61581,
+          "recall": 0.41474,
+          "false_positive_rate": 0.19287,
+          "balanced_accuracy": 0.61093,
+          "pr_auc": 0.61478,
+          "roc_auc": 0.48591,
+          "confusion": {
+            "tn": 108841,
+            "fp": 26009,
+            "fn": 58830,
+            "tp": 41690
+          },
+          "accuracy": 0.63955
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "f1": 0.56634,
+          "precision": 0.96027,
+          "recall": 0.40159,
+          "false_positive_rate": 0.01238,
+          "balanced_accuracy": 0.6946,
+          "pr_auc": 0.6859,
+          "roc_auc": 0.62462,
+          "confusion": {
+            "tn": 133180,
+            "fp": 1670,
+            "fn": 60152,
+            "tp": 40368
+          },
+          "accuracy": 0.73734
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "f1": 0.41426,
+          "precision": 0.34051,
+          "recall": 0.52877,
+          "false_positive_rate": 0.76337,
+          "balanced_accuracy": 0.3827,
+          "pr_auc": 0.6279,
+          "roc_auc": 0.49327,
+          "confusion": {
+            "tn": 31909,
+            "fp": 102941,
+            "fn": 47368,
+            "tp": 53152
+          },
+          "accuracy": 0.36139
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "f1": 0.51852,
+          "precision": 0.5423,
+          "recall": 0.49674,
+          "false_positive_rate": 0.31252,
+          "balanced_accuracy": 0.59211,
+          "pr_auc": 0.68594,
+          "roc_auc": 0.61793,
+          "confusion": {
+            "tn": 92707,
+            "fp": 42143,
+            "fn": 50588,
+            "tp": 49932
+          },
+          "accuracy": 0.60602
+        }
+      ]
+    }
+  ],
+  "overlap_protocol": "strict"
+}

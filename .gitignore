@@ -23,3 +23,5 @@ results/*.json
 !results/phiusiil_group.json
 
 !results/phiusiil_duplicate_aware.json
+!results/cross_dataset.json
+!results/cross_dataset_host_only.json

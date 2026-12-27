@@ -184,6 +184,59 @@ The full cleaned dataset was split using **184,939 connected groups**. The new h
 
 See [the Phase 3 benchmark JSON](results/phiusiil_duplicate_aware.json). All 12 automated checks passed in the development environment. The remaining near-perfect scores demand independent cross-dataset and feature-provenance evaluation, not a claim of real-world security.
 
+## Phase 4: Does the model work on a different dataset?
+
+Like an exam from a different school, an unfamiliar dataset may use different examples, class proportions and collection rules. We now use a second published dataset to measure how the same model behaves outside the dataset it learned from.
+
+Download [URL-Phish version 2](https://data.mendeley.com/datasets/65z9twcx3r/2) (DOI 10.17632/65z9twcx3r.2). The uploaded file matches V2 metadata: 116,600 raw records, 100,000 benign and 16,600 phishing. We found 1,369 repeated URL strings in the uploaded file. The archive and separate CSV supplied for this experiment were byte-identical after extraction. We have not independently matched their checksum against the publication repository.
+
+```bash
+python cross_dataset.py --phiusiil "data/phiusiil+phishing+url+dataset.zip" --urlphish "data/Dataset.csv"
+```
+
+The script can read each original ZIP (one CSV member) or CSV directly. Adjust paths to match your downloaded files. Both raw datasets remain local and must not be committed.
+
+A second, less aggressive overlap policy keeps distinct URL/host records even when their numerical measurements coincide:
+
+```bash
+python cross_dataset.py --phiusiil "data/phiusiil+phishing+url+dataset.zip" --urlphish "data/Dataset.csv" --protocol host-only --output results/cross_dataset_host_only.json
+```
+
+### Shared evaluation protocol
+
+- Recompute the same 10 numeric measurements from locally stored URL strings using one deterministic extractor, without opening any addresses. This avoids depending on potentially incompatible precomputed feature conventions.
+- Normalize both labels so 1 always means phishing internally.
+- Train on one dataset and test on all cleaned records of the other dataset, and then reverse directions.
+- Remove overlapping source-training records using exact URL and normalized exact host. The strict protocol also removes equal numeric feature fingerprints.
+- Keep the full cleaned target unchanged and fit all model transformations and class weights on source training data only. Threshold is fixed at 0.5. No target-label tuning.
+- Report the number of excluded records, remaining class distributions, F1, recall, false-positive rate, balanced accuracy, ROC-AUC and confusion matrix.
+
+### Initial strict-protocol findings
+
+| Model | PhiUSIIL → URL-Phish F1 | URL-Phish → PhiUSIIL F1 |
+|---|---:|---:|
+| Logistic Regression | 28.485% | 49.566% |
+| Weighted Logistic Regression | 23.983% | 41.426% |
+| Random Forest | 26.160% | 56.634% |
+| Weighted Random Forest | 26.108% | 51.852% |
+
+**A key qualification:** strict matching on a coarse feature schema excluded 193,238 of 235,370 PhiUSIIL records (82.10%) when URL-Phish was the target, leaving 42,132 source training rows. The remaining training set was 95.863% phishing, but the target was 14.397% phishing. In the reverse direction it excluded 86,651 of 115,231 source records. An identical numerical vector is not proof that records are the same website. This is a conservative sensitivity protocol, not proof that eliminated records were contaminated.
+
+### Host-disjoint sensitivity results
+
+| Model | PhiUSIIL → URL-Phish F1 | URL-Phish → PhiUSIIL F1 |
+|---|---:|---:|
+| Logistic Regression | 26.431% | 51.506% |
+| Weighted Logistic Regression | 26.442% | 53.463% |
+| Random Forest | 26.157% | 60.231% |
+| Weighted Random Forest | 26.161% | 67.050% |
+
+The host-only protocol retained 226,364 and 103,478 source training records, respectively. Both directions retain zero exact URL and normalized exact host overlap. Equal numeric measurements may remain (reported explicitly). These are initial exploratory results, and different retained source samples and class proportions confound direct comparisons.
+
+See [strict report](results/cross_dataset.json) and [host-only report](results/cross_dataset_host_only.json). All 16 automated checks passed in the development environment.
+
+Cross-dataset results are much lower than the previous single-dataset F1 scores. However, the shared 10-feature representation and changed training distributions differ from Phase 3's 47 features, so this cannot isolate the effect of distribution shift or leakage. The new results are initial single-seed experiments, not proof of production performance.
+
 ## What is completed and what comes next?
 
 | Research milestone | Status |
@@ -192,7 +245,8 @@ See [the Phase 3 benchmark JSON](results/phiusiil_duplicate_aware.json). All 12 
 | Real UCI data preparation and initial audit | Implemented |
 | Exact-domain and feature-fingerprint disjoint grouping | Implemented |
 | Registrable-domain and near-duplicate separation | Planned |
-| Cross-dataset and time-based validation | Planned |
+| Bidirectional cross-dataset evaluation (initial experiments) | Implemented |
+| Registrable-domain and time-based independent validation | Planned |
 | Repeated experiments and uncertainty intervals | Planned |
 | Publication-oriented literature review and research report | Ongoing |
 
@@ -212,6 +266,7 @@ PhishBench-AI/
 ├── phishbench/                Core experiment engine
 ├── prepare_phiusiil.py         Real dataset preparation
 ├── duplicate_aware.py         Phase 3 grouping and benchmark
+├── cross_dataset.py           Phase 4 shared-schema external evaluation
 ├── static/                    Browser dashboard
 ├── tests/                     Automated checks
 ├── results/                   Aggregate experiment reports
@@ -235,6 +290,7 @@ This is an independent defensive research project inspired by published research
 - Kulkarni et al., *From ML to LLM: Evaluating the Robustness of Phishing Web Page Detection Models against Adversarial Attacks*, ACM DTRAP 2025. [DOI](https://doi.org/10.1145/3737295)
 - Prasad & Chandra, PhiUSIIL, *Computers & Security* 136 (2024). [DOI](https://doi.org/10.1016/j.cose.2023.103545) · [Dataset](https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset)
 - Yuan et al., Multi-SpacePhish, ACM DTRAP 2024. [DOI](https://doi.org/10.1145/3638253)
+- Dam Minh, Linh; Tran Cong, Hung, URL-Phish V2 (2026). [Dataset DOI](https://doi.org/10.17632/65z9twcx3r.2) (CC BY 4.0)
 - Dalton et al., PhreshPhish (2025). [arXiv](https://arxiv.org/abs/2507.10854)
 - *Auditing Cross-Dataset Generalization in Explainable Phishing URL Detection* (2026). [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11746849)
 
