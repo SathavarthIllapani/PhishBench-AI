@@ -248,6 +248,10 @@ Across 24 matched comparisons, component weighting improved balanced accuracy in
 
 See the [mitigation report](MITIGATION.md) and [aggregate results](results/mitigation.json). The method is an exploratory combination of established weighting ideas. It does not use target labels for training or selection, and improvement is not guaranteed.
 
+## Phase 14 — Research manuscript and professor demonstration
+
+The main finding is not that phishing detection is solved. It is that a model can score extremely well inside one collection while performing poorly or confidently making mistakes on another. The completed studies and negative mitigation findings are summarized in the [working manuscript](MANUSCRIPT.md). The [demo and reproduction guide](DEMO_GUIDE.md) explains the project from scratch, and the [proposed supervised research extension](RESEARCH_PROPOSAL.md) outlines a fresh third-dataset study. These are working research materials, not a peer-reviewed publication or a claim of affiliation with any professor.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
