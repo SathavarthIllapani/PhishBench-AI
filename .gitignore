@@ -29,3 +29,6 @@ results/*.json
 !results/shortcuts.json
 !results/group_validation.json
 !results/domain_shift.json
+!results/explanations.json
+!results/advanced_models.json
+!results/significance.json

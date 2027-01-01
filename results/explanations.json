@@ -1,0 +1,1394 @@
+{
+  "schema": "offline-lexical-v1",
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "model_seed": 42,
+  "datasets": {
+    "PhiUSIIL": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "URL-Phish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "probe_per_dataset": 16,
+  "background_per_dataset": 8,
+  "panel_seeds": [
+    42,
+    43
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "method": "Exact interventional Shapley values for positive-class probability under each finite empirical background, all 1024 coalitions. Common balanced-by-collection unlabeled probe and reference panels, disjoint within each panel. No SHAP library used.",
+  "limitations": [
+    "Shared probe/background records may be in either training population; explanations are retrospective diagnostics, not held-out performance.",
+    "Panels are small and two draws only assess sensitivity. Results are exact for the chosen finite reference and probe rows, not population values.",
+    "Hybrid feature combinations may be unrealistic because correlated features are intervened on independently.",
+    "Importance does not establish causation. The target labels are not used in fitting or explanation sampling."
+  ],
+  "directions": [
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 9006,
+        "source_training_rows": 226364,
+        "source_training_phishing": 97628,
+        "source_training_legitimate": 128736,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 184232
+      },
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.26431,
+            "precision": 0.15262,
+            "recall": 0.98559,
+            "false_positive_rate": 0.92038,
+            "balanced_accuracy": 0.53261,
+            "pr_auc": 0.24335,
+            "roc_auc": 0.6436,
+            "confusion": {
+              "tn": 7854,
+              "fp": 90787,
+              "fn": 239,
+              "tp": 16351
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8045004201140761,
+              "mean_probe_probability": 0.744516913389466,
+              "max_additivity_error": 9.298117831235686e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.08721113897215488,
+                  "mean_signed": -0.02126812030156227
+                },
+                "host_length": {
+                  "mean_abs": 0.155604013257997,
+                  "mean_signed": 0.025341060458949387
+                },
+                "letter_count": {
+                  "mean_abs": 0.08746705943732869,
+                  "mean_signed": -0.011239499067775396
+                },
+                "digit_count": {
+                  "mean_abs": 0.07044091715809239,
+                  "mean_signed": -0.02608081161399392
+                },
+                "other_char_count": {
+                  "mean_abs": 0.0714880123553914,
+                  "mean_signed": -0.02451158296003999
+                },
+                "path_length": {
+                  "mean_abs": 0.04732106289180707,
+                  "mean_signed": -0.01085321987121821
+                },
+                "query_length": {
+                  "mean_abs": 7.370024072220455e-17,
+                  "mean_signed": -3.1051668435382558e-18
+                },
+                "fragment_length": {
+                  "mean_abs": 3.302714973752389e-05,
+                  "mean_signed": 2.1810630062473843e-05
+                },
+                "has_https": {
+                  "mean_abs": 0.17666236284380082,
+                  "mean_signed": -0.00618202063637651
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.02670349303202808,
+                  "mean_signed": 0.014788876637344166
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8034609868212302,
+              "mean_probe_probability": 0.5302900821349024,
+              "max_additivity_error": 9.992007221626409e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.0875426922684692,
+                  "mean_signed": -0.06704983156689542
+                },
+                "host_length": {
+                  "mean_abs": 0.15063102619017224,
+                  "mean_signed": 0.017876988029302883
+                },
+                "letter_count": {
+                  "mean_abs": 0.10081214535389849,
+                  "mean_signed": -0.06757936812159787
+                },
+                "digit_count": {
+                  "mean_abs": 0.04335616742525453,
+                  "mean_signed": -0.027057618821518203
+                },
+                "other_char_count": {
+                  "mean_abs": 0.08675421606389346,
+                  "mean_signed": -0.06136187273705498
+                },
+                "path_length": {
+                  "mean_abs": 0.09837531094659432,
+                  "mean_signed": -0.07723513942133914
+                },
+                "query_length": {
+                  "mean_abs": 0.002648804669656825,
+                  "mean_signed": -0.002224167676248858
+                },
+                "fragment_length": {
+                  "mean_abs": 1.2964064793654153e-16,
+                  "mean_signed": -5.494779739143577e-18
+                },
+                "has_https": {
+                  "mean_abs": 0.15574856209640825,
+                  "mean_signed": 0.014987989513036436
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.018193925601896286,
+                  "mean_signed": -0.003527883884012924
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9151515151515152,
+            "top3_a": [
+              "has_https",
+              "host_length",
+              "letter_count"
+            ],
+            "top3_b": [
+              "has_https",
+              "host_length",
+              "letter_count"
+            ],
+            "top3_shared": 3
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.26157,
+            "precision": 0.15077,
+            "recall": 0.98644,
+            "false_positive_rate": 0.93445,
+            "balanced_accuracy": 0.52599,
+            "pr_auc": 0.13931,
+            "roc_auc": 0.48791,
+            "confusion": {
+              "tn": 6466,
+              "fp": 92175,
+              "fn": 225,
+              "tp": 16365
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8751402155059358,
+              "mean_probe_probability": 0.7517502921289771,
+              "max_additivity_error": 9.992007221626409e-16,
+              "max_direct_prediction_error": 8.673617379884035e-19,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.01698481305944023,
+                  "mean_signed": -0.012068727404527479
+                },
+                "host_length": {
+                  "mean_abs": 0.007203069174534562,
+                  "mean_signed": -0.00205983413440238
+                },
+                "letter_count": {
+                  "mean_abs": 0.005861594542094775,
+                  "mean_signed": -0.004364230238495986
+                },
+                "digit_count": {
+                  "mean_abs": 0.01837992431974094,
+                  "mean_signed": -0.011413963425503128
+                },
+                "other_char_count": {
+                  "mean_abs": 0.017671690074667616,
+                  "mean_signed": -0.014408411524500113
+                },
+                "path_length": {
+                  "mean_abs": 0.16927099438781462,
+                  "mean_signed": -0.06688233277155066
+                },
+                "query_length": {
+                  "mean_abs": 8.382425586502989e-17,
+                  "mean_signed": 2.419115146450172e-17
+                },
+                "fragment_length": {
+                  "mean_abs": 0.00020522721453338584,
+                  "mean_signed": -0.00016288620196403707
+                },
+                "has_https": {
+                  "mean_abs": 0.10777513022773508,
+                  "mean_signed": 0.0061276512365983134
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.03622266787104071,
+                  "mean_signed": -0.01815718891261315
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8725350319519376,
+              "mean_probe_probability": 0.5655095951089235,
+              "max_additivity_error": 1.1102230246251565e-15,
+              "max_direct_prediction_error": 6.938893903907228e-18,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.01877529773353271,
+                  "mean_signed": -0.014920071031514916
+                },
+                "host_length": {
+                  "mean_abs": 0.008337519186007378,
+                  "mean_signed": -0.006849030796728694
+                },
+                "letter_count": {
+                  "mean_abs": 0.0033871363816654694,
+                  "mean_signed": -0.0008134273641185894
+                },
+                "digit_count": {
+                  "mean_abs": 0.021293604621592088,
+                  "mean_signed": -0.01985618811530676
+                },
+                "other_char_count": {
+                  "mean_abs": 0.025450330320432975,
+                  "mean_signed": -0.012671326235613864
+                },
+                "path_length": {
+                  "mean_abs": 0.24730883755820388,
+                  "mean_signed": -0.1758616942412424
+                },
+                "query_length": {
+                  "mean_abs": 0.0006837179662046273,
+                  "mean_signed": -0.000373252670515614
+                },
+                "fragment_length": {
+                  "mean_abs": 1.5205672200567126e-16,
+                  "mean_signed": 5.244593959377174e-18
+                },
+                "has_https": {
+                  "mean_abs": 0.1112334565201851,
+                  "mean_signed": -0.04251734408497514
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.0601047666892522,
+                  "mean_signed": -0.0331631023029983
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9757575757575757,
+            "top3_a": [
+              "path_length",
+              "has_https",
+              "host_dot_count"
+            ],
+            "top3_b": [
+              "path_length",
+              "has_https",
+              "host_dot_count"
+            ],
+            "top3_shared": 3
+          }
+        }
+      }
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 11753,
+        "source_training_rows": 103478,
+        "source_training_phishing": 12641,
+        "source_training_legitimate": 90837,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 74898
+      },
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.51506,
+            "precision": 0.96826,
+            "recall": 0.35085,
+            "false_positive_rate": 0.00857,
+            "balanced_accuracy": 0.67114,
+            "pr_auc": 0.66313,
+            "roc_auc": 0.52794,
+            "confusion": {
+              "tn": 133694,
+              "fp": 1156,
+              "fn": 65253,
+              "tp": 35267
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.2646283588215119,
+              "mean_probe_probability": 0.23784286601259338,
+              "max_additivity_error": 1.2212453270876722e-15,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.005809707473977277,
+                  "mean_signed": -0.004985193327151314
+                },
+                "host_length": {
+                  "mean_abs": 0.10896158268267088,
+                  "mean_signed": -0.029568320408913426
+                },
+                "letter_count": {
+                  "mean_abs": 0.035036517244326916,
+                  "mean_signed": 0.029319418426597535
+                },
+                "digit_count": {
+                  "mean_abs": 0.12158460448740507,
+                  "mean_signed": -0.03457100575464456
+                },
+                "other_char_count": {
+                  "mean_abs": 0.04346140563420451,
+                  "mean_signed": -0.035238518372598705
+                },
+                "path_length": {
+                  "mean_abs": 0.00035667644003349174,
+                  "mean_signed": -0.0003408242496015122
+                },
+                "query_length": {
+                  "mean_abs": 2.56465617785483e-17,
+                  "mean_signed": 5.943858946531516e-19
+                },
+                "fragment_length": {
+                  "mean_abs": 0.0037660397489013937,
+                  "mean_signed": 0.0015502612291399976
+                },
+                "has_https": {
+                  "mean_abs": 0.11521813443651352,
+                  "mean_signed": 0.004319558692977306
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.059027811120323105,
+                  "mean_signed": 0.04272913095527611
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.31437548997690645,
+              "mean_probe_probability": 0.13240202945833895,
+              "max_additivity_error": 4.440892098500626e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.008382394183986544,
+                  "mean_signed": -0.0032795634011349353
+                },
+                "host_length": {
+                  "mean_abs": 0.07084655600707722,
+                  "mean_signed": -0.014191847510184109
+                },
+                "letter_count": {
+                  "mean_abs": 0.041368760250892325,
+                  "mean_signed": 0.01813123883692961
+                },
+                "digit_count": {
+                  "mean_abs": 0.1766013918904929,
+                  "mean_signed": -0.12927025825183344
+                },
+                "other_char_count": {
+                  "mean_abs": 0.056486411045922974,
+                  "mean_signed": -0.01642431395492027
+                },
+                "path_length": {
+                  "mean_abs": 0.0005088124121103278,
+                  "mean_signed": -0.00044120111621032555
+                },
+                "query_length": {
+                  "mean_abs": 0.005180135892350577,
+                  "mean_signed": -0.003667883814320953
+                },
+                "fragment_length": {
+                  "mean_abs": 4.890779438421356e-17,
+                  "mean_signed": 1.5059322485665655e-17
+                },
+                "has_https": {
+                  "mean_abs": 0.10801158399953223,
+                  "mean_signed": -0.009605764329743527
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.05845691447112908,
+                  "mean_signed": -0.023223866977149565
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9515151515151514,
+            "top3_a": [
+              "digit_count",
+              "has_https",
+              "host_length"
+            ],
+            "top3_b": [
+              "digit_count",
+              "has_https",
+              "host_length"
+            ],
+            "top3_shared": 3
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.60231,
+            "precision": 0.98715,
+            "recall": 0.43337,
+            "false_positive_rate": 0.0042,
+            "balanced_accuracy": 0.71458,
+            "pr_auc": 0.80013,
+            "roc_auc": 0.75292,
+            "confusion": {
+              "tn": 134283,
+              "fp": 567,
+              "fn": 56958,
+              "tp": 43562
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.3059758757770694,
+              "mean_probe_probability": 0.24927770452564846,
+              "max_additivity_error": 5.551115123125783e-16,
+              "max_direct_prediction_error": 1.1102230246251565e-16,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.06311780308498696,
+                  "mean_signed": -0.025473398798744634
+                },
+                "host_length": {
+                  "mean_abs": 0.055462266973037994,
+                  "mean_signed": -0.010613781307800808
+                },
+                "letter_count": {
+                  "mean_abs": 0.017708334466586782,
+                  "mean_signed": -0.01068519073702108
+                },
+                "digit_count": {
+                  "mean_abs": 0.14081662139919954,
+                  "mean_signed": -0.052581775543734034
+                },
+                "other_char_count": {
+                  "mean_abs": 0.027433327961901042,
+                  "mean_signed": 0.002413648847961924
+                },
+                "path_length": {
+                  "mean_abs": 0.02370873875082363,
+                  "mean_signed": 0.008410798250748372
+                },
+                "query_length": {
+                  "mean_abs": 3.1349610949961244e-17,
+                  "mean_signed": 4.833679185631665e-19
+                },
+                "fragment_length": {
+                  "mean_abs": 0.001394072291369969,
+                  "mean_signed": -0.0005156709772929927
+                },
+                "has_https": {
+                  "mean_abs": 0.08103004108119168,
+                  "mean_signed": 0.009097071201409748
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.04656579955586827,
+                  "mean_signed": 0.023250127813052603
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.33988543836937235,
+              "mean_probe_probability": 0.08001643286332735,
+              "max_additivity_error": 5.134781488891349e-16,
+              "max_direct_prediction_error": 1.1102230246251565e-16,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.05099823001157416,
+                  "mean_signed": -0.03041633916461719
+                },
+                "host_length": {
+                  "mean_abs": 0.035057087581627414,
+                  "mean_signed": -0.03433079302905763
+                },
+                "letter_count": {
+                  "mean_abs": 0.015041061284025412,
+                  "mean_signed": 0.00033095298439154465
+                },
+                "digit_count": {
+                  "mean_abs": 0.15055093288263757,
+                  "mean_signed": -0.11219642570597751
+                },
+                "other_char_count": {
+                  "mean_abs": 0.021947390179155334,
+                  "mean_signed": -0.0115621580077112
+                },
+                "path_length": {
+                  "mean_abs": 0.04517109665567952,
+                  "mean_signed": -0.04138836329270244
+                },
+                "query_length": {
+                  "mean_abs": 0.005921107633321941,
+                  "mean_signed": 0.005921107633321941
+                },
+                "fragment_length": {
+                  "mean_abs": 5.3043218594942475e-17,
+                  "mean_signed": -8.764518250010222e-18
+                },
+                "has_https": {
+                  "mean_abs": 0.08345209681642493,
+                  "mean_signed": -0.02146194162704561
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.03418526984937573,
+                  "mean_signed": -0.014765045296646982
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9151515151515152,
+            "top3_a": [
+              "digit_count",
+              "has_https",
+              "url_length"
+            ],
+            "top3_b": [
+              "digit_count",
+              "has_https",
+              "url_length"
+            ],
+            "top3_shared": 3
+          }
+        }
+      }
+    },
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.28485,
+            "precision": 0.16856,
+            "recall": 0.91869,
+            "false_positive_rate": 0.76216,
+            "balanced_accuracy": 0.57826,
+            "pr_auc": 0.246,
+            "roc_auc": 0.53675,
+            "confusion": {
+              "tn": 23461,
+              "fp": 75180,
+              "fn": 1349,
+              "tp": 15241
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.7972760680224935,
+              "mean_probe_probability": 0.7113979177732777,
+              "max_additivity_error": 6.661338147750939e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.044599513239834125,
+                  "mean_signed": -0.022628891636696548
+                },
+                "host_length": {
+                  "mean_abs": 0.013804565856613913,
+                  "mean_signed": 0.003418294124438767
+                },
+                "letter_count": {
+                  "mean_abs": 0.021549793920477237,
+                  "mean_signed": -0.012523325492520257
+                },
+                "digit_count": {
+                  "mean_abs": 0.045536201457774636,
+                  "mean_signed": -0.01573584885972444
+                },
+                "other_char_count": {
+                  "mean_abs": 0.09455633661450334,
+                  "mean_signed": -0.03349746545886752
+                },
+                "path_length": {
+                  "mean_abs": 0.03158263025565134,
+                  "mean_signed": -0.012330212080478459
+                },
+                "query_length": {
+                  "mean_abs": 9.461819357541177e-17,
+                  "mean_signed": -5.293771780527489e-18
+                },
+                "fragment_length": {
+                  "mean_abs": 1.4180351898578126e-05,
+                  "mean_signed": -1.0080678630297646e-05
+                },
+                "has_https": {
+                  "mean_abs": 0.2058058930055582,
+                  "mean_signed": -0.015347675444589542
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.03811510458536628,
+                  "mean_signed": 0.022777055277852433
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.6988147148182768,
+              "mean_probe_probability": 0.5428437575541825,
+              "max_additivity_error": 4.440892098500626e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.04693201446406624,
+                  "mean_signed": -0.028725207775780782
+                },
+                "host_length": {
+                  "mean_abs": 0.014472528283757165,
+                  "mean_signed": 0.00040248257005337865
+                },
+                "letter_count": {
+                  "mean_abs": 0.02727531177094739,
+                  "mean_signed": -0.011402270628984827
+                },
+                "digit_count": {
+                  "mean_abs": 0.0450328085639219,
+                  "mean_signed": -0.03185149318476356
+                },
+                "other_char_count": {
+                  "mean_abs": 0.09783175043466187,
+                  "mean_signed": -0.05793565802564582
+                },
+                "path_length": {
+                  "mean_abs": 0.0670429339043917,
+                  "mean_signed": -0.046937488614745435
+                },
+                "query_length": {
+                  "mean_abs": 0.0029059118015381806,
+                  "mean_signed": -0.001924338606644953
+                },
+                "fragment_length": {
+                  "mean_abs": 1.121849204778444e-16,
+                  "mean_signed": -3.68418836685137e-17
+                },
+                "has_https": {
+                  "mean_abs": 0.1965479125070455,
+                  "mean_signed": 0.03249658315773711
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.02706771197586555,
+                  "mean_signed": -0.0100935661553195
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.8787878787878788,
+            "top3_a": [
+              "has_https",
+              "other_char_count",
+              "digit_count"
+            ],
+            "top3_b": [
+              "has_https",
+              "other_char_count",
+              "path_length"
+            ],
+            "top3_shared": 2
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.2616,
+            "precision": 0.1508,
+            "recall": 0.98656,
+            "false_positive_rate": 0.93441,
+            "balanced_accuracy": 0.52607,
+            "pr_auc": 0.15352,
+            "roc_auc": 0.539,
+            "confusion": {
+              "tn": 6470,
+              "fp": 92171,
+              "fn": 223,
+              "tp": 16367
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8994310123306887,
+              "mean_probe_probability": 0.7721252424817444,
+              "max_additivity_error": 9.298117831235686e-16,
+              "max_direct_prediction_error": 1.3877787807814457e-17,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.022724027783728156,
+                  "mean_signed": -0.015851367083581234
+                },
+                "host_length": {
+                  "mean_abs": 0.008645368682854804,
+                  "mean_signed": -0.006595604953099278
+                },
+                "letter_count": {
+                  "mean_abs": 0.006000412890858012,
+                  "mean_signed": -0.004769465025306737
+                },
+                "digit_count": {
+                  "mean_abs": 0.016257225108975377,
+                  "mean_signed": -0.010504082996537746
+                },
+                "other_char_count": {
+                  "mean_abs": 0.025803794433388663,
+                  "mean_signed": -0.02222635667046925
+                },
+                "path_length": {
+                  "mean_abs": 0.13678275228605816,
+                  "mean_signed": -0.05297787004563881
+                },
+                "query_length": {
+                  "mean_abs": 9.716905046695086e-17,
+                  "mean_signed": -2.799105086705201e-18
+                },
+                "fragment_length": {
+                  "mean_abs": 0.00019288272975079429,
+                  "mean_signed": -0.00012185250362145797
+                },
+                "has_https": {
+                  "mean_abs": 0.10045884468202176,
+                  "mean_signed": 0.000767792377371521
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.03211679431583008,
+                  "mean_signed": -0.015026962948061134
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.8805995313348259,
+              "mean_probe_probability": 0.6052620412990926,
+              "max_additivity_error": 1.1796119636642288e-15,
+              "max_direct_prediction_error": 2.7755575615628914e-17,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.02186333439100422,
+                  "mean_signed": -0.016536090972827943
+                },
+                "host_length": {
+                  "mean_abs": 0.008609832151130222,
+                  "mean_signed": -0.0050413752574318665
+                },
+                "letter_count": {
+                  "mean_abs": 0.00658286787682162,
+                  "mean_signed": -0.0037054929894460163
+                },
+                "digit_count": {
+                  "mean_abs": 0.02589731816303021,
+                  "mean_signed": -0.02408939373424773
+                },
+                "other_char_count": {
+                  "mean_abs": 0.03832942554020551,
+                  "mean_signed": -0.01586582752268032
+                },
+                "path_length": {
+                  "mean_abs": 0.20095825938526135,
+                  "mean_signed": -0.14394900084674148
+                },
+                "query_length": {
+                  "mean_abs": 6.092664930563574e-05,
+                  "mean_signed": -5.4416232638938775e-05
+                },
+                "fragment_length": {
+                  "mean_abs": 1.660596870047151e-16,
+                  "mean_signed": -7.313600500880538e-17
+                },
+                "has_https": {
+                  "mean_abs": 0.10576391895549858,
+                  "mean_signed": -0.0357628733235314
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.051021160403602286,
+                  "mean_signed": -0.030333019156187975
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9757575757575757,
+            "top3_a": [
+              "path_length",
+              "has_https",
+              "host_dot_count"
+            ],
+            "top3_b": [
+              "path_length",
+              "has_https",
+              "host_dot_count"
+            ],
+            "top3_shared": 3
+          }
+        }
+      }
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "models": {
+        "Logistic regression \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.49566,
+            "precision": 0.61581,
+            "recall": 0.41474,
+            "false_positive_rate": 0.19287,
+            "balanced_accuracy": 0.61093,
+            "pr_auc": 0.61478,
+            "roc_auc": 0.48591,
+            "confusion": {
+              "tn": 108841,
+              "fp": 26009,
+              "fn": 58830,
+              "tp": 41690
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.30303239586580544,
+              "mean_probe_probability": 0.3523567990974987,
+              "max_additivity_error": 9.992007221626409e-16,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.010107514863525117,
+                  "mean_signed": -0.00857040337943895
+                },
+                "host_length": {
+                  "mean_abs": 0.11051253675446769,
+                  "mean_signed": -0.02093053495682015
+                },
+                "letter_count": {
+                  "mean_abs": 0.019161838483992333,
+                  "mean_signed": 0.016228516153428015
+                },
+                "digit_count": {
+                  "mean_abs": 0.09082978884103973,
+                  "mean_signed": -0.02495968876844406
+                },
+                "other_char_count": {
+                  "mean_abs": 0.006358102299206211,
+                  "mean_signed": 0.0050037549187218035
+                },
+                "path_length": {
+                  "mean_abs": 0.008603851724071673,
+                  "mean_signed": 0.008125832843317977
+                },
+                "query_length": {
+                  "mean_abs": 3.733528429893114e-17,
+                  "mean_signed": 6.754245395812477e-18
+                },
+                "fragment_length": {
+                  "mean_abs": 0.0006606137171799289,
+                  "mean_signed": -0.0002614217084963626
+                },
+                "has_https": {
+                  "mean_abs": 0.1528790677369819,
+                  "mean_signed": 0.009843948268734002
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.09834222058092025,
+                  "mean_signed": 0.06484439986069093
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.416486869658764,
+              "mean_probe_probability": 0.2848666359116657,
+              "max_additivity_error": 1.1102230246251565e-15,
+              "max_direct_prediction_error": 0.0,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.013503756761709756,
+                  "mean_signed": -0.004948694390936914
+                },
+                "host_length": {
+                  "mean_abs": 0.08515300754170613,
+                  "mean_signed": -0.014503037944401522
+                },
+                "letter_count": {
+                  "mean_abs": 0.02028242466290015,
+                  "mean_signed": 0.007771456737419234
+                },
+                "digit_count": {
+                  "mean_abs": 0.1358266065873139,
+                  "mean_signed": -0.08246750303056699
+                },
+                "other_char_count": {
+                  "mean_abs": 0.008074190457098746,
+                  "mean_signed": 0.0017511083343857389
+                },
+                "path_length": {
+                  "mean_abs": 0.010806817261630252,
+                  "mean_signed": 0.009340330643612779
+                },
+                "query_length": {
+                  "mean_abs": 0.0018932105771187232,
+                  "mean_signed": 0.0015344581959636178
+                },
+                "fragment_length": {
+                  "mean_abs": 7.758842545580865e-17,
+                  "mean_signed": -3.338910536306839e-17
+                },
+                "has_https": {
+                  "mean_abs": 0.1541811620464229,
+                  "mean_signed": -0.023865474726316394
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.08554201641853497,
+                  "mean_signed": -0.026232877566257952
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9393939393939393,
+            "top3_a": [
+              "has_https",
+              "host_length",
+              "host_dot_count"
+            ],
+            "top3_b": [
+              "has_https",
+              "digit_count",
+              "host_dot_count"
+            ],
+            "top3_shared": 2
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "target_metrics": {
+            "f1": 0.56634,
+            "precision": 0.96027,
+            "recall": 0.40159,
+            "false_positive_rate": 0.01238,
+            "balanced_accuracy": 0.6946,
+            "pr_auc": 0.6859,
+            "roc_auc": 0.62462,
+            "confusion": {
+              "tn": 133180,
+              "fp": 1670,
+              "fn": 60152,
+              "tp": 40368
+            }
+          },
+          "panels": [
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.3496910184640361,
+              "mean_probe_probability": 0.3118649124431789,
+              "max_additivity_error": 8.881784197001252e-16,
+              "max_direct_prediction_error": 5.551115123125783e-17,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.03937446426897417,
+                  "mean_signed": -0.02914119778698014
+                },
+                "host_length": {
+                  "mean_abs": 0.06764856395155212,
+                  "mean_signed": -0.00892663498696361
+                },
+                "letter_count": {
+                  "mean_abs": 0.014746576727985551,
+                  "mean_signed": -0.008056763911510098
+                },
+                "digit_count": {
+                  "mean_abs": 0.13858381728838853,
+                  "mean_signed": -0.05142835727943071
+                },
+                "other_char_count": {
+                  "mean_abs": 0.01609834192947316,
+                  "mean_signed": 0.011164916811031976
+                },
+                "path_length": {
+                  "mean_abs": 0.03230384888775456,
+                  "mean_signed": 0.024854431753599707
+                },
+                "query_length": {
+                  "mean_abs": 3.6127281353738146e-17,
+                  "mean_signed": -1.6158431714578364e-17
+                },
+                "fragment_length": {
+                  "mean_abs": 0.0009620947877331404,
+                  "mean_signed": -0.00018523502249739843
+                },
+                "has_https": {
+                  "mean_abs": 0.09405664357008965,
+                  "mean_signed": 0.00685140892759542
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.043011831288231744,
+                  "mean_signed": 0.017041325474297667
+                }
+              },
+              "panel_seed": 42
+            },
+            {
+              "probe_rows": 32,
+              "background_rows": 16,
+              "base_probability": 0.4031999627608639,
+              "mean_probe_probability": 0.21641777223444356,
+              "max_additivity_error": 5.551115123125783e-16,
+              "max_direct_prediction_error": 5.551115123125783e-17,
+              "max_base_error": 0.0,
+              "features": {
+                "url_length": {
+                  "mean_abs": 0.03994349348959947,
+                  "mean_signed": -0.023556509623902062
+                },
+                "host_length": {
+                  "mean_abs": 0.04981861428766874,
+                  "mean_signed": -0.02805928690953599
+                },
+                "letter_count": {
+                  "mean_abs": 0.025120772662367355,
+                  "mean_signed": 0.005698426139348787
+                },
+                "digit_count": {
+                  "mean_abs": 0.1453855976598893,
+                  "mean_signed": -0.11466035113369488
+                },
+                "other_char_count": {
+                  "mean_abs": 0.016604732219982078,
+                  "mean_signed": -2.1565531177407046e-05
+                },
+                "path_length": {
+                  "mean_abs": 0.02258561202532403,
+                  "mean_signed": -0.009379711531621543
+                },
+                "query_length": {
+                  "mean_abs": 0.007554902977898632,
+                  "mean_signed": 0.007554902977898632
+                },
+                "fragment_length": {
+                  "mean_abs": 7.482748048951734e-17,
+                  "mean_signed": 2.0082634923080464e-17
+                },
+                "has_https": {
+                  "mean_abs": 0.10166944037534525,
+                  "mean_signed": -0.024917872210755285
+                },
+                "host_dot_count": {
+                  "mean_abs": 0.04115018280479041,
+                  "mean_signed": 0.0005597772970194238
+                }
+              },
+              "panel_seed": 43
+            }
+          ],
+          "panel_rank_sensitivity": {
+            "spearman_descriptive": 0.9515151515151514,
+            "top3_a": [
+              "digit_count",
+              "has_https",
+              "host_length"
+            ],
+            "top3_b": [
+              "digit_count",
+              "has_https",
+              "host_length"
+            ],
+            "top3_shared": 3
+          }
+        }
+      }
+    }
+  ],
+  "rank_comparison": [
+    {
+      "protocol": "host-only",
+      "model": "Logistic regression \u00b7 baseline",
+      "panel_seed": 42,
+      "spearman_descriptive": 0.6,
+      "top3_a": [
+        "has_https",
+        "host_length",
+        "letter_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "host_length"
+      ],
+      "top3_shared": 2
+    },
+    {
+      "protocol": "host-only",
+      "model": "Logistic regression \u00b7 baseline",
+      "panel_seed": 43,
+      "spearman_descriptive": 0.43030303030303024,
+      "top3_a": [
+        "has_https",
+        "host_length",
+        "letter_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "host_length"
+      ],
+      "top3_shared": 2
+    },
+    {
+      "protocol": "host-only",
+      "model": "Random forest \u00b7 baseline",
+      "panel_seed": 42,
+      "spearman_descriptive": 0.5878787878787878,
+      "top3_a": [
+        "path_length",
+        "has_https",
+        "host_dot_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "url_length"
+      ],
+      "top3_shared": 1
+    },
+    {
+      "protocol": "host-only",
+      "model": "Random forest \u00b7 baseline",
+      "panel_seed": 43,
+      "spearman_descriptive": 0.6606060606060605,
+      "top3_a": [
+        "path_length",
+        "has_https",
+        "host_dot_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "url_length"
+      ],
+      "top3_shared": 1
+    },
+    {
+      "protocol": "strict",
+      "model": "Logistic regression \u00b7 baseline",
+      "panel_seed": 42,
+      "spearman_descriptive": 0.4787878787878787,
+      "top3_a": [
+        "has_https",
+        "other_char_count",
+        "digit_count"
+      ],
+      "top3_b": [
+        "has_https",
+        "host_length",
+        "host_dot_count"
+      ],
+      "top3_shared": 1
+    },
+    {
+      "protocol": "strict",
+      "model": "Logistic regression \u00b7 baseline",
+      "panel_seed": 43,
+      "spearman_descriptive": 0.406060606060606,
+      "top3_a": [
+        "has_https",
+        "other_char_count",
+        "path_length"
+      ],
+      "top3_b": [
+        "has_https",
+        "digit_count",
+        "host_dot_count"
+      ],
+      "top3_shared": 1
+    },
+    {
+      "protocol": "strict",
+      "model": "Random forest \u00b7 baseline",
+      "panel_seed": 42,
+      "spearman_descriptive": 0.5393939393939393,
+      "top3_a": [
+        "path_length",
+        "has_https",
+        "host_dot_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "host_length"
+      ],
+      "top3_shared": 1
+    },
+    {
+      "protocol": "strict",
+      "model": "Random forest \u00b7 baseline",
+      "panel_seed": 43,
+      "spearman_descriptive": 0.4545454545454545,
+      "top3_a": [
+        "path_length",
+        "has_https",
+        "host_dot_count"
+      ],
+      "top3_b": [
+        "digit_count",
+        "has_https",
+        "host_length"
+      ],
+      "top3_shared": 1
+    }
+  ]
+}

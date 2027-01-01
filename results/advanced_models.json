@@ -1,0 +1,490 @@
+{
+  "schema": "offline-lexical-v1",
+  "features": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "seed": 42,
+  "datasets": {
+    "PhiUSIIL": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "URL-Phish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "xgboost": "3.5.0"
+  },
+  "parameters": {
+    "XGBoost": {
+      "n_estimators": 100,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "tree_method": "hist",
+      "n_jobs": 2
+    },
+    "approximate_RBF_SVM": {
+      "components_cap": 128,
+      "gamma": 0.1,
+      "C": 1,
+      "max_iter": 5000
+    }
+  },
+  "method": "Full retained source training and full cleaned target test in each direction, using Phase 4 features and overlap rules. XGBoost weighted uses training-only balanced sample weights; approximate RBF SVM weighted uses training-only balanced class weights. Preprocessing and Nystr\u00f6m basis fit on training rows only. Fixed thresholds; AUC and AP use probabilities or margins as appropriate.",
+  "limitations": [
+    "Nystr\u00f6m approximation to an RBF kernel SVM, not the exact quadratic-kernel solver from the paper.",
+    "Fixed settings, one seed, no tuning or threshold selection on target. Different score scales and fixed default thresholds can affect comparisons.",
+    "Neither SVM margins nor the reported tree probabilities are calibrated deployment risk estimates.",
+    "Source selection effects, class proportions and dataset collection differences limit causal conclusions."
+  ],
+  "directions": [
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 9006,
+        "source_training_rows": 226364,
+        "source_training_phishing": 97628,
+        "source_training_legitimate": 128736,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 184232
+      },
+      "models": [
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.86,
+          "f1": 0.26165,
+          "precision": 0.15082,
+          "recall": 0.9868,
+          "false_positive_rate": 0.93445,
+          "balanced_accuracy": 0.52618,
+          "pr_auc": 0.14841,
+          "roc_auc": 0.51767,
+          "confusion": {
+            "tn": 6466,
+            "fp": 92175,
+            "fn": 219,
+            "tp": 16371
+          },
+          "accuracy": 0.19818
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 61.227,
+          "f1": 0.26136,
+          "precision": 0.15068,
+          "recall": 0.98445,
+          "false_positive_rate": 0.93324,
+          "balanced_accuracy": 0.5256,
+          "pr_auc": 0.24939,
+          "roc_auc": 0.59787,
+          "confusion": {
+            "tn": 6585,
+            "fp": 92056,
+            "fn": 258,
+            "tp": 16332
+          },
+          "accuracy": 0.19888
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.973,
+          "f1": 0.26167,
+          "precision": 0.15083,
+          "recall": 0.98692,
+          "false_positive_rate": 0.93447,
+          "balanced_accuracy": 0.52623,
+          "pr_auc": 0.14841,
+          "roc_auc": 0.51768,
+          "confusion": {
+            "tn": 6464,
+            "fp": 92177,
+            "fn": 217,
+            "tp": 16373
+          },
+          "accuracy": 0.19818
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 79.424,
+          "f1": 0.26139,
+          "precision": 0.15069,
+          "recall": 0.98475,
+          "false_positive_rate": 0.93345,
+          "balanced_accuracy": 0.52565,
+          "pr_auc": 0.25073,
+          "roc_auc": 0.60114,
+          "confusion": {
+            "tn": 6565,
+            "fp": 92076,
+            "fn": 253,
+            "tp": 16337
+          },
+          "accuracy": 0.19875
+        }
+      ]
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 11753,
+        "source_training_rows": 103478,
+        "source_training_phishing": 12641,
+        "source_training_legitimate": 90837,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 74898
+      },
+      "models": [
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.59,
+          "f1": 0.6171,
+          "precision": 0.98907,
+          "recall": 0.44845,
+          "false_positive_rate": 0.00369,
+          "balanced_accuracy": 0.72238,
+          "pr_auc": 0.78933,
+          "roc_auc": 0.74032,
+          "confusion": {
+            "tn": 134352,
+            "fp": 498,
+            "fn": 55442,
+            "tp": 45078
+          },
+          "accuracy": 0.76233
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 12.204,
+          "f1": 0.56877,
+          "precision": 0.96189,
+          "recall": 0.40376,
+          "false_positive_rate": 0.01192,
+          "balanced_accuracy": 0.69592,
+          "pr_auc": 0.76723,
+          "roc_auc": 0.72603,
+          "confusion": {
+            "tn": 133242,
+            "fp": 1608,
+            "fn": 59934,
+            "tp": 40586
+          },
+          "accuracy": 0.73853
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.602,
+          "f1": 0.68958,
+          "precision": 0.89722,
+          "recall": 0.55999,
+          "false_positive_rate": 0.04782,
+          "balanced_accuracy": 0.75609,
+          "pr_auc": 0.78261,
+          "roc_auc": 0.73182,
+          "confusion": {
+            "tn": 128402,
+            "fp": 6448,
+            "fn": 44230,
+            "tp": 56290
+          },
+          "accuracy": 0.78469
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 17.486,
+          "f1": 0.57562,
+          "precision": 0.60444,
+          "recall": 0.54942,
+          "false_positive_rate": 0.26802,
+          "balanced_accuracy": 0.6407,
+          "pr_auc": 0.72542,
+          "roc_auc": 0.67277,
+          "confusion": {
+            "tn": 98708,
+            "fp": 36142,
+            "fn": 45292,
+            "tp": 55228
+          },
+          "accuracy": 0.65402
+        }
+      ]
+    },
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "models": [
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.415,
+          "f1": 0.26177,
+          "precision": 0.15089,
+          "recall": 0.98728,
+          "false_positive_rate": 0.93443,
+          "balanced_accuracy": 0.52643,
+          "pr_auc": 0.3815,
+          "roc_auc": 0.62593,
+          "confusion": {
+            "tn": 6468,
+            "fp": 92173,
+            "fn": 211,
+            "tp": 16379
+          },
+          "accuracy": 0.19827
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 1.662,
+          "f1": 0.26559,
+          "precision": 0.15673,
+          "recall": 0.86938,
+          "false_positive_rate": 0.78668,
+          "balanced_accuracy": 0.54135,
+          "pr_auc": 0.32582,
+          "roc_auc": 0.66121,
+          "confusion": {
+            "tn": 21042,
+            "fp": 77599,
+            "fn": 2167,
+            "tp": 14423
+          },
+          "accuracy": 0.30777
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.339,
+          "f1": 0.26086,
+          "precision": 0.15038,
+          "recall": 0.98318,
+          "false_positive_rate": 0.93425,
+          "balanced_accuracy": 0.52447,
+          "pr_auc": 0.28167,
+          "roc_auc": 0.60463,
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 279,
+            "tp": 16311
+          },
+          "accuracy": 0.19784
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 2.13,
+          "f1": 0.24077,
+          "precision": 0.14298,
+          "recall": 0.76184,
+          "false_positive_rate": 0.76801,
+          "balanced_accuracy": 0.49692,
+          "pr_auc": 0.31942,
+          "roc_auc": 0.64166,
+          "confusion": {
+            "tn": 22884,
+            "fp": 75757,
+            "fn": 3951,
+            "tp": 12639
+          },
+          "accuracy": 0.30828
+        }
+      ]
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "models": [
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.21,
+          "f1": 0.55151,
+          "precision": 0.70077,
+          "recall": 0.45468,
+          "false_positive_rate": 0.14472,
+          "balanced_accuracy": 0.65498,
+          "pr_auc": 0.71632,
+          "roc_auc": 0.66762,
+          "confusion": {
+            "tn": 115334,
+            "fp": 19516,
+            "fn": 54816,
+            "tp": 45704
+          },
+          "accuracy": 0.68419
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 1.987,
+          "f1": 0.54645,
+          "precision": 0.98005,
+          "recall": 0.37884,
+          "false_positive_rate": 0.00575,
+          "balanced_accuracy": 0.68655,
+          "pr_auc": 0.71671,
+          "roc_auc": 0.62284,
+          "confusion": {
+            "tn": 134075,
+            "fp": 775,
+            "fn": 62439,
+            "tp": 38081
+          },
+          "accuracy": 0.73143
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "score_type": "probability",
+          "threshold": 0.5,
+          "fit_seconds": 0.283,
+          "f1": 0.50542,
+          "precision": 0.47406,
+          "recall": 0.54122,
+          "false_positive_rate": 0.44759,
+          "balanced_accuracy": 0.54681,
+          "pr_auc": 0.68738,
+          "roc_auc": 0.61128,
+          "confusion": {
+            "tn": 74493,
+            "fp": 60357,
+            "fn": 46117,
+            "tp": 54403
+          },
+          "accuracy": 0.54763
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "score_type": "margin",
+          "threshold": 0.0,
+          "fit_seconds": 3.881,
+          "f1": 0.53792,
+          "precision": 0.55278,
+          "recall": 0.52385,
+          "false_positive_rate": 0.31592,
+          "balanced_accuracy": 0.60396,
+          "pr_auc": 0.68909,
+          "roc_auc": 0.5727,
+          "confusion": {
+            "tn": 92248,
+            "fp": 42602,
+            "fn": 47863,
+            "tp": 52657
+          },
+          "accuracy": 0.61565
+        }
+      ]
+    }
+  ]
+}

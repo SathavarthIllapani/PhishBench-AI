@@ -1,0 +1,2431 @@
+{
+  "schema": "offline-lexical-v1",
+  "features": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "datasets": {
+    "PhiUSIIL": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "URL-Phish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "seed": 42,
+  "bootstraps": 5000,
+  "permutations": 9999,
+  "alpha": 0.05,
+  "primary_metric": "balanced_accuracy",
+  "adjustment": "Holm across all pairs and evaluations",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "xgboost": "3.5.0"
+  },
+  "method": "Paired two-sided exact-host sign-flip Monte Carlo test; joint exact-host bootstrap percentile intervals are descriptive, unadjusted, conditional on fixed fits. Holm across all 112 tests with eight models. Null assumes independent exchangeability of model identities across normalized exact hosts.",
+  "evaluations": [
+    {
+      "hosts": 103005,
+      "bootstrap_draws_excluded": 0,
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "confusion": {
+            "tn": 7854,
+            "fp": 90787,
+            "fn": 239,
+            "tp": 16351
+          },
+          "balanced_accuracy": 0.5326078975055208,
+          "f1": 0.26430557351609985
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "confusion": {
+            "tn": 6466,
+            "fp": 92175,
+            "fn": 225,
+            "tp": 16365
+          },
+          "balanced_accuracy": 0.5259942244396099,
+          "f1": 0.2615679693119156
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "confusion": {
+            "tn": 7816,
+            "fp": 90825,
+            "fn": 225,
+            "tp": 16365
+          },
+          "balanced_accuracy": 0.5328372207595985,
+          "f1": 0.2644207464857004
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "confusion": {
+            "tn": 6464,
+            "fp": 92177,
+            "fn": 222,
+            "tp": 16368
+          },
+          "balanced_accuracy": 0.5260745025804847,
+          "f1": 0.26160546609661567
+        },
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "confusion": {
+            "tn": 6466,
+            "fp": 92175,
+            "fn": 219,
+            "tp": 16371
+          },
+          "balanced_accuracy": 0.5261750562660114,
+          "f1": 0.2616513233601841
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "confusion": {
+            "tn": 6585,
+            "fp": 92056,
+            "fn": 258,
+            "tp": 16332
+          },
+          "balanced_accuracy": 0.5256028468477936,
+          "f1": 0.26135799900782536
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "confusion": {
+            "tn": 6464,
+            "fp": 92177,
+            "fn": 217,
+            "tp": 16373
+          },
+          "balanced_accuracy": 0.5262251957691526,
+          "f1": 0.2616749240850248
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "confusion": {
+            "tn": 6565,
+            "fp": 92076,
+            "fn": 253,
+            "tp": 16337
+          },
+          "balanced_accuracy": 0.5256521623132023,
+          "f1": 0.26138572674255817
+        }
+      ],
+      "pairs": [
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 baseline",
+          "balanced_accuracy_delta": -0.0066136730659109855,
+          "balanced_accuracy_ci95": [
+            -0.007285946608434851,
+            -0.0059110215181979705
+          ],
+          "f1_delta": -0.0027376042041842297,
+          "f1_ci95": [
+            -0.0031408024147607364,
+            -0.002319338079910284
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": 0.0002293232540776513,
+          "balanced_accuracy_ci95": [
+            8.038015344191687e-06,
+            0.0005078266039543615
+          ],
+          "f1_delta": 0.00011517296960056322,
+          "f1_ci95": [
+            1.3950330948604706e-05,
+            0.00023544106412422822
+          ],
+          "p_raw": 0.0529,
+          "p_holm": 0.34740000000000004,
+          "reject_at_05": false
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.006533394925036129,
+          "balanced_accuracy_ci95": [
+            -0.007200341424069945,
+            -0.005832930733991751
+          ],
+          "f1_delta": -0.0027001074194841768,
+          "f1_ci95": [
+            -0.0031096906784330277,
+            -0.0022758445496669664
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": -0.00643284123950949,
+          "balanced_accuracy_ci95": [
+            -0.007098170503637272,
+            -0.005724769757248439
+          ],
+          "f1_delta": -0.0026542501559157494,
+          "f1_ci95": [
+            -0.0030666542119581323,
+            -0.0022331014895804685
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.007005050657727274,
+          "balanced_accuracy_ci95": [
+            -0.00778713002887198,
+            -0.006254398110010553
+          ],
+          "f1_delta": -0.0029475745082744864,
+          "f1_ci95": [
+            -0.0033406206925387276,
+            -0.002543800302875509
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.006382701736368235,
+          "balanced_accuracy_ci95": [
+            -0.0070346315612545285,
+            -0.005681051443242496
+          ],
+          "f1_delta": -0.0026306494310750494,
+          "f1_ci95": [
+            -0.00304041381833411,
+            -0.0022127850769214966
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.006955735192318513,
+          "balanced_accuracy_ci95": [
+            -0.007721010975392667,
+            -0.006216932332188441
+          ],
+          "f1_delta": -0.002919846773541679,
+          "f1_ci95": [
+            -0.0033183290286846632,
+            -0.002509667667543715
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": 0.006842996319988637,
+          "balanced_accuracy_ci95": [
+            0.006145110786248442,
+            0.00755083980415957
+          ],
+          "f1_delta": 0.002852777173784793,
+          "f1_ci95": [
+            0.0024513469958888047,
+            0.003254716811197378
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 8.027814087485652e-05,
+          "balanced_accuracy_ci95": [
+            -1.0141183015915933e-05,
+            0.00020171508173248966
+          ],
+          "f1_delta": 3.749678470005291e-05,
+          "f1_ci95": [
+            -4.1043598350290474e-06,
+            9.234954357757033e-05
+          ],
+          "p_raw": 0.2545,
+          "p_holm": 1.0,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.0001808318264014952,
+          "balanced_accuracy_ci95": [
+            5.065496266447589e-05,
+            0.00035361960613357606
+          ],
+          "f1_delta": 8.335404826848025e-05,
+          "f1_ci95": [
+            2.375867182625169e-05,
+            0.00015825340484099665
+          ],
+          "p_raw": 0.0211,
+          "p_holm": 0.2321,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.00039137759181628873,
+          "balanced_accuracy_ci95": [
+            -0.0008591216018454195,
+            -5.5327991566297585e-06
+          ],
+          "f1_delta": -0.00020997030409025674,
+          "f1_ci95": [
+            -0.0003976361454927753,
+            -3.9178727121350106e-05
+          ],
+          "p_raw": 0.0386,
+          "p_holm": 0.34740000000000004,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.00023097132954275068,
+          "balanced_accuracy_ci95": [
+            7.555815511630371e-05,
+            0.0004299817106796166
+          ],
+          "f1_delta": 0.00010695477310918022,
+          "f1_ci95": [
+            3.613500977808701e-05,
+            0.00019150975329380868
+          ],
+          "p_raw": 0.0071,
+          "p_holm": 0.09230000000000001,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0003420621264075274,
+          "balanced_accuracy_ci95": [
+            -0.0007668447534686706,
+            1.8625291065716652e-06
+          ],
+          "f1_delta": -0.0001822425693574492,
+          "f1_ci95": [
+            -0.00035477813605194476,
+            -2.759522387091465e-05
+          ],
+          "p_raw": 0.0486,
+          "p_holm": 0.34740000000000004,
+          "reject_at_05": false
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.00676271817911378,
+          "balanced_accuracy_ci95": [
+            -0.007458680315918837,
+            -0.006077004702146028
+          ],
+          "f1_delta": -0.00281528038908474,
+          "f1_ci95": [
+            -0.003217588428344498,
+            -0.002406509677158951
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": -0.006662164493587142,
+          "balanced_accuracy_ci95": [
+            -0.007355979184945119,
+            -0.00597459884166576
+          ],
+          "f1_delta": -0.0027694231255163126,
+          "f1_ci95": [
+            -0.0031660535617211633,
+            -0.002367464189043655
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.0072343739118049255,
+          "balanced_accuracy_ci95": [
+            -0.00809262262707908,
+            -0.006463103572559871
+          ],
+          "f1_delta": -0.0030627474778750496,
+          "f1_ci95": [
+            -0.0034552178442633003,
+            -0.0026634465139484627
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.006612024990445886,
+          "balanced_accuracy_ci95": [
+            -0.007298678163547045,
+            -0.005929072952151207
+          ],
+          "f1_delta": -0.0027458224006756127,
+          "f1_ci95": [
+            -0.0031477971223320745,
+            -0.00234929109197961
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.007185058446396164,
+          "balanced_accuracy_ci95": [
+            -0.008018280700911457,
+            -0.006421496785919001
+          ],
+          "f1_delta": -0.003035019743142242,
+          "f1_ci95": [
+            -0.003430857572137627,
+            -0.0026304236410247153
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.00010055368552663868,
+          "balanced_accuracy_ci95": [
+            -5.3041637417208794e-05,
+            0.00026780172065203335
+          ],
+          "f1_delta": 4.585726356842734e-05,
+          "f1_ci95": [
+            -2.4405749222440596e-05,
+            0.00011957311346725976
+          ],
+          "p_raw": 0.2353,
+          "p_holm": 1.0,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.00047165573269114525,
+          "balanced_accuracy_ci95": [
+            -0.0009670159650159548,
+            -6.233094375343615e-05
+          ],
+          "f1_delta": -0.00024746708879030965,
+          "f1_ci95": [
+            -0.0004450482126797092,
+            -6.804941350662278e-05
+          ],
+          "p_raw": 0.015,
+          "p_holm": 0.18,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.00015069318866789416,
+          "balanced_accuracy_ci95": [
+            3.078198914175656e-05,
+            0.00030329070774118
+          ],
+          "f1_delta": 6.945798840912731e-05,
+          "f1_ci95": [
+            1.4222295665081153e-05,
+            0.00013380556435761825
+          ],
+          "p_raw": 0.0414,
+          "p_holm": 0.34740000000000004,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.00042234026728238394,
+          "balanced_accuracy_ci95": [
+            -0.0008728093876537668,
+            -5.499533136971159e-05
+          ],
+          "f1_delta": -0.0002197393540575021,
+          "f1_ci95": [
+            -0.0003974337771049767,
+            -5.4814565949769376e-05
+          ],
+          "p_raw": 0.0232,
+          "p_holm": 0.2321,
+          "reject_at_05": false
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.0005722094182177839,
+          "balanced_accuracy_ci95": [
+            -0.0010956399415269409,
+            -0.00015303252879957755
+          ],
+          "f1_delta": -0.000293324352358737,
+          "f1_ci95": [
+            -0.0005015297201310463,
+            -0.00010935186867326317
+          ],
+          "p_raw": 0.0035,
+          "p_holm": 0.0525,
+          "reject_at_05": false
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 5.013950314125548e-05,
+          "balanced_accuracy_ci95": [
+            -6.393206728184109e-05,
+            0.0001767629489939359
+          ],
+          "f1_delta": 2.360072484069997e-05,
+          "f1_ci95": [
+            -2.9090207884376747e-05,
+            8.11446399227686e-05
+          ],
+          "p_raw": 0.6206,
+          "p_holm": 1.0,
+          "reject_at_05": false
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0005228939528090226,
+          "balanced_accuracy_ci95": [
+            -0.0009986225891783912,
+            -0.00013392176540378005
+          ],
+          "f1_delta": -0.00026559661762592945,
+          "f1_ci95": [
+            -0.0004539320571848839,
+            -9.337069114803565e-05
+          ],
+          "p_raw": 0.0046,
+          "p_holm": 0.0644,
+          "reject_at_05": false
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.0006223489213590394,
+          "balanced_accuracy_ci95": [
+            0.00019555126854494954,
+            0.0011525819847408776
+          ],
+          "f1_delta": 0.00031692507719943697,
+          "f1_ci95": [
+            0.00012854132698639776,
+            0.0005253536935390431
+          ],
+          "p_raw": 0.003,
+          "p_holm": 0.051000000000000004,
+          "reject_at_05": false
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": 4.9315465408761305e-05,
+          "balanced_accuracy_ci95": [
+            -7.604014549065785e-05,
+            0.0002192196311971954
+          ],
+          "f1_delta": 2.772773473280754e-05,
+          "f1_ci95": [
+            -2.927880019673937e-05,
+            0.00010273587742189448
+          ],
+          "p_raw": 0.5225,
+          "p_holm": 1.0,
+          "reject_at_05": false
+        },
+        {
+          "a": "XGBoost \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0005730334559502781,
+          "balanced_accuracy_ci95": [
+            -0.0010559857650899508,
+            -0.00016711132489861675
+          ],
+          "f1_delta": -0.0002891973424666294,
+          "f1_ci95": [
+            -0.00048053055806436957,
+            -0.00011203999940672559
+          ],
+          "p_raw": 0.003,
+          "p_holm": 0.051000000000000004,
+          "reject_at_05": false
+        }
+      ],
+      "protocol": "host-only",
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 9006,
+        "source_training_rows": 226364,
+        "source_training_phishing": 97628,
+        "source_training_legitimate": 128736,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 184232
+      },
+      "resampling_seed": 2127
+    },
+    {
+      "hosts": 220077,
+      "bootstrap_draws_excluded": 0,
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "confusion": {
+            "tn": 133694,
+            "fp": 1156,
+            "fn": 65253,
+            "tp": 35267
+          },
+          "balanced_accuracy": 0.6711365574577639,
+          "f1": 0.5150610107855093
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "confusion": {
+            "tn": 134283,
+            "fp": 567,
+            "fn": 56958,
+            "tp": 43562
+          },
+          "balanced_accuracy": 0.7145809111861923,
+          "f1": 0.6023131857116192
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "confusion": {
+            "tn": 89828,
+            "fp": 45022,
+            "fn": 47420,
+            "tp": 53100
+          },
+          "balanced_accuracy": 0.5971929120224813,
+          "f1": 0.534630138641375
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "confusion": {
+            "tn": 129642,
+            "fp": 5208,
+            "fn": 47199,
+            "tp": 53321
+          },
+          "balanced_accuracy": 0.7459154808787409,
+          "f1": 0.6704977711271369
+        },
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "confusion": {
+            "tn": 134352,
+            "fp": 498,
+            "fn": 55442,
+            "tp": 45078
+          },
+          "balanced_accuracy": 0.7223775389111216,
+          "f1": 0.617101084218596
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "confusion": {
+            "tn": 133242,
+            "fp": 1608,
+            "fn": 59934,
+            "tp": 40586
+          },
+          "balanced_accuracy": 0.6959180426410031,
+          "f1": 0.5687739114592822
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "confusion": {
+            "tn": 128402,
+            "fp": 6448,
+            "fn": 44230,
+            "tp": 56290
+          },
+          "balanced_accuracy": 0.7560859850615878,
+          "f1": 0.6895833588553087
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "confusion": {
+            "tn": 98708,
+            "fp": 36142,
+            "fn": 45292,
+            "tp": 55228
+          },
+          "balanced_accuracy": 0.6407033429872486,
+          "f1": 0.5756214497889416
+        }
+      ],
+      "pairs": [
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 baseline",
+          "balanced_accuracy_delta": 0.043444353728428364,
+          "balanced_accuracy_ci95": [
+            0.037975094317878766,
+            0.04945545274108929
+          ],
+          "f1_delta": 0.08725217492610993,
+          "f1_ci95": [
+            0.07601860046415915,
+            0.09879159411902204
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.07394364543528265,
+          "balanced_accuracy_ci95": [
+            -0.07771985235864251,
+            -0.06938594288379372
+          ],
+          "f1_delta": 0.01956912785586573,
+          "f1_ci95": [
+            0.011769377122495438,
+            0.028630551597966885
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 0.07477892342097703,
+          "balanced_accuracy_ci95": [
+            0.07092595757846276,
+            0.07928178497873876
+          ],
+          "f1_delta": 0.15543676034162768,
+          "f1_ci95": [
+            0.14773541437586196,
+            0.16359410027111634
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.05124098145335765,
+          "balanced_accuracy_ci95": [
+            0.04616535908106198,
+            0.05700996749407006
+          ],
+          "f1_delta": 0.10204007343308674,
+          "f1_ci95": [
+            0.09177780958547542,
+            0.11283182101938338
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.024781485183239194,
+          "balanced_accuracy_ci95": [
+            0.01900673383806545,
+            0.030064965163040084
+          ],
+          "f1_delta": 0.05371290067377299,
+          "f1_ci95": [
+            0.041546560751347654,
+            0.06490300298249503
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.08494942760382385,
+          "balanced_accuracy_ci95": [
+            0.08038893092446471,
+            0.08993603183176638
+          ],
+          "f1_delta": 0.1745223480697995,
+          "f1_ci95": [
+            0.16543989140725357,
+            0.18363532034896451
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.03043321447051528,
+          "balanced_accuracy_ci95": [
+            -0.03569925497380718,
+            -0.025320362738448628
+          ],
+          "f1_delta": 0.06056043900343233,
+          "f1_ci95": [
+            0.0507504958671356,
+            0.07053616107429708
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.11738799916371101,
+          "balanced_accuracy_ci95": [
+            -0.12072304244369678,
+            -0.11369744725201793
+          ],
+          "f1_delta": -0.0676830470702442,
+          "f1_ci95": [
+            -0.0735300698007478,
+            -0.06089906452107533
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 0.031334569692548664,
+          "balanced_accuracy_ci95": [
+            0.028705560472005894,
+            0.03439894788631454
+          ],
+          "f1_delta": 0.06818458541551775,
+          "f1_ci95": [
+            0.06263657148497671,
+            0.07417399927411136
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.007796627724929284,
+          "balanced_accuracy_ci95": [
+            0.0067970346058806915,
+            0.008922047427745425
+          ],
+          "f1_delta": 0.014787898506976815,
+          "f1_ci95": [
+            0.012792456204492842,
+            0.017019121547467406
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.01866286854518917,
+          "balanced_accuracy_ci95": [
+            -0.024779103768242203,
+            -0.013544533540645023
+          ],
+          "f1_delta": -0.03353927425233694,
+          "f1_ci95": [
+            -0.04512999300931019,
+            -0.02352941454746519
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.04150507387539548,
+          "balanced_accuracy_ci95": [
+            0.038948732774509935,
+            0.043789851964891734
+          ],
+          "f1_delta": 0.08727017314368957,
+          "f1_ci95": [
+            0.08143529747914281,
+            0.09231255493647797
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.07387756819894364,
+          "balanced_accuracy_ci95": [
+            -0.07802638023240883,
+            -0.0700114898754678
+          ],
+          "f1_delta": -0.026691735922677595,
+          "f1_ci95": [
+            -0.033556560983314464,
+            -0.02017246897209282
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 0.14872256885625967,
+          "balanced_accuracy_ci95": [
+            0.1466030612944479,
+            0.15095929111217896
+          ],
+          "f1_delta": 0.13586763248576195,
+          "f1_ci95": [
+            0.13220057481291794,
+            0.13943159431899874
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.1251846268886403,
+          "balanced_accuracy_ci95": [
+            0.12196622982658797,
+            0.12827140379207805
+          ],
+          "f1_delta": 0.08247094557722101,
+          "f1_ci95": [
+            0.07669406274267362,
+            0.08768564003764573
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.09872513061852184,
+          "balanced_accuracy_ci95": [
+            0.09294972374531059,
+            0.10394074348002907
+          ],
+          "f1_delta": 0.03414377281790726,
+          "f1_ci95": [
+            0.022926314828520734,
+            0.04392948390781046
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.1588930730391065,
+          "balanced_accuracy_ci95": [
+            0.15628830196002463,
+            0.16150445944611697
+          ],
+          "f1_delta": 0.15495322021393376,
+          "f1_ci95": [
+            0.1499148708460907,
+            0.1595684389439148
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": 0.043510430964767366,
+          "balanced_accuracy_ci95": [
+            0.039414240815445374,
+            0.04733385144945025
+          ],
+          "f1_delta": 0.0409913111475666,
+          "f1_ci95": [
+            0.03474961409526622,
+            0.04677895552070762
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": -0.02353794196761938,
+          "balanced_accuracy_ci95": [
+            -0.02605810790726391,
+            -0.021322716686185697
+          ],
+          "f1_delta": -0.053396686908540936,
+          "f1_ci95": [
+            -0.05818820804980489,
+            -0.04884395258894474
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.049997438237737835,
+          "balanced_accuracy_ci95": [
+            -0.05531319494815232,
+            -0.045468841606821006
+          ],
+          "f1_delta": -0.10172385966785469,
+          "f1_ci95": [
+            -0.1115288995010082,
+            -0.09356460788992522
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.010170504182846818,
+          "balanced_accuracy_ci95": [
+            0.008256321694152649,
+            0.01202221681578817
+          ],
+          "f1_delta": 0.019085587728171816,
+          "f1_ci95": [
+            0.015890674997359546,
+            0.022226403039945865
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.10521213789149231,
+          "balanced_accuracy_ci95": [
+            -0.10914206771817599,
+            -0.10179074115589705
+          ],
+          "f1_delta": -0.09487632133819535,
+          "f1_ci95": [
+            -0.10006994405218196,
+            -0.09040408438377795
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.026459496270118454,
+          "balanced_accuracy_ci95": [
+            -0.03234492351343807,
+            -0.021391080648335822
+          ],
+          "f1_delta": -0.04832717275931375,
+          "f1_ci95": [
+            -0.0593185783608806,
+            -0.03854978509826102
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.0337084461504662,
+          "balanced_accuracy_ci95": [
+            0.03155530764934935,
+            0.03569864539121753
+          ],
+          "f1_delta": 0.07248227463671275,
+          "f1_ci95": [
+            0.06760989005826493,
+            0.07675194698843513
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.08167419592387293,
+          "balanced_accuracy_ci95": [
+            -0.08577097716171428,
+            -0.07789035091023251
+          ],
+          "f1_delta": -0.04147963442965441,
+          "f1_ci95": [
+            -0.0477358505291723,
+            -0.03529023018315113
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.06016794242058465,
+          "balanced_accuracy_ci95": [
+            0.05560388392489454,
+            0.06539977291622458
+          ],
+          "f1_delta": 0.1208094473960265,
+          "f1_ci95": [
+            0.11258995263550003,
+            0.13025908695398192
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.05521469965375447,
+          "balanced_accuracy_ci95": [
+            -0.05804855453023338,
+            -0.05190242287568707
+          ],
+          "f1_delta": 0.006847538329659342,
+          "f1_ci95": [
+            0.0008660167600244768,
+            0.013872735072869517
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.11538264207433913,
+          "balanced_accuracy_ci95": [
+            -0.11882207745332178,
+            -0.11226671223617957
+          ],
+          "f1_delta": -0.11396190906636716,
+          "f1_ci95": [
+            -0.11855960369073806,
+            -0.10968944689141422
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        }
+      ],
+      "protocol": "host-only",
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 11753,
+        "source_training_rows": 103478,
+        "source_training_phishing": 12641,
+        "source_training_legitimate": 90837,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 74898
+      },
+      "resampling_seed": 2227
+    },
+    {
+      "hosts": 103005,
+      "bootstrap_draws_excluded": 0,
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "confusion": {
+            "tn": 23461,
+            "fp": 75180,
+            "fn": 1349,
+            "tp": 15241
+          },
+          "balanced_accuracy": 0.5782641159664849,
+          "f1": 0.2848492211081104
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "confusion": {
+            "tn": 6470,
+            "fp": 92171,
+            "fn": 223,
+            "tp": 16367
+          },
+          "balanced_accuracy": 0.5260747772597288,
+          "f1": 0.261604117383799
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "confusion": {
+            "tn": 28298,
+            "fp": 70343,
+            "fn": 4745,
+            "tp": 11845
+          },
+          "balanced_accuracy": 0.5004315045934772,
+          "f1": 0.23983073153941162
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "confusion": {
+            "tn": 6484,
+            "fp": 92157,
+            "fn": 263,
+            "tp": 16327
+          },
+          "balanced_accuracy": 0.5249401961566672,
+          "f1": 0.26107744215424467
+        },
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "confusion": {
+            "tn": 6468,
+            "fp": 92173,
+            "fn": 211,
+            "tp": 16379
+          },
+          "balanced_accuracy": 0.5264263031402059,
+          "f1": 0.261766633104793
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "confusion": {
+            "tn": 21042,
+            "fp": 77599,
+            "fn": 2167,
+            "tp": 14423
+          },
+          "balanced_accuracy": 0.5413490746722338,
+          "f1": 0.2655875962140463
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 279,
+            "tp": 16311
+          },
+          "balanced_accuracy": 0.524468115725256,
+          "f1": 0.26085913510747183
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "confusion": {
+            "tn": 22884,
+            "fp": 75757,
+            "fn": 3951,
+            "tp": 12639
+          },
+          "balanced_accuracy": 0.49691863326769936,
+          "f1": 0.24077496047091992
+        }
+      ],
+      "pairs": [
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 baseline",
+          "balanced_accuracy_delta": -0.05218933870675602,
+          "balanced_accuracy_ci95": [
+            -0.0584288931049288,
+            -0.04527982033499
+          ],
+          "f1_delta": -0.023245103724311378,
+          "f1_ci95": [
+            -0.028169154776652824,
+            -0.01852988669550005
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.07783261137300768,
+          "balanced_accuracy_ci95": [
+            -0.09770088816837608,
+            -0.05924442742543971
+          ],
+          "f1_delta": -0.04501848956869878,
+          "f1_ci95": [
+            -0.0519970438204016,
+            -0.037746888618631555
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.053323919809817655,
+          "balanced_accuracy_ci95": [
+            -0.059341360944048335,
+            -0.0466082211400003
+          ],
+          "f1_delta": -0.02377177895386573,
+          "f1_ci95": [
+            -0.028670959727575274,
+            -0.019068522152922953
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": -0.05183781282627897,
+          "balanced_accuracy_ci95": [
+            -0.05807941142482768,
+            -0.044901386694428655
+          ],
+          "f1_delta": -0.023082588003317417,
+          "f1_ci95": [
+            -0.028025183362298468,
+            -0.018359670820699652
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.03691504129425105,
+          "balanced_accuracy_ci95": [
+            -0.04224882517196412,
+            -0.03210858735011542
+          ],
+          "f1_delta": -0.019261624894064078,
+          "f1_ci95": [
+            -0.02052084819743434,
+            -0.0180500308550009
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.05379600024122888,
+          "balanced_accuracy_ci95": [
+            -0.05977509232815157,
+            -0.04713655995680772
+          ],
+          "f1_delta": -0.023990086000638566,
+          "f1_ci95": [
+            -0.028858141018470954,
+            -0.019301540529821064
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0813454826987855,
+          "balanced_accuracy_ci95": [
+            -0.09614933476664932,
+            -0.06708203891699915
+          ],
+          "f1_delta": -0.04407426063719047,
+          "f1_ci95": [
+            -0.04778577738955713,
+            -0.04002811950144567
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.02564327266625166,
+          "balanced_accuracy_ci95": [
+            -0.05147670963745994,
+            -0.0014630618104170187
+          ],
+          "f1_delta": -0.0217733858443874,
+          "f1_ci95": [
+            -0.03256293099341938,
+            -0.01012494581962281
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0011345811030616382,
+          "balanced_accuracy_ci95": [
+            -0.0016536512788461939,
+            -0.0007372618239135682
+          ],
+          "f1_delta": -0.000526675229554352,
+          "f1_ci95": [
+            -0.0007250233482310076,
+            -0.0003508056421235531
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.0003515258804770438,
+          "balanced_accuracy_ci95": [
+            0.0001472302223652938,
+            0.0006136060148777207
+          ],
+          "f1_delta": 0.00016251572099396094,
+          "f1_ci95": [
+            6.857305462282386e-05,
+            0.0002730227125173296
+          ],
+          "p_raw": 0.0021,
+          "p_holm": 0.0378,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.015274297412504967,
+          "balanced_accuracy_ci95": [
+            0.0038643257560861594,
+            0.025821654005963878
+          ],
+          "f1_delta": 0.0039834788302473,
+          "f1_ci95": [
+            -0.0012013516849607934,
+            0.009533387139181955
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.001606661534472864,
+          "balanced_accuracy_ci95": [
+            -0.0022263406269078965,
+            -0.0011139942558956236
+          ],
+          "f1_delta": -0.0007449822763271885,
+          "f1_ci95": [
+            -0.0009761583723422028,
+            -0.0005401667772014482
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.029156143992029482,
+          "balanced_accuracy_ci95": [
+            -0.05039261524326417,
+            -0.009221329222638712
+          ],
+          "f1_delta": -0.020829156912879093,
+          "f1_ci95": [
+            -0.028649871917767383,
+            -0.012303292254401266
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 0.02450869156319002,
+          "balanced_accuracy_ci95": [
+            0.0005319221021880124,
+            0.050171786356265465
+          ],
+          "f1_delta": 0.021246710614833048,
+          "f1_ci95": [
+            0.009607971500388264,
+            0.03202618147443456
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.025994798546728703,
+          "balanced_accuracy_ci95": [
+            0.0017176847442998834,
+            0.05187514882803685
+          ],
+          "f1_delta": 0.02193590156538136,
+          "f1_ci95": [
+            0.01026644527487876,
+            0.03275651685815905
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.04091757007875663,
+          "balanced_accuracy_ci95": [
+            0.026470609284418713,
+            0.05651220930683802
+          ],
+          "f1_delta": 0.0257568646746347,
+          "f1_ci95": [
+            0.019116229840797444,
+            0.032202606031779414
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.024036611131778796,
+          "balanced_accuracy_ci95": [
+            0.00016187259074541325,
+            0.04955882998492242
+          ],
+          "f1_delta": 0.02102840356806021,
+          "f1_ci95": [
+            0.009449395649769404,
+            0.03182310711497729
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.003512871325777822,
+          "balanced_accuracy_ci95": [
+            -0.009822221338204314,
+            0.004577317547546284
+          ],
+          "f1_delta": 0.0009442289315083063,
+          "f1_ci95": [
+            -0.003076723949947925,
+            0.00564707490364403
+          ],
+          "p_raw": 0.3091,
+          "p_holm": 1.0,
+          "reject_at_05": false
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.001486106983538682,
+          "balanced_accuracy_ci95": [
+            0.0010261092255262783,
+            0.0020670272923757884
+          ],
+          "f1_delta": 0.0006891909505483129,
+          "f1_ci95": [
+            0.0004955539168499473,
+            0.0009034927509889712
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.016408878515566605,
+          "balanced_accuracy_ci95": [
+            0.005159295909719083,
+            0.026773336402969184
+          ],
+          "f1_delta": 0.004510154059801652,
+          "f1_ci95": [
+            -0.0006835380849333646,
+            0.010039472186163393
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0004720804314112259,
+          "balanced_accuracy_ci95": [
+            -0.0007731190112752667,
+            -0.00023150030273020052
+          ],
+          "f1_delta": -0.00021830704677283652,
+          "f1_ci95": [
+            -0.00034032347694596397,
+            -0.00010943109725352146
+          ],
+          "p_raw": 0.0003,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.028021562888967844,
+          "balanced_accuracy_ci95": [
+            -0.049001008050117895,
+            -0.00830324054415823
+          ],
+          "f1_delta": -0.02030248168332474,
+          "f1_ci95": [
+            -0.028099647930061568,
+            -0.011816366602039231
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.014922771532027923,
+          "balanced_accuracy_ci95": [
+            0.003473471557919311,
+            0.02551591073907971
+          ],
+          "f1_delta": 0.003820963109253339,
+          "f1_ci95": [
+            -0.0013846031313105918,
+            0.009385923679326547
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.001958187414949908,
+          "balanced_accuracy_ci95": [
+            -0.002649286493405287,
+            -0.0014036524309466837
+          ],
+          "f1_delta": -0.0009074979973211494,
+          "f1_ci95": [
+            -0.001158479368801256,
+            -0.0006823699353965445
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.029507669872506526,
+          "balanced_accuracy_ci95": [
+            -0.050921450255947735,
+            -0.009562967298675387
+          ],
+          "f1_delta": -0.020991672633873054,
+          "f1_ci95": [
+            -0.028851758358745136,
+            -0.012450938858359519
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.01688095894697783,
+          "balanced_accuracy_ci95": [
+            -0.027165884820620455,
+            -0.0056943324333902515
+          ],
+          "f1_delta": -0.004728461106574489,
+          "f1_ci95": [
+            -0.01022829336641762,
+            0.0004134246759622861
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.04443044140453445,
+          "balanced_accuracy_ci95": [
+            -0.054788481487590204,
+            -0.03466909639793856
+          ],
+          "f1_delta": -0.024812635743126393,
+          "f1_ci95": [
+            -0.027902264766928857,
+            -0.021497806360228803
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.027549482457556618,
+          "balanced_accuracy_ci95": [
+            -0.048509289870080435,
+            -0.00795109384207485
+          ],
+          "f1_delta": -0.020084174636551905,
+          "f1_ci95": [
+            -0.02785378197638962,
+            -0.011641348576238074
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        }
+      ],
+      "protocol": "strict",
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "resampling_seed": 2527
+    },
+    {
+      "hosts": 220077,
+      "bootstrap_draws_excluded": 0,
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 baseline",
+          "confusion": {
+            "tn": 108841,
+            "fp": 26009,
+            "fn": 58830,
+            "tp": 41690
+          },
+          "balanced_accuracy": 0.6109348857206892,
+          "f1": 0.4956633911745998
+        },
+        {
+          "name": "Random forest \u00b7 baseline",
+          "confusion": {
+            "tn": 133180,
+            "fp": 1670,
+            "fn": 60152,
+            "tp": 40368
+          },
+          "balanced_accuracy": 0.6946037962624018,
+          "f1": 0.5663379115868629
+        },
+        {
+          "name": "Logistic regression \u00b7 weighted",
+          "confusion": {
+            "tn": 31909,
+            "fp": 102941,
+            "fn": 47368,
+            "tp": 53152
+          },
+          "balanced_accuracy": 0.38269813727976776,
+          "f1": 0.414258046162899
+        },
+        {
+          "name": "Random forest \u00b7 weighted",
+          "confusion": {
+            "tn": 92707,
+            "fp": 42143,
+            "fn": 50588,
+            "tp": 49932
+          },
+          "balanced_accuracy": 0.5921096778029737,
+          "f1": 0.5185181339079415
+        },
+        {
+          "name": "XGBoost \u00b7 baseline",
+          "confusion": {
+            "tn": 115334,
+            "fp": 19516,
+            "fn": 54816,
+            "tp": 45704
+          },
+          "balanced_accuracy": 0.6549759596409387,
+          "f1": 0.5515144201761796
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 baseline",
+          "confusion": {
+            "tn": 134075,
+            "fp": 775,
+            "fn": 62439,
+            "tp": 38081
+          },
+          "balanced_accuracy": 0.6865464526988396,
+          "f1": 0.5464498909424865
+        },
+        {
+          "name": "XGBoost \u00b7 weighted",
+          "confusion": {
+            "tn": 74493,
+            "fp": 60357,
+            "fn": 46117,
+            "tp": 54403
+          },
+          "balanced_accuracy": 0.5468147357876971,
+          "f1": 0.5054162021553326
+        },
+        {
+          "name": "Approximate RBF SVM \u00b7 weighted",
+          "confusion": {
+            "tn": 92248,
+            "fp": 42602,
+            "fn": 47863,
+            "tp": 52657
+          },
+          "balanced_accuracy": 0.6039623033271113,
+          "f1": 0.5379228620025641
+        }
+      ],
+      "pairs": [
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 baseline",
+          "balanced_accuracy_delta": 0.08366891054171255,
+          "balanced_accuracy_ci95": [
+            0.08049727662833887,
+            0.08702705674342068
+          ],
+          "f1_delta": 0.07067452041226308,
+          "f1_ci95": [
+            0.0653210121189204,
+            0.0763200121580768
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.22823674844092146,
+          "balanced_accuracy_ci95": [
+            -0.23143379109929324,
+            -0.22476144036667173
+          ],
+          "f1_delta": -0.08140534501170077,
+          "f1_ci95": [
+            -0.08699099017837149,
+            -0.07507654042839575
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.01882520791771547,
+          "balanced_accuracy_ci95": [
+            -0.02176108867014669,
+            -0.01560141684737889
+          ],
+          "f1_delta": 0.02285474273334176,
+          "f1_ci95": [
+            0.017811883892675878,
+            0.028633385731038442
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.044041073920249474,
+          "balanced_accuracy_ci95": [
+            0.04078024152924046,
+            0.04751707348133873
+          ],
+          "f1_delta": 0.05585102900157979,
+          "f1_ci95": [
+            0.05040275870336893,
+            0.061842866394575056
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.07561156697815041,
+          "balanced_accuracy_ci95": [
+            0.07016139931090301,
+            0.08036963792036476
+          ],
+          "f1_delta": 0.05078649976788674,
+          "f1_ci95": [
+            0.03961914906394521,
+            0.060101402395735304
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.06412014993299209,
+          "balanced_accuracy_ci95": [
+            -0.06754792270983333,
+            -0.06019847969303038
+          ],
+          "f1_delta": 0.009752810980732773,
+          "f1_ci95": [
+            0.003916002772310813,
+            0.016620242038660325
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.0069725823935778974,
+          "balanced_accuracy_ci95": [
+            -0.00987424726958869,
+            -0.0037850411175066366
+          ],
+          "f1_delta": 0.04225947082796433,
+          "f1_ci95": [
+            0.037058685560724336,
+            0.04814651449118522
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Logistic regression \u00b7 weighted",
+          "balanced_accuracy_delta": -0.311905658982634,
+          "balanced_accuracy_ci95": [
+            -0.3148104427043564,
+            -0.3090558498141461
+          ],
+          "f1_delta": -0.15207986542396384,
+          "f1_ci95": [
+            -0.15791901838249373,
+            -0.14609211212043408
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": -0.10249411845942802,
+          "balanced_accuracy_ci95": [
+            -0.10467208746783671,
+            -0.10042664392142851
+          ],
+          "f1_delta": -0.047819777678921316,
+          "f1_ci95": [
+            -0.05196879085295833,
+            -0.043647599460661275
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": -0.039627836621463075,
+          "balanced_accuracy_ci95": [
+            -0.041770380702188574,
+            -0.03755092968902409
+          ],
+          "f1_delta": -0.014823491410683287,
+          "f1_ci95": [
+            -0.01867015059564609,
+            -0.010858420222027501
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": -0.008057343563562136,
+          "balanced_accuracy_ci95": [
+            -0.012743341199227445,
+            -0.0044625749699257426
+          ],
+          "f1_delta": -0.019888020644376336,
+          "f1_ci95": [
+            -0.029629815264179616,
+            -0.01247167875690743
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.14778906047470464,
+          "balanced_accuracy_ci95": [
+            -0.15080558883691497,
+            -0.14464748241704728
+          ],
+          "f1_delta": -0.0609217094315303,
+          "f1_ci95": [
+            -0.06660569070919285,
+            -0.05484985550277026
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.09064149293529045,
+          "balanced_accuracy_ci95": [
+            -0.09332279230825871,
+            -0.08796765747516844
+          ],
+          "f1_delta": -0.028415049584298746,
+          "f1_ci95": [
+            -0.0335368680854955,
+            -0.023119550971892073
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Random forest \u00b7 weighted",
+          "balanced_accuracy_delta": 0.20941154052320599,
+          "balanced_accuracy_ci95": [
+            0.20744673996717744,
+            0.2114666887376331
+          ],
+          "f1_delta": 0.10426008774504253,
+          "f1_ci95": [
+            0.10159461406439853,
+            0.10686037723109726
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.27227782236117093,
+          "balanced_accuracy_ci95": [
+            0.2693952877661216,
+            0.2749618852032447
+          ],
+          "f1_delta": 0.13725637401328056,
+          "f1_ci95": [
+            0.1324229865118973,
+            0.14163803475025144
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.30384831541907187,
+          "balanced_accuracy_ci95": [
+            0.2979794112792048,
+            0.3087599662442125
+          ],
+          "f1_delta": 0.1321918447795875,
+          "f1_ci95": [
+            0.12002410230134797,
+            0.14234328366711443
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": 0.16411659850792937,
+          "balanced_accuracy_ci95": [
+            0.16169516867526737,
+            0.16644561030437843
+          ],
+          "f1_delta": 0.09115815599243354,
+          "f1_ci95": [
+            0.088225572976978,
+            0.09382146144181415
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Logistic regression \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": 0.22126416604734356,
+          "balanced_accuracy_ci95": [
+            0.21888212082498174,
+            0.2234925808081745
+          ],
+          "f1_delta": 0.1236648158396651,
+          "f1_ci95": [
+            0.12070820760328443,
+            0.12639782042717973
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 baseline",
+          "balanced_accuracy_delta": 0.06286628183796494,
+          "balanced_accuracy_ci95": [
+            0.060641832721235765,
+            0.06493629477750083
+          ],
+          "f1_delta": 0.03299628626823803,
+          "f1_ci95": [
+            0.029243194848657006,
+            0.03624905855866822
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.09443677489586588,
+          "balanced_accuracy_ci95": [
+            0.08881500039456557,
+            0.09896820624747696
+          ],
+          "f1_delta": 0.02793175703454498,
+          "f1_ci95": [
+            0.016462988788078097,
+            0.037216737523166246
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.04529494201527662,
+          "balanced_accuracy_ci95": [
+            -0.04730408470576761,
+            -0.04323891501960286
+          ],
+          "f1_delta": -0.013101931752608986,
+          "f1_ci95": [
+            -0.015888745007289855,
+            -0.010201283859540528
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Random forest \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": 0.011852625524137572,
+          "balanced_accuracy_ci95": [
+            0.010082652926523921,
+            0.013565638106203643
+          ],
+          "f1_delta": 0.01940472809462257,
+          "f1_ci95": [
+            0.016658359123923626,
+            0.022064528806386832
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 baseline",
+          "balanced_accuracy_delta": 0.03157049305790094,
+          "balanced_accuracy_ci95": [
+            0.02756752360916601,
+            0.0349368173474445
+          ],
+          "f1_delta": -0.005064529233693049,
+          "f1_ci95": [
+            -0.013900635927906779,
+            0.0020428553651085845
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.10816122385324156,
+          "balanced_accuracy_ci95": [
+            -0.11040384911495257,
+            -0.10584025439904375
+          ],
+          "f1_delta": -0.046098218020847015,
+          "f1_ci95": [
+            -0.04965813872702293,
+            -0.042234046542128506
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.05101365631382737,
+          "balanced_accuracy_ci95": [
+            -0.053231098854534906,
+            -0.04868181542046002
+          ],
+          "f1_delta": -0.013591558173615459,
+          "f1_ci95": [
+            -0.01719059244593566,
+            -0.009729091483290871
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "XGBoost \u00b7 weighted",
+          "balanced_accuracy_delta": -0.1397317169111425,
+          "balanced_accuracy_ci95": [
+            -0.14398369569958175,
+            -0.13496462329798717
+          ],
+          "f1_delta": -0.041033688787153966,
+          "f1_ci95": [
+            -0.05018528413456927,
+            -0.030537825015329315
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "Approximate RBF SVM \u00b7 baseline",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": -0.08258414937172831,
+          "balanced_accuracy_ci95": [
+            -0.08646748254685181,
+            -0.07809593825419332
+          ],
+          "f1_delta": -0.00852702893992241,
+          "f1_ci95": [
+            -0.017029789221933444,
+            0.001532993064773739
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        },
+        {
+          "a": "XGBoost \u00b7 weighted",
+          "b": "Approximate RBF SVM \u00b7 weighted",
+          "balanced_accuracy_delta": 0.05714756753941419,
+          "balanced_accuracy_ci95": [
+            0.05508709194752459,
+            0.05898646645513391
+          ],
+          "f1_delta": 0.032506659847231556,
+          "f1_ci95": [
+            0.029726087884566075,
+            0.03495164542151604
+          ],
+          "p_raw": 0.0001,
+          "p_holm": 0.0112,
+          "reject_at_05": true
+        }
+      ],
+      "protocol": "strict",
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "resampling_seed": 2627
+    }
+  ],
+  "family_size": 112
+}

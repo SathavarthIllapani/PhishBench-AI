@@ -113,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 43 automated tests with:
+Full outputs are in [`results/`](results/). Run the 62 automated tests with (two checks require the optional advanced dependencies):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -208,10 +208,34 @@ Strict feature-pattern exclusion changed the class proportions in the training c
 
 See the [feature-distribution audit](DOMAIN_SHIFT.md) and [saved results](results/domain_shift.json).
 
+## Phase 9 — Which clues influence a detector?
+
+We computed exact interventional Shapley attributions for the ten shared URL measurements. A clue receives credit according to how much it changes a model's predicted probability across all subsets of clues, using sampled reference rows. Eight baseline models were fitted and explained on identical probe/reference panels from both datasets.
+
+The random forest's feature-ranking correlations across the two training collections were 0.588 and 0.661 under host-only exclusion and 0.539 and 0.455 under strict exclusion. These are descriptive comparisons on two small common panels. The attribution calculation was verified against the model probabilities and all eight target confusion matrices reproduced the earlier results.
+
+See the [explainability audit](EXPLAINABILITY.md) and [aggregate output](results/explanations.json). This implementation enumerates all 1,024 coalitions without requiring the SHAP package.
+
+## Phase 10 — Can stronger algorithms overcome dataset shift?
+
+We added XGBoost and a scalable approximate RBF support-vector machine, each with and without class weighting. The four new configurations use the same ten URL measurements, seed 42, and retained training and held-out test sets as Phase 4, giving a comparison of eight model setups.
+
+Weighted XGBoost raised the best host-only F1 from 67.050% to 68.958% when trained on URL-Phish and tested on PhiUSIIL. In the reverse direction, the strongest F1 remained 26.442% (weighted logistic regression). Neither new algorithm improved the best F1 under strict exclusion in either direction. These are single-seed results, not claims of statistical superiority.
+
+See the [advanced-model comparison](ADVANCED_MODELS.md) and [saved results](results/advanced_models.json). The SVM uses a Nyström approximation rather than an exact RBF kernel. The comparison is exploratory, with fixed configurations and no target-set tuning.
+
+## Phase 11 — Are the differences statistically meaningful?
+
+All eight model configurations are compared in pairs on identical target records. We use balanced accuracy as the primary statistic, whole-exact-host swaps for a paired randomization test, and joint host bootstrap intervals to describe effect sizes. Holm correction adjusts all 112 comparisons together.
+
+95 of 112 comparisons reject the specified exchangeability null after correction. Weighted XGBoost improved balanced accuracy over weighted Random Forest by 1.017 percentage points on host-only URL-Phish → PhiUSIIL (Holm p=0.0112), but reduced it by 4.529 points under strict exclusion in that direction (Holm p=0.0112). The reverse host-only difference was not significant after correction. The findings are exploratory and conditional on the stated assumptions.
+
+See the [statistical comparison](SIGNIFICANCE.md) and [aggregate report](results/significance.json). These tests condition on fixed fitted models and assume independent exchangeability across exact hosts; they do not establish performance on future websites or remove uncertainty from training randomness.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
-- **Fixed settings:** seed 42 for the original reports, seeds 42–51 for Phase 5 and a 0.5 decision threshold, with no tuning on the test set.
+- **Fixed settings:** seed 42 for the original reports, seeds 42–51 for Phase 5 and a 0.5 probability threshold (zero margin for the Phase 10 SVM), with no tuning on the test set.
 - **Safe by design:** it works only on stored data. It never visits the listed websites or collects anyone's information.
 
 ## Limitations
@@ -229,6 +253,9 @@ See the [feature-distribution audit](DOMAIN_SHIFT.md) and [saved results](result
 - [x] Duplicate-aware, domain-separated testing
 - [x] Five-fold group validation of false alarms
 - [x] Class-conditional feature distribution and label-association audit
+- [x] Exact finite-background Shapley explanation comparison
+- [x] XGBoost and approximate RBF SVM cross-dataset comparison
+- [x] Paired host-cluster statistics and multiple-testing correction
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
@@ -250,6 +277,12 @@ group_validation.py five-fold address familiarity evaluation
 GROUP_VALIDATION.md  Phase 7 findings and reproduction
 domain_shift.py      feature distributions and label associations
 DOMAIN_SHIFT.md      Phase 8 findings and reproduction
+explanations.py      exact Shapley attribution audit
+EXPLAINABILITY.md    Phase 9 explanation results
+advanced_models.py   boosting and approximate nonlinear SVM
+ADVANCED_MODELS.md   Phase 10 cross-dataset comparison
+significance.py      paired host-level statistical tests
+SIGNIFICANCE.md      Phase 11 interpretation and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports
