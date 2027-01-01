@@ -256,9 +256,9 @@ The main finding is not that phishing detection is solved. It is that a model ca
 
 The [new overlap audit](DOMAIN_OVERLAP.md) groups related subdomains using an offline Public Suffix List and adds a bounded one-edit URL path/query screen. On 350,601 cleaned records, registrable-domain grouping removes another 15,007 PhiUSIIL source rows beyond exact-host exclusion; detected near links remove another 1,828. Combining these rules transitively with exact ten-feature fingerprints creates a giant component covering 89.45% of the combined data. The stricter protocol changes class balance substantially and is not automatically better. Only 5.35% of rows meet the narrow near-duplicate screen, so zero detected overlap does not imply zero near-duplicates. See the [aggregate report](results/domain_overlap.json).
 
-## Phase 16 — Frozen third-dataset validation (results pending)
+## Phase 16 — Frozen third-dataset validation (completed)
 
-The [external validation protocol](EXTERNAL_VALIDATION_PROTOCOL.md) freezes the evaluation design before inspecting third-collection records. The [implementation guide](EXTERNAL_VALIDATION.md) covers Wangchuk's 2026 dataset, source-only fitting, disjoint target subsets and grouped uncertainty. Historical source pooling removed 595 repeated exact-URL records, retaining 350,006. The third dataset download was blocked in the research environment, so **no real third-dataset metrics are available yet**. Download the pinned release and run the evaluator to complete this phase.
+The [frozen protocol](EXTERNAL_VALIDATION_PROTOCOL.md) was unchanged when the student supplied Wangchuk's verified 2026 dataset. Twelve source-only fits and 48 evaluations completed on 129,774 cleaned target records. Of these, 70,000 shared registrable-domain keys with historical sources. Only 5,018 (3.87%) survived the strict disjoint mask. The best full-target F1 was 60.036%, with 79.917% false-positive rate; strict-subset F1 reached 83.560% but all legitimate rows were wrongly flagged. An always-phishing reference would score 83.614% F1 on that strict subset. See [findings and reproduction](EXTERNAL_VALIDATION.md) and [aggregate results](results/external_validation.json). Subset changes are descriptive, not causal leakage effects.
 
 ## Design choices
 
@@ -268,7 +268,7 @@ The [external validation protocol](EXTERNAL_VALIDATION_PROTOCOL.md) freezes the 
 
 ## Limitations
 
-- Tested on two datasets. The cross-dataset experiment uses 10 URL measurements, while the original benchmark uses 47 features.
+- Tested on three released collections (the first two in repeated exploration; the third in Phase 16 frozen validation). The cross-dataset experiment uses 10 URL measurements, while the original benchmark uses 47 features.
 - Earlier exact-host splits may share related domains and near-duplicates. Phase 15 audits registrable domains and detected near links, but has limited lexical coverage and no semantic duplicate guarantee.
 - No testing over time or against attackers. Phase 5 intervals cover resampling exact test hosts for one fitted model at a time.
 - Bias mitigation uses class and component-class weighting and remains exploratory; no claim of general bias removal.
@@ -289,7 +289,8 @@ The [external validation protocol](EXTERNAL_VALIDATION_PROTOCOL.md) freezes the 
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [x] Audit registrable domains and bounded lexical near-duplicates
 - [x] Implement a frozen third-collection evaluation and source-pooling audit
-- [ ] Run the real third-collection benchmark and validate broader near-duplicate coverage
+- [x] Run the frozen third-collection benchmark
+- [ ] Validate broader near-duplicate coverage and evaluate mitigations on a fresh untouched target
 - [x] Test on a second dataset in both directions
 - [ ] Test on newer data collected independently
 - [x] Repeated cross-dataset runs and host-based uncertainty ranges

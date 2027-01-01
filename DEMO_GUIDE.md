@@ -62,7 +62,7 @@ Full runs can take substantial time and memory; execute individually and review 
 | Explanation and paired statistics | results/explanations.json; results/significance.json |
 | Confidence and weighting | results/calibration.json; results/mitigation.json |
 | Registrable-domain and bounded near-duplicate overlap | results/domain_overlap.json |
-| Third-collection validation | EXTERNAL_VALIDATION.md; source audit JSON (real external results pending) |
+| Third-collection validation | EXTERNAL_VALIDATION.md; results/external_validation.json |
 
 ## Explain the terminology
 
