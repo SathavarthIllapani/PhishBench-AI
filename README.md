@@ -113,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 36 automated tests with:
+Full outputs are in [`results/`](results/). Run the 43 automated tests with:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -200,6 +200,14 @@ With full-feature grouping, the random forest falsely flagged **15 of 133,778** 
 
 See the [five-fold validation report](GROUP_VALIDATION.md) and [aggregate results](results/group_validation.json) for the stricter grouping experiment and caveats.
 
+## Phase 8 — Do the datasets teach different lessons?
+
+We compared the ten common URL measurements in both cleaned datasets, separately for phishing and legitimate records. The explicit HTTPS scheme indicator had opposite relationships with the labels (raw-feature AUC 0.243 in PhiUSIIL and 0.782 in URL-Phish). The path-length distributions also differed markedly. These measurements can reflect dataset collection and address formatting, not just website characteristics.
+
+Strict feature-pattern exclusion changed the class proportions in the training collections. For example, the PhiUSIIL source changed from 42.71% to 95.86% phishing. This helps frame the cross-dataset results, but does not establish which mechanism caused their performance differences.
+
+See the [feature-distribution audit](DOMAIN_SHIFT.md) and [saved results](results/domain_shift.json).
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -220,6 +228,7 @@ See the [five-fold validation report](GROUP_VALIDATION.md) and [aggregate result
 - [x] Dataset audit
 - [x] Duplicate-aware, domain-separated testing
 - [x] Five-fold group validation of false alarms
+- [x] Class-conditional feature distribution and label-association audit
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
@@ -239,6 +248,8 @@ shortcuts.py         feature removal and shuffling experiments
 SHORTCUTS.md         Phase 6 evidence and reproduction guide
 group_validation.py five-fold address familiarity evaluation
 GROUP_VALIDATION.md  Phase 7 findings and reproduction
+domain_shift.py      feature distributions and label associations
+DOMAIN_SHIFT.md      Phase 8 findings and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports

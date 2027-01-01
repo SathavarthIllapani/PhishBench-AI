@@ -1,0 +1,2842 @@
+{
+  "schema": "offline-lexical-v1",
+  "datasets": {
+    "PhiUSIIL": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "URL-Phish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "scheme_encoding": {
+    "PhiUSIIL": {
+      "legitimate": {
+        "https": 134850,
+        "http": 0,
+        "other_explicit": 0,
+        "no_scheme_delimiter": 0
+      },
+      "phishing": {
+        "https": 48885,
+        "http": 51635,
+        "other_explicit": 0,
+        "no_scheme_delimiter": 0
+      }
+    },
+    "URL-Phish": {
+      "legitimate": {
+        "https": 34467,
+        "http": 64174,
+        "other_explicit": 0,
+        "no_scheme_delimiter": 0
+      },
+      "phishing": {
+        "https": 15168,
+        "http": 1422,
+        "other_explicit": 0,
+        "no_scheme_delimiter": 0
+      }
+    }
+  },
+  "original": {
+    "PhiUSIIL": {
+      "rows": 235370,
+      "phishing": 100520,
+      "legitimate": 134850,
+      "phishing_share": 0.4270722691931852,
+      "features": {
+        "url_length": {
+          "overall": {
+            "rows": 235370,
+            "mean": 35.33992012575944,
+            "q25": 24.0,
+            "median": 28.0,
+            "q75": 35.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 27.228609566184648,
+            "q25": 24.0,
+            "median": 27.0,
+            "q75": 30.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 46.22143851969757,
+            "q25": 26.0,
+            "median": 34.0,
+            "q75": 48.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.7210647493987881
+        },
+        "host_length": {
+          "overall": {
+            "rows": 235370,
+            "mean": 21.454522666440074,
+            "q25": 16.0,
+            "median": 20.0,
+            "q75": 24.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 19.228609566184648,
+            "q25": 16.0,
+            "median": 19.0,
+            "q75": 22.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 24.440638678869878,
+            "q25": 16.0,
+            "median": 22.0,
+            "q75": 29.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.6238881183806386
+        },
+        "letter_count": {
+          "overall": {
+            "rows": 235370,
+            "mean": 27.187317839996602,
+            "q25": 19.0,
+            "median": 23.0,
+            "q75": 28.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 21.93314794215795,
+            "q25": 18.0,
+            "median": 22.0,
+            "q75": 25.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 34.23591325109431,
+            "q25": 20.0,
+            "median": 25.0,
+            "q75": 36.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.6566329417396612
+        },
+        "digit_count": {
+          "overall": {
+            "rows": 235370,
+            "mean": 1.8808981603432893,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.7820410417640311
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 0.050596959584723766,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9736002966258807
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 4.336291285316355,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 5.0,
+            "zero_share": 0.5250596896140072
+          },
+          "raw_auc": 0.7281915668851967
+        },
+        "other_char_count": {
+          "overall": {
+            "rows": 235370,
+            "mean": 6.271704125419552,
+            "q25": 5.0,
+            "median": 5.0,
+            "q75": 6.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 5.244864664441972,
+            "q25": 5.0,
+            "median": 5.0,
+            "q75": 5.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 7.6492339832869085,
+            "q25": 5.0,
+            "median": 6.0,
+            "q75": 8.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.7911437144940487
+        },
+        "path_length": {
+          "overall": {
+            "rows": 235370,
+            "mean": 3.721183668266984,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 1.0,
+            "zero_share": 0.7450567192080554
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 0.0,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 1.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 8.71324114604059,
+            "q25": 0.0,
+            "median": 1.0,
+            "q75": 6.0,
+            "zero_share": 0.4030441703143653
+          },
+          "raw_auc": 0.7984779148428174
+        },
+        "query_length": {
+          "overall": {
+            "rows": 235370,
+            "mean": 2.2161702850830607,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.974206568381697
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 0.0,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 1.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 5.1892160764027055,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9396040588937525
+          },
+          "raw_auc": 0.5301979705531238
+        },
+        "fragment_length": {
+          "overall": {
+            "rows": 235370,
+            "mean": 0.13621956918893657,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9964651399923524
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 0.0,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 1.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 0.3189614007162754,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9917230401910068
+          },
+          "raw_auc": 0.5041384799044967
+        },
+        "has_https": {
+          "overall": {
+            "rows": 235370,
+            "mean": 0.7806219994051918,
+            "q25": 1.0,
+            "median": 1.0,
+            "q75": 1.0,
+            "zero_share": 0.21937800059480816
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 1.0,
+            "q25": 1.0,
+            "median": 1.0,
+            "q75": 1.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 0.48632113012335854,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 1.0,
+            "zero_share": 0.5136788698766415
+          },
+          "raw_auc": 0.24316056506167927
+        },
+        "host_dot_count": {
+          "overall": {
+            "rows": 235370,
+            "mean": 2.164893571823087,
+            "q25": 2.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 134850,
+            "mean": 2.1616611049314054,
+            "q25": 2.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 100520,
+            "mean": 2.1692300039793078,
+            "q25": 2.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.48549726007630173
+        }
+      }
+    },
+    "URL-Phish": {
+      "rows": 115231,
+      "phishing": 16590,
+      "legitimate": 98641,
+      "phishing_share": 0.14397167428903682,
+      "features": {
+        "url_length": {
+          "overall": {
+            "rows": 115231,
+            "mean": 33.02061945136291,
+            "q25": 22.0,
+            "median": 27.0,
+            "q75": 34.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 29.103364726634968,
+            "q25": 22.0,
+            "median": 26.0,
+            "q75": 32.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 56.31187462326703,
+            "q25": 29.0,
+            "median": 38.0,
+            "q75": 55.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.7724892644260333
+        },
+        "host_length": {
+          "overall": {
+            "rows": 115231,
+            "mean": 17.420442415669395,
+            "q25": 13.0,
+            "median": 16.0,
+            "q75": 21.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 16.765928974767085,
+            "q25": 13.0,
+            "median": 16.0,
+            "q75": 20.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 21.31205545509343,
+            "q25": 14.0,
+            "median": 20.0,
+            "q75": 28.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.6194573860940159
+        },
+        "letter_count": {
+          "overall": {
+            "rows": 115231,
+            "mean": 25.057415105310202,
+            "q25": 16.0,
+            "median": 20.0,
+            "q75": 27.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 22.28225585709796,
+            "q25": 16.0,
+            "median": 19.0,
+            "q75": 25.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 41.557986738999396,
+            "q25": 22.0,
+            "median": 29.0,
+            "q75": 41.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.7437487516836631
+        },
+        "digit_count": {
+          "overall": {
+            "rows": 115231,
+            "mean": 0.9544393435794187,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.8804575157726653
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 0.14680508105148973,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9559108281546213
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 5.756479807112719,
+            "q25": 0.0,
+            "median": 1.0,
+            "q75": 6.0,
+            "zero_share": 0.43182640144665463
+          },
+          "raw_auc": 0.7676147680614267
+        },
+        "other_char_count": {
+          "overall": {
+            "rows": 115231,
+            "mean": 7.008765002473293,
+            "q25": 6.0,
+            "median": 6.0,
+            "q75": 7.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 6.674303788485518,
+            "q25": 6.0,
+            "median": 6.0,
+            "q75": 7.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 8.997408077154912,
+            "q25": 6.0,
+            "median": 7.0,
+            "q75": 9.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.609570086712907
+        },
+        "path_length": {
+          "overall": {
+            "rows": 115231,
+            "mean": 6.440818876864733,
+            "q25": 1.0,
+            "median": 1.0,
+            "q75": 4.0,
+            "zero_share": 0.10651647560118371
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 4.623158727101306,
+            "q25": 1.0,
+            "median": 1.0,
+            "q75": 1.0,
+            "zero_share": 0.11094778033474924
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 17.248282097649188,
+            "q25": 1.0,
+            "median": 6.0,
+            "q75": 16.0,
+            "zero_share": 0.08016877637130802
+          },
+          "raw_auc": 0.6683696211502259
+        },
+        "query_length": {
+          "overall": {
+            "rows": 115231,
+            "mean": 1.6175247980144232,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9618505436904999
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 0.3110876815928468,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9799170730223741
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 9.385352622061482,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.8544303797468354
+          },
+          "raw_auc": 0.563815418811082
+        },
+        "fragment_length": {
+          "overall": {
+            "rows": 115231,
+            "mean": 0.062014562053614046,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9968237713809652
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 0.03079855232611186,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9981143743473809
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 0.24761904761904763,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 0.0,
+            "zero_share": 0.9891500904159132
+          },
+          "raw_auc": 0.5044841921300589
+        },
+        "has_https": {
+          "overall": {
+            "rows": 115231,
+            "mean": 0.4307434631305812,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 1.0,
+            "zero_share": 0.5692565368694188
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 0.3494185987571091,
+            "q25": 0.0,
+            "median": 0.0,
+            "q75": 1.0,
+            "zero_share": 0.6505814012428909
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 0.9142857142857143,
+            "q25": 1.0,
+            "median": 1.0,
+            "q75": 1.0,
+            "zero_share": 0.08571428571428572
+          },
+          "raw_auc": 0.7824335577643026
+        },
+        "host_dot_count": {
+          "overall": {
+            "rows": 115231,
+            "mean": 2.0490059098680042,
+            "q25": 2.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "legitimate": {
+            "rows": 98641,
+            "mean": 2.1005261503837147,
+            "q25": 2.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "phishing": {
+            "rows": 16590,
+            "mean": 1.7426763110307415,
+            "q25": 1.0,
+            "median": 2.0,
+            "q75": 2.0,
+            "zero_share": 0.0
+          },
+          "raw_auc": 0.35761449668199996
+        }
+      }
+    },
+    "comparison": [
+      {
+        "feature": "url_length",
+        "ks_overall": 0.12907198676701964,
+        "ks_legitimate": 0.12318778593371649,
+        "ks_phishing": 0.1222261119814097,
+        "auc_a": 0.7210647493987881,
+        "auc_b": 0.7724892644260333,
+        "auc_b_minus_a": 0.05142451502724521,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "host_length",
+        "ks_overall": 0.2445549066238376,
+        "ks_legitimate": 0.24413236003351552,
+        "ks_phishing": 0.1555429907938635,
+        "auc_a": 0.6238881183806386,
+        "auc_b": 0.6194573860940159,
+        "auc_b_minus_a": -0.004430732286622718,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "letter_count",
+        "ks_overall": 0.1723012375236863,
+        "ks_legitimate": 0.18949508296804368,
+        "ks_phishing": 0.12126142371902399,
+        "auc_a": 0.6566329417396612,
+        "auc_b": 0.7437487516836631,
+        "auc_b_minus_a": 0.08711580994400181,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "digit_count",
+        "ks_overall": 0.09841647400863418,
+        "ks_legitimate": 0.017689468471259406,
+        "ks_phishing": 0.09323328816735255,
+        "auc_a": 0.7281915668851967,
+        "auc_b": 0.7676147680614267,
+        "auc_b_minus_a": 0.039423201176229994,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "other_char_count",
+        "ks_overall": 0.4053910850509916,
+        "ks_legitimate": 0.6177853627760855,
+        "ks_phishing": 0.12754088024970575,
+        "auc_a": 0.7911437144940487,
+        "auc_b": 0.609570086712907,
+        "auc_b_minus_a": -0.18157362778114172,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "path_length",
+        "ks_overall": 0.6385402436068717,
+        "ks_legitimate": 0.8890522196652507,
+        "ks_phishing": 0.32287539394305725,
+        "auc_a": 0.7984779148428174,
+        "auc_b": 0.6683696211502259,
+        "auc_b_minus_a": -0.13010829369259147,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "query_length",
+        "ks_overall": 0.013270369124417702,
+        "ks_legitimate": 0.020082926977625926,
+        "ks_phishing": 0.08573053035607248,
+        "auc_a": 0.5301979705531238,
+        "auc_b": 0.563815418811082,
+        "auc_b_minus_a": 0.033617448257958205,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "fragment_length",
+        "ks_overall": 0.0010169330756096828,
+        "ks_legitimate": 0.0018856256526190718,
+        "ks_phishing": 0.0025729497750935915,
+        "auc_a": 0.5041384799044967,
+        "auc_b": 0.5044841921300589,
+        "auc_b_minus_a": 0.0003457122255622336,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      },
+      {
+        "feature": "has_https",
+        "ks_overall": 0.34987853627461063,
+        "ks_legitimate": 0.6505814012428909,
+        "ks_phishing": 0.4279645841623557,
+        "auc_a": 0.24316056506167927,
+        "auc_b": 0.7824335577643026,
+        "auc_b_minus_a": 0.5392729927026233,
+        "direction_reversal": true,
+        "reversal_both_at_least_005_from_chance": true
+      },
+      {
+        "feature": "host_dot_count",
+        "ks_overall": 0.10686366274121001,
+        "ks_legitimate": 0.14182743483946839,
+        "ks_phishing": 0.1897685201509114,
+        "auc_a": 0.48549726007630173,
+        "auc_b": 0.35761449668199996,
+        "auc_b_minus_a": -0.12788276339430177,
+        "direction_reversal": false,
+        "reversal_both_at_least_005_from_chance": false
+      }
+    ]
+  },
+  "directions": [
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 9006,
+        "source_training_rows": 226364,
+        "source_training_phishing": 97628,
+        "source_training_legitimate": 128736,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 184232
+      },
+      "retained_source": {
+        "rows": 226364,
+        "phishing": 97628,
+        "legitimate": 128736,
+        "phishing_share": 0.43128766058207135,
+        "features": {
+          "url_length": {
+            "overall": {
+              "rows": 226364,
+              "mean": 35.081841635595765,
+              "q25": 25.0,
+              "median": 28.0,
+              "q75": 35.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 27.359775043499877,
+              "q25": 24.0,
+              "median": 27.0,
+              "q75": 30.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 45.264452820912034,
+              "q25": 26.0,
+              "median": 34.0,
+              "q75": 48.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7131978627517115
+          },
+          "host_length": {
+            "overall": {
+              "rows": 226364,
+              "mean": 21.742781537700342,
+              "q25": 16.0,
+              "median": 20.0,
+              "q75": 25.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 19.359775043499877,
+              "q25": 16.0,
+              "median": 19.0,
+              "q75": 22.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 24.885104683082723,
+              "q25": 17.0,
+              "median": 22.0,
+              "q75": 29.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.6345620882585996
+          },
+          "letter_count": {
+            "overall": {
+              "rows": 226364,
+              "mean": 26.969699245463058,
+              "q25": 19.0,
+              "median": 23.0,
+              "q75": 28.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 22.067471414367386,
+              "q25": 19.0,
+              "median": 22.0,
+              "q75": 25.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 33.43396361699512,
+              "q25": 20.0,
+              "median": 25.0,
+              "q75": 36.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.6464925758908722
+          },
+          "digit_count": {
+            "overall": {
+              "rows": 226364,
+              "mean": 1.853876941563146,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.7840999452209715
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 0.05254163559532687,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9726339174745215
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 4.229186299012579,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 5.0,
+              "zero_share": 0.535491867087311
+            },
+            "raw_auc": 0.7224893316169076
+          },
+          "other_char_count": {
+            "overall": {
+              "rows": 226364,
+              "mean": 6.258265448569561,
+              "q25": 5.0,
+              "median": 5.0,
+              "q75": 6.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 5.2397619935371615,
+              "q25": 5.0,
+              "median": 5.0,
+              "q75": 5.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 7.601302904904331,
+              "q25": 5.0,
+              "median": 6.0,
+              "q75": 8.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7912671062098315
+          },
+          "path_length": {
+            "overall": {
+              "rows": 226364,
+              "mean": 3.2391458005689953,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.7476498029722041
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 7.510406850493711,
+              "q25": 0.0,
+              "median": 1.0,
+              "q75": 2.0,
+              "zero_share": 0.41489121973204407
+            },
+            "raw_auc": 0.792554390133978
+          },
+          "query_length": {
+            "overall": {
+              "rows": 226364,
+              "mean": 2.1697443056316374,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9764980297220406
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 5.030851804810095,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9455074363911993
+            },
+            "raw_auc": 0.5272462818044004
+          },
+          "fragment_length": {
+            "overall": {
+              "rows": 226364,
+              "mean": 0.12867770493541375,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9968413705359509
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 0.2983570287212685,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9926762813946819
+            },
+            "raw_auc": 0.503661859302659
+          },
+          "has_https": {
+            "overall": {
+              "rows": 226364,
+              "mean": 0.7729055856938383,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.22709441430616176
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 1.0,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 0.47345023968533617,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.5265497603146638
+            },
+            "raw_auc": 0.23672511984266809
+          },
+          "host_dot_count": {
+            "overall": {
+              "rows": 226364,
+              "mean": 2.1725451043452138,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 128736,
+              "mean": 2.1553722346507582,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 97628,
+              "mean": 2.1951899045355843,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.4986336232480803
+          }
+        }
+      },
+      "source_before_vs_after": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.007515294419809693,
+          "ks_legitimate": 0.01300646525802554,
+          "ks_phishing": 0.014530772999617803,
+          "auc_a": 0.7210647493987881,
+          "auc_b": 0.7131978627517115,
+          "auc_b_minus_a": -0.007866886647076576,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.0167970481474099,
+          "ks_legitimate": 0.01300646525802554,
+          "ks_phishing": 0.02143331669622875,
+          "auc_a": 0.6238881183806386,
+          "auc_b": 0.6345620882585996,
+          "auc_b_minus_a": 0.010673969877960987,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.007284805069795647,
+          "ks_legitimate": 0.013628202076104684,
+          "ks_phishing": 0.014534889342004975,
+          "auc_a": 0.6566329417396612,
+          "auc_b": 0.6464925758908722,
+          "auc_b_minus_a": -0.010140365848789079,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.0032242754531900397,
+          "ks_legitimate": 0.0009663791513591091,
+          "ks_phishing": 0.010486389364235404,
+          "auc_a": 0.7281915668851967,
+          "auc_b": 0.7224893316169076,
+          "auc_b_minus_a": -0.005702235268289058,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.001538600773383969,
+          "ks_legitimate": 0.004559053448787376,
+          "ks_phishing": 0.004771337689892796,
+          "auc_a": 0.7911437144940487,
+          "auc_b": 0.7912671062098315,
+          "auc_b_minus_a": 0.00012339171578279462,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.008194393912723585,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.021541240354108315,
+          "auc_a": 0.7984779148428174,
+          "auc_b": 0.792554390133978,
+          "auc_b_minus_a": -0.005923524708839389,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.002334707483406251,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.0059381139001517536,
+          "auc_a": 0.5301979705531238,
+          "auc_b": 0.5272462818044004,
+          "auc_b_minus_a": -0.0029516887487234245,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.0003883781893938565,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.000971878260741077,
+          "auc_a": 0.5041384799044967,
+          "auc_b": 0.503661859302659,
+          "auc_b_minus_a": -0.00047662060183761845,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.0077164137113535924,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.012870890438022364,
+          "auc_a": 0.24316056506167927,
+          "auc_b": 0.23672511984266809,
+          "auc_b_minus_a": -0.006435445219011182,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.0066964533622838815,
+          "ks_legitimate": 0.0058391857359670896,
+          "ks_phishing": 0.01687898308808128,
+          "auc_a": 0.48549726007630173,
+          "auc_b": 0.4986336232480803,
+          "auc_b_minus_a": 0.013136363171778576,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ],
+      "retained_source_vs_target": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.13626805556452798,
+          "ks_legitimate": 0.13619425119174203,
+          "ks_phishing": 0.13021938858685217,
+          "auc_a": 0.7131978627517115,
+          "auc_b": 0.7724892644260333,
+          "auc_b_minus_a": 0.059291401674321786,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.2613519547712475,
+          "ks_legitimate": 0.2569862110962452,
+          "ks_phishing": 0.17626949086459823,
+          "auc_a": 0.6345620882585996,
+          "auc_b": 0.6194573860940159,
+          "auc_b_minus_a": -0.015104702164583705,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.17958604259348196,
+          "ks_legitimate": 0.202441009574152,
+          "ks_phishing": 0.1293926301985569,
+          "auc_a": 0.6464925758908722,
+          "auc_b": 0.7437487516836631,
+          "auc_b_minus_a": 0.09725617579279089,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.0963575705516938,
+          "ks_legitimate": 0.016723089319900297,
+          "ks_phishing": 0.10366546564065637,
+          "auc_a": 0.7224893316169076,
+          "auc_b": 0.7676147680614267,
+          "auc_b_minus_a": 0.04512543644451905,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.40651304412269157,
+          "ks_legitimate": 0.6223444162248729,
+          "ks_phishing": 0.1290266075753275,
+          "auc_a": 0.7912671062098315,
+          "auc_b": 0.609570086712907,
+          "auc_b_minus_a": -0.18169701949692452,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.6411333273710204,
+          "ks_legitimate": 0.8890522196652507,
+          "ks_phishing": 0.33472244336073603,
+          "auc_a": 0.792554390133978,
+          "auc_b": 0.6683696211502259,
+          "auc_b_minus_a": -0.12418476898375208,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.015584760235272443,
+          "ks_legitimate": 0.020082926977625926,
+          "ks_phishing": 0.09166864425622423,
+          "auc_a": 0.5272462818044004,
+          "auc_b": 0.563815418811082,
+          "auc_b_minus_a": 0.03656913700668163,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.0007116404766964735,
+          "ks_legitimate": 0.0018856256526190718,
+          "ks_phishing": 0.0035261909787687173,
+          "auc_a": 0.503661859302659,
+          "auc_b": 0.5044841921300589,
+          "auc_b_minus_a": 0.000822332827399852,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.34216212256325707,
+          "ks_legitimate": 0.6505814012428909,
+          "ks_phishing": 0.4408354746003781,
+          "auc_a": 0.23672511984266809,
+          "auc_b": 0.7824335577643026,
+          "auc_b_minus_a": 0.5457084379216345,
+          "direction_reversal": true,
+          "reversal_both_at_least_005_from_chance": true
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.1135601161034939,
+          "ks_legitimate": 0.14182743483946839,
+          "ks_phishing": 0.19661270952786714,
+          "auc_a": 0.4986336232480803,
+          "auc_b": 0.35761449668199996,
+          "auc_b_minus_a": -0.14101912656608034,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ]
+    },
+    {
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "retained_source": {
+        "rows": 42132,
+        "phishing": 40389,
+        "legitimate": 1743,
+        "phishing_share": 0.9586300199373398,
+        "features": {
+          "url_length": {
+            "overall": {
+              "rows": 42132,
+              "mean": 65.2776511914934,
+              "q25": 37.0,
+              "median": 49.0,
+              "q75": 71.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 30.95754446356856,
+              "q25": 25.0,
+              "median": 29.0,
+              "q75": 35.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 66.75874619327044,
+              "q25": 39.0,
+              "median": 50.0,
+              "q75": 73.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.8451075837679372
+          },
+          "host_length": {
+            "overall": {
+              "rows": 42132,
+              "mean": 29.204666286907813,
+              "q25": 18.0,
+              "median": 26.0,
+              "q75": 37.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 22.95754446356856,
+              "q25": 17.0,
+              "median": 21.0,
+              "q75": 27.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 29.47426279432519,
+              "q25": 18.0,
+              "median": 27.0,
+              "q75": 38.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.6197441016351211
+          },
+          "letter_count": {
+            "overall": {
+              "rows": 42132,
+              "mean": 46.71285483717839,
+              "q25": 24.75,
+              "median": 36.0,
+              "q75": 53.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 23.413654618473895,
+              "q25": 18.0,
+              "median": 21.0,
+              "q75": 28.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 47.71833915174924,
+              "q25": 25.0,
+              "median": 36.0,
+              "q75": 55.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7757586515883464
+          },
+          "digit_count": {
+            "overall": {
+              "rows": 42132,
+              "mean": 8.751875059337321,
+              "q25": 1.0,
+              "median": 4.0,
+              "q75": 10.0,
+              "zero_share": 0.1942466533751068
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 1.772231784279977,
+              "q25": 0.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.28284566838783703
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 9.05308376042982,
+              "q25": 1.0,
+              "median": 4.0,
+              "q75": 10.0,
+              "zero_share": 0.19042313501200822
+            },
+            "raw_auc": 0.7160710057967961
+          },
+          "other_char_count": {
+            "overall": {
+              "rows": 42132,
+              "mean": 9.81292129497769,
+              "q25": 7.0,
+              "median": 8.0,
+              "q75": 10.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 5.771658060814687,
+              "q25": 5.0,
+              "median": 5.0,
+              "q75": 6.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 9.987323281091387,
+              "q25": 7.0,
+              "median": 8.0,
+              "q75": 10.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.8625767097137538
+          },
+          "path_length": {
+            "overall": {
+              "rows": 42132,
+              "mean": 15.955330864900787,
+              "q25": 1.0,
+              "median": 3.0,
+              "q75": 21.0,
+              "zero_share": 0.23065603341877908
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 16.64388818737775,
+              "q25": 1.0,
+              "median": 5.0,
+              "q75": 22.0,
+              "zero_share": 0.1974547525316299
+            },
+            "raw_auc": 0.901272623734185
+          },
+          "query_length": {
+            "overall": {
+              "rows": 42132,
+              "mean": 11.657077755625178,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.8738251210481345
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 12.160142613087721,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.868380004456659
+            },
+            "raw_auc": 0.5658099977716705
+          },
+          "fragment_length": {
+            "overall": {
+              "rows": 42132,
+              "mean": 0.690994968195196,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9831956707490743
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 0.0,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 1.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 0.7208150734110773,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9824704746341826
+            },
+            "raw_auc": 0.5087647626829087
+          },
+          "has_https": {
+            "overall": {
+              "rows": 42132,
+              "mean": 0.6162536789138897,
+              "q25": 0.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.38374632108611034
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 1.0,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 0.599692985713932,
+              "q25": 0.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.40030701428606796
+            },
+            "raw_auc": 0.299846492856966
+          },
+          "host_dot_count": {
+            "overall": {
+              "rows": 42132,
+              "mean": 2.376293553593468,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 1743,
+              "mean": 2.4400458978772233,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 40389,
+              "mean": 2.3735423011215926,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.47390380699163626
+          }
+        }
+      },
+      "source_before_vs_after": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.5507037193976888,
+          "ks_legitimate": 0.19650211205540413,
+          "ks_phishing": 0.3564069485435989,
+          "auc_a": 0.7210647493987881,
+          "auc_b": 0.8451075837679372,
+          "auc_b_minus_a": 0.12404283436914909,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.3145996751849295,
+          "ks_legitimate": 0.19650211205540413,
+          "ks_phishing": 0.18676935963099084,
+          "auc_a": 0.6238881183806386,
+          "auc_b": 0.6197441016351211,
+          "auc_b_minus_a": -0.004144016745517565,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.445837215860175,
+          "ks_legitimate": 0.16943501321350873,
+          "ks_phishing": 0.28830067998582465,
+          "auc_a": 0.6566329417396612,
+          "auc_b": 0.7757586515883464,
+          "auc_b_minus_a": 0.1191257098486852,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.5877943883889243,
+          "ks_legitimate": 0.6907546282380437,
+          "ks_phishing": 0.3346365546019989,
+          "auc_a": 0.7281915668851967,
+          "auc_b": 0.7160710057967961,
+          "auc_b_minus_a": -0.01212056108840065,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.5437590340610833,
+          "ks_legitimate": 0.20258344038796217,
+          "ks_phishing": 0.3126763681612553,
+          "auc_a": 0.7911437144940487,
+          "auc_b": 0.8625767097137538,
+          "auc_b_minus_a": 0.07143299521970503,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.5144006857892763,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.25170891650131044,
+          "auc_a": 0.7984779148428174,
+          "auc_b": 0.901272623734185,
+          "auc_b_minus_a": 0.10279470889136766,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.10038144733356247,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.07122405443709356,
+          "auc_a": 0.5301979705531238,
+          "auc_b": 0.5658099977716705,
+          "auc_b_minus_a": 0.03561202721854673,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.013269469243278098,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.009252565556824188,
+          "auc_a": 0.5041384799044967,
+          "auc_b": 0.5087647626829087,
+          "auc_b_minus_a": 0.004626282778412039,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.16436832049130218,
+          "ks_legitimate": 0.0,
+          "ks_phishing": 0.1133718555905735,
+          "auc_a": 0.24316056506167927,
+          "auc_b": 0.299846492856966,
+          "auc_b_minus_a": 0.05668592779528675,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.19044755263332536,
+          "ks_legitimate": 0.15412089802081352,
+          "ks_phishing": 0.14551964511815796,
+          "auc_a": 0.48549726007630173,
+          "auc_b": 0.47390380699163626,
+          "auc_b_minus_a": -0.011593453084665473,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ],
+      "retained_source_vs_target": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.5604735278923746,
+          "ks_legitimate": 0.2197162420658772,
+          "ks_phishing": 0.2891885724171492,
+          "auc_a": 0.8451075837679372,
+          "auc_b": 0.7724892644260333,
+          "auc_b_minus_a": -0.07261831934190388,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.4165640679069937,
+          "ks_legitimate": 0.33655869787916354,
+          "ks_phishing": 0.2265380476851766,
+          "auc_a": 0.6197441016351211,
+          "auc_b": 0.6194573860940159,
+          "auc_b_minus_a": -0.0002867155411051536,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.45788127750254004,
+          "ks_legitimate": 0.12808258728373326,
+          "ks_phishing": 0.22059444327065758,
+          "auc_a": 0.7757586515883464,
+          "auc_b": 0.7437487516836631,
+          "auc_b_minus_a": -0.03200989990468339,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.6862108623975585,
+          "ks_legitimate": 0.6730651597667843,
+          "ks_phishing": 0.24192970200245645,
+          "auc_a": 0.7160710057967961,
+          "auc_b": 0.7676147680614267,
+          "auc_b_minus_a": 0.051543762264630644,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.3906259429237926,
+          "ks_legitimate": 0.41562153824229164,
+          "ks_phishing": 0.23514048303395949,
+          "auc_a": 0.8625767097137538,
+          "auc_b": 0.609570086712907,
+          "auc_b_minus_a": -0.25300662300084675,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.25366399971766984,
+          "ks_legitimate": 0.8890522196652507,
+          "ks_phishing": 0.11728597616032187,
+          "auc_a": 0.901272623734185,
+          "auc_b": 0.6683696211502259,
+          "auc_b_minus_a": -0.23290300258395913,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.08802542264236546,
+          "ks_legitimate": 0.020082926977625926,
+          "ks_phishing": 0.0420550069202682,
+          "auc_a": 0.5658099977716705,
+          "auc_b": 0.563815418811082,
+          "auc_b_minus_a": -0.0019945789605885222,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.013628100631890905,
+          "ks_legitimate": 0.0018856256526190718,
+          "ks_phishing": 0.007219765179649618,
+          "auc_a": 0.5087647626829087,
+          "auc_b": 0.5044841921300589,
+          "auc_b_minus_a": -0.004280570552849805,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.18551021578330845,
+          "ks_legitimate": 0.6505814012428909,
+          "ks_phishing": 0.3145927285717822,
+          "auc_a": 0.299846492856966,
+          "auc_b": 0.7824335577643026,
+          "auc_b_minus_a": 0.48258706490733655,
+          "direction_reversal": true,
+          "reversal_both_at_least_005_from_chance": true
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.1769126581406567,
+          "ks_legitimate": 0.14182743483946839,
+          "ks_phishing": 0.33528816526906935,
+          "auc_a": 0.47390380699163626,
+          "auc_b": 0.35761449668199996,
+          "auc_b_minus_a": -0.1162893103096363,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ]
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "host-only",
+      "split": {
+        "protocol": "host-only",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 11753,
+        "source_training_rows": 103478,
+        "source_training_phishing": 12641,
+        "source_training_legitimate": 90837,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 74898
+      },
+      "retained_source": {
+        "rows": 103478,
+        "phishing": 12641,
+        "legitimate": 90837,
+        "phishing_share": 0.12216123233924119,
+        "features": {
+          "url_length": {
+            "overall": {
+              "rows": 103478,
+              "mean": 31.26976748680879,
+              "q25": 22.0,
+              "median": 27.0,
+              "q75": 34.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 28.708874137190794,
+              "q25": 22.0,
+              "median": 26.0,
+              "q75": 31.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 49.672098726366585,
+              "q25": 31.0,
+              "median": 38.0,
+              "q75": 48.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.8139201827124855
+          },
+          "host_length": {
+            "overall": {
+              "rows": 103478,
+              "mean": 17.75353215176173,
+              "q25": 13.0,
+              "median": 16.0,
+              "q75": 21.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 16.80830498585378,
+              "q25": 13.0,
+              "median": 16.0,
+              "q75": 20.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 24.545842892176253,
+              "q25": 17.0,
+              "median": 23.0,
+              "q75": 30.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7364467461982219
+          },
+          "letter_count": {
+            "overall": {
+              "rows": 103478,
+              "mean": 23.688397533775294,
+              "q25": 16.0,
+              "median": 20.0,
+              "q75": 26.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 21.95124233517179,
+              "q25": 16.0,
+              "median": 19.0,
+              "q75": 25.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 36.17142631120956,
+              "q25": 23.0,
+              "median": 29.0,
+              "q75": 36.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7820343100388077
+          },
+          "digit_count": {
+            "overall": {
+              "rows": 103478,
+              "mean": 0.7547304741104389,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.902916561974526
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 0.14367493422283872,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9558109580897652
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 5.1457163199114,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 5.0,
+              "zero_share": 0.52282256150621
+            },
+            "raw_auc": 0.7214920097090676
+          },
+          "other_char_count": {
+            "overall": {
+              "rows": 103478,
+              "mean": 6.826639478923056,
+              "q25": 6.0,
+              "median": 6.0,
+              "q75": 7.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 6.613956867796162,
+              "q25": 6.0,
+              "median": 6.0,
+              "q75": 7.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 8.35495609524563,
+              "q25": 6.0,
+              "median": 7.0,
+              "q75": 8.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.6321003189181422
+          },
+          "path_length": {
+            "overall": {
+              "rows": 103478,
+              "mean": 4.874282456174259,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.11184019791646534
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 4.216167420764666,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.11277342932945826
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 9.603433272684123,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 10.0,
+              "zero_share": 0.10513408749307808
+            },
+            "raw_auc": 0.597839064346542
+          },
+          "query_length": {
+            "overall": {
+              "rows": 103478,
+              "mean": 1.135062525367711,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9729990915943486
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 0.29512203177119456,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9808668273941236
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 7.170793449885294,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9164623051973736
+            },
+            "raw_auc": 0.5326938029359853
+          },
+          "fragment_length": {
+            "overall": {
+              "rows": 103478,
+              "mean": 0.06407159009644563,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9967432691006785
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 0.030428129506698813,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9981505333729648
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 0.30583023494976663,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9866308045249584
+            },
+            "raw_auc": 0.5057622092547378
+          },
+          "has_https": {
+            "overall": {
+              "rows": 103478,
+              "mean": 0.40444345658014264,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.5955565434198573
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 0.33677906579917877,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.6632209342008213
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 0.8906732062336841,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.10932679376631596
+            },
+            "raw_auc": 0.7769470702172527
+          },
+          "host_dot_count": {
+            "overall": {
+              "rows": 103478,
+              "mean": 2.051121977618431,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 90837,
+              "mean": 2.0837434085229587,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 12641,
+              "mean": 1.8167075389605252,
+              "q25": 1.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.3931036526822189
+          }
+        }
+      },
+      "source_before_vs_after": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.01913879777149441,
+          "ks_legitimate": 0.00850563618105682,
+          "ks_phishing": 0.08270064128707744,
+          "auc_a": 0.7724892644260333,
+          "auc_b": 0.8139201827124855,
+          "auc_b_minus_a": 0.04143091828645218,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.020429069184202897,
+          "ks_legitimate": 0.0036809686933960695,
+          "ks_phishing": 0.16564821865415974,
+          "auc_a": 0.6194573860940159,
+          "auc_b": 0.7364467461982219,
+          "auc_b_minus_a": 0.11698936010420602,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.019171037798415447,
+          "ks_legitimate": 0.008330564998964007,
+          "ks_phishing": 0.07806836533092967,
+          "auc_a": 0.7437487516836631,
+          "auc_b": 0.7820343100388077,
+          "auc_b_minus_a": 0.03828555835514469,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.022459046201860677,
+          "ks_legitimate": 0.0009469066841478746,
+          "ks_phishing": 0.09099616005955535,
+          "auc_a": 0.7676147680614267,
+          "auc_b": 0.7214920097090676,
+          "auc_b_minus_a": -0.04612275835235913,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.01637889921786495,
+          "ks_legitimate": 0.009802388027944448,
+          "ks_phishing": 0.07602741140215644,
+          "auc_a": 0.609570086712907,
+          "auc_b": 0.6321003189181422,
+          "auc_b_minus_a": 0.0225302322052352,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.03412030879041661,
+          "ks_legitimate": 0.010878193534732516,
+          "ks_phishing": 0.13776491709979194,
+          "auc_a": 0.6683696211502259,
+          "auc_b": 0.597839064346542,
+          "auc_b_minus_a": -0.07053055680368392,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.011304433238658818,
+          "ks_legitimate": 0.0010474420204334978,
+          "ks_phishing": 0.06389971989973597,
+          "auc_a": 0.563815418811082,
+          "auc_b": 0.5326938029359853,
+          "auc_b_minus_a": -0.031121615875096653,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 8.050228028677608e-05,
+          "ks_legitimate": 3.939933604890644e-05,
+          "ks_phishing": 0.0025192858909547367,
+          "auc_a": 0.5044841921300589,
+          "auc_b": 0.5057622092547378,
+          "auc_b_minus_a": 0.0012780171246788985,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.026300006550438515,
+          "ks_legitimate": 0.01263953295793041,
+          "ks_phishing": 0.023612508052030245,
+          "auc_a": 0.7824335577643026,
+          "auc_b": 0.7769470702172527,
+          "auc_b_minus_a": -0.005486487547049834,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.0020306051692438043,
+          "ks_legitimate": 0.012184696780906584,
+          "ks_phishing": 0.05791998624413541,
+          "auc_a": 0.35761449668199996,
+          "auc_b": 0.3931036526822189,
+          "auc_b_minus_a": 0.03548915600021896,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ],
+      "retained_source_vs_target": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.12924107519401995,
+          "ks_legitimate": 0.1266474541675286,
+          "ks_phishing": 0.18162278641374163,
+          "auc_a": 0.8139201827124855,
+          "auc_b": 0.7210647493987881,
+          "auc_b_minus_a": -0.09285543331369739,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.22479616818869597,
+          "ks_legitimate": 0.24050051294681135,
+          "ks_phishing": 0.08487595930636205,
+          "auc_a": 0.7364467461982219,
+          "auc_b": 0.6238881183806386,
+          "auc_b_minus_a": -0.1125586278175833,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.17248400942368908,
+          "ks_legitimate": 0.1927888785328456,
+          "ks_phishing": 0.16239228269938022,
+          "auc_a": 0.7820343100388077,
+          "auc_b": 0.6566329417396612,
+          "auc_b_minus_a": -0.1254013682991465,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.12087552021049486,
+          "ks_legitimate": 0.017789338536115418,
+          "ks_phishing": 0.03259531647363145,
+          "auc_a": 0.7214920097090676,
+          "auc_b": 0.7281915668851967,
+          "auc_b_minus_a": 0.006699557176129134,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.40584076317252427,
+          "ks_legitimate": 0.6079829747481411,
+          "ks_phishing": 0.2035682916518622,
+          "auc_a": 0.6321003189181422,
+          "auc_b": 0.7911437144940487,
+          "auc_b_minus_a": 0.15904339557590652,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.63321652129159,
+          "ks_legitimate": 0.8872265706705418,
+          "ks_phishing": 0.2979100828212872,
+          "auc_a": 0.597839064346542,
+          "auc_b": 0.7984779148428174,
+          "auc_b_minus_a": 0.2006388504962754,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.007819499423674214,
+          "ks_legitimate": 0.019133172605876436,
+          "ks_phishing": 0.02335210280483424,
+          "auc_a": 0.5326938029359853,
+          "auc_b": 0.5301979705531238,
+          "auc_b_minus_a": -0.0024958323828615514,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.0009598075111122428,
+          "ks_legitimate": 0.0018494666270352234,
+          "ks_phishing": 0.005092235666048328,
+          "auc_a": 0.5057622092547378,
+          "auc_b": 0.5041384799044967,
+          "auc_b_minus_a": -0.001623729350241132,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.37617854282504914,
+          "ks_legitimate": 0.6632209342008213,
+          "ks_phishing": 0.40435207611032553,
+          "auc_a": 0.7769470702172527,
+          "auc_b": 0.24316056506167927,
+          "auc_b_minus_a": -0.5337865051555735,
+          "direction_reversal": true,
+          "reversal_both_at_least_005_from_chance": true
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.1068293823538165,
+          "ks_legitimate": 0.15401213162037497,
+          "ks_phishing": 0.17670780165589683,
+          "auc_a": 0.3931036526822189,
+          "auc_b": 0.48549726007630173,
+          "auc_b_minus_a": 0.09239360739408281,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ]
+    },
+    {
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "protocol": "strict",
+      "split": {
+        "protocol": "strict",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      },
+      "retained_source": {
+        "rows": 28580,
+        "phishing": 5367,
+        "legitimate": 23213,
+        "phishing_share": 0.18778866340097972,
+        "features": {
+          "url_length": {
+            "overall": {
+              "rows": 28580,
+              "mean": 42.88044086773968,
+              "q25": 25.0,
+              "median": 34.0,
+              "q75": 48.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 36.87382070391591,
+              "q25": 24.0,
+              "median": 31.0,
+              "q75": 43.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 68.85988447922489,
+              "q25": 37.0,
+              "median": 48.0,
+              "q75": 67.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7571111702464994
+          },
+          "host_length": {
+            "overall": {
+              "rows": 28580,
+              "mean": 17.414870538838347,
+              "q25": 12.0,
+              "median": 16.0,
+              "q75": 20.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 15.831732219015207,
+              "q25": 12.0,
+              "median": 15.0,
+              "q75": 18.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 24.26215762996087,
+              "q25": 14.0,
+              "median": 22.0,
+              "q75": 32.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.6984915082029162
+          },
+          "letter_count": {
+            "overall": {
+              "rows": 28580,
+              "mean": 31.79296710986704,
+              "q25": 18.0,
+              "median": 25.0,
+              "q75": 37.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 28.026752250893896,
+              "q25": 17.0,
+              "median": 23.0,
+              "q75": 33.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 48.08235513322154,
+              "q25": 25.0,
+              "median": 35.0,
+              "q75": 45.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.7091244039341082
+          },
+          "digit_count": {
+            "overall": {
+              "rows": 28580,
+              "mean": 2.304898530440868,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.7509097270818754
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 0.49480894326455005,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.8674018868737345
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 10.133780510527297,
+              "q25": 1.0,
+              "median": 4.0,
+              "q75": 11.0,
+              "zero_share": 0.2470653996646171
+            },
+            "raw_auc": 0.8352978365124732
+          },
+          "other_char_count": {
+            "overall": {
+              "rows": 28580,
+              "mean": 8.78257522743177,
+              "q25": 7.0,
+              "median": 8.0,
+              "q75": 9.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 8.352259509757463,
+              "q25": 7.0,
+              "median": 8.0,
+              "q75": 9.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 10.643748835476057,
+              "q25": 6.0,
+              "median": 8.0,
+              "q75": 11.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.5258038880396771
+          },
+          "path_length": {
+            "overall": {
+              "rows": 28580,
+              "mean": 13.621308607417774,
+              "q25": 1.0,
+              "median": 7.0,
+              "q75": 18.0,
+              "zero_share": 0.042897130860741775
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 12.422478783440313,
+              "q25": 1.0,
+              "median": 6.0,
+              "q75": 16.0,
+              "zero_share": 0.018007151165295308
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 18.806409539780137,
+              "q25": 1.0,
+              "median": 10.0,
+              "q75": 22.0,
+              "zero_share": 0.150549655300913
+            },
+            "raw_auc": 0.5393941979996801
+          },
+          "query_length": {
+            "overall": {
+              "rows": 28580,
+              "mean": 4.1092022393282015,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9023442967109867
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 1.154568560720286,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9251712402533063
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 16.888392025340043,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.8036146823178685
+            },
+            "raw_auc": 0.5653189159961581
+          },
+          "fragment_length": {
+            "overall": {
+              "rows": 28580,
+              "mean": 0.23173547935619315,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9883135059482155
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 0.11876965493473485,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9928919140136993
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 0.7203279299422396,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 0.0,
+              "zero_share": 0.9685112725917645
+            },
+            "raw_auc": 0.5122105921465738
+          },
+          "has_https": {
+            "overall": {
+              "rows": 28580,
+              "mean": 0.3645906228131561,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.635409377186844
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 0.26006978848059276,
+              "q25": 0.0,
+              "median": 0.0,
+              "q75": 1.0,
+              "zero_share": 0.7399302115194072
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 0.8166573504751258,
+              "q25": 1.0,
+              "median": 1.0,
+              "q75": 1.0,
+              "zero_share": 0.18334264952487422
+            },
+            "raw_auc": 0.7782937809972665
+          },
+          "host_dot_count": {
+            "overall": {
+              "rows": 28580,
+              "mean": 2.2742827151854446,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.0
+            },
+            "legitimate": {
+              "rows": 23213,
+              "mean": 2.3781932537802093,
+              "q25": 2.0,
+              "median": 2.0,
+              "q75": 3.0,
+              "zero_share": 0.0
+            },
+            "phishing": {
+              "rows": 5367,
+              "mean": 1.8248555990311162,
+              "q25": 1.0,
+              "median": 2.0,
+              "q75": 2.0,
+              "zero_share": 0.0
+            },
+            "raw_auc": 0.29461130740276786
+          }
+        }
+      },
+      "source_before_vs_after": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.2535013545888069,
+          "ks_legitimate": 0.2427685875307698,
+          "ks_phishing": 0.2474110253167926,
+          "auc_a": 0.7724892644260333,
+          "auc_b": 0.7571111702464994,
+          "auc_b_minus_a": -0.015378094179533841,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.066635401288041,
+          "ks_legitimate": 0.0878777349177694,
+          "ks_phishing": 0.10831155905201939,
+          "auc_a": 0.6194573860940159,
+          "auc_b": 0.6984915082029162,
+          "auc_b_minus_a": 0.07903412210890026,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.20002976435218978,
+          "ks_legitimate": 0.19649828399238467,
+          "ks_phishing": 0.17638064105505785,
+          "auc_a": 0.7437487516836631,
+          "auc_b": 0.7091244039341082,
+          "auc_b_minus_a": -0.03462434774955481,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.12954778869078987,
+          "ks_legitimate": 0.08850894128088671,
+          "ks_phishing": 0.19222473686391728,
+          "auc_a": 0.7676147680614267,
+          "auc_b": 0.8352978365124732,
+          "auc_b_minus_a": 0.06768306845104655,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.4084994616861707,
+          "ks_legitimate": 0.4537214787649375,
+          "ks_phishing": 0.17479688849310515,
+          "auc_a": 0.609570086712907,
+          "auc_b": 0.5258038880396771,
+          "auc_b_minus_a": -0.08376619867322987,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.42039742465402463,
+          "ks_legitimate": 0.4657219362831746,
+          "ks_phishing": 0.16762284822087692,
+          "auc_a": 0.6683696211502259,
+          "auc_b": 0.5393941979996801,
+          "auc_b_minus_a": -0.12897542315054578,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.05951492519978385,
+          "ks_legitimate": 0.054755970541393695,
+          "ks_phishing": 0.050815697428966966,
+          "auc_a": 0.563815418811082,
+          "auc_b": 0.5653189159961581,
+          "auc_b_minus_a": 0.0015034971850761414,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.008510265432749686,
+          "ks_legitimate": 0.005222460333681678,
+          "ks_phishing": 0.02063881782414867,
+          "auc_a": 0.5044841921300589,
+          "auc_b": 0.5122105921465738,
+          "auc_b_minus_a": 0.007726400016514923,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.06615284031742519,
+          "ks_legitimate": 0.08934881027651631,
+          "ks_phishing": 0.09762836381058851,
+          "auc_a": 0.7824335577643026,
+          "auc_b": 0.7782937809972665,
+          "auc_b_minus_a": -0.00413977676703603,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.14990371487281584,
+          "ks_legitimate": 0.18099708244887325,
+          "ks_phishing": 0.05774124977130679,
+          "auc_a": 0.35761449668199996,
+          "auc_b": 0.29461130740276786,
+          "auc_b_minus_a": -0.0630031892792321,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ],
+      "retained_source_vs_target": [
+        {
+          "feature": "url_length",
+          "ks_overall": 0.23895299163150752,
+          "ks_legitimate": 0.34038226026320606,
+          "ks_phishing": 0.33627111259201364,
+          "auc_a": 0.7571111702464994,
+          "auc_b": 0.7210647493987881,
+          "auc_b_minus_a": -0.03604642084771137,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "host_length",
+          "ks_overall": 0.2943283824556503,
+          "ks_legitimate": 0.3207140587943279,
+          "ks_phishing": 0.1192143392091699,
+          "auc_a": 0.6984915082029162,
+          "auc_b": 0.6238881183806386,
+          "auc_b_minus_a": -0.07460338982227754,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "letter_count",
+          "ks_overall": 0.18521694160910918,
+          "ks_legitimate": 0.25668341137205264,
+          "ks_phishing": 0.27249377765153526,
+          "auc_a": 0.7091244039341082,
+          "auc_b": 0.6566329417396612,
+          "auc_b_minus_a": -0.052491462194447,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "digit_count",
+          "ks_overall": 0.031131314682155686,
+          "ks_legitimate": 0.10619840975214612,
+          "ks_phishing": 0.27799428994939007,
+          "auc_a": 0.8352978365124732,
+          "auc_b": 0.7281915668851967,
+          "auc_b_minus_a": -0.10710626962727654,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "other_char_count",
+          "ks_overall": 0.6001920832595868,
+          "ks_legitimate": 0.8112177054330771,
+          "ks_phishing": 0.2617040170691313,
+          "auc_a": 0.5258038880396771,
+          "auc_b": 0.7911437144940487,
+          "auc_b_minus_a": 0.2653398264543716,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "path_length",
+          "ks_overall": 0.7021595883473136,
+          "ks_legitimate": 0.9819928488347047,
+          "ks_phishing": 0.43585669035641084,
+          "auc_a": 0.5393941979996801,
+          "auc_b": 0.7984779148428174,
+          "auc_b_minus_a": 0.25908371684313725,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "query_length",
+          "ks_overall": 0.07192600111796343,
+          "ks_legitimate": 0.07482875974669367,
+          "ks_phishing": 0.13613860061090188,
+          "auc_a": 0.5653189159961581,
+          "auc_b": 0.5301979705531238,
+          "auc_b_minus_a": -0.035120945443034346,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "fragment_length",
+          "ks_overall": 0.00815163404413688,
+          "ks_legitimate": 0.0071080859863007495,
+          "ks_phishing": 0.02321176759924226,
+          "auc_a": 0.5122105921465738,
+          "auc_b": 0.5041384799044967,
+          "auc_b_minus_a": -0.008072112242077156,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        },
+        {
+          "feature": "has_https",
+          "ks_overall": 0.4160313765920358,
+          "ks_legitimate": 0.7399302115194072,
+          "ks_phishing": 0.33033622035176724,
+          "auc_a": 0.7782937809972665,
+          "auc_b": 0.24316056506167927,
+          "auc_b_minus_a": -0.5351332159355873,
+          "direction_reversal": true,
+          "reversal_both_at_least_005_from_chance": true
+        },
+        {
+          "feature": "host_dot_count",
+          "ks_overall": 0.1634386093654845,
+          "ks_legitimate": 0.25645566063318337,
+          "ks_phishing": 0.16516099513385624,
+          "auc_a": 0.29461130740276786,
+          "auc_b": 0.48549726007630173,
+          "auc_b_minus_a": 0.19088595267353387,
+          "direction_reversal": false,
+          "reversal_both_at_least_005_from_chance": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Descriptive empirical distances; no significance tests or causal claims.",
+    "Univariate raw-feature AUC measures ranking direction, not trained classifier performance.",
+    "AUC below 0.5 indicates inverse ordering, not necessarily an uninformative feature.",
+    "Feature shift can reflect collection, class proportions or preprocessing, and comparisons condition on available labels.",
+    "Overlap rules select different source populations; differences are not controlled causal effects.",
+    "Target labels used only for retrospective audit, never to select a target-tuned model."
+  ]
+}

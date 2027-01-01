@@ -28,3 +28,4 @@ results/*.json
 !results/reliability.json
 !results/shortcuts.json
 !results/group_validation.json
+!results/domain_shift.json
