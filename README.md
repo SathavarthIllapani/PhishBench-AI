@@ -113,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 69 automated tests with (two checks require the optional advanced dependencies):
+Full outputs are in [`results/`](results/). Run the 76 automated tests with (two checks require the optional advanced dependencies):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -240,6 +240,14 @@ Source calibration decreased target Brier score in only 9 of 24 probability-prod
 
 See the [calibration report](CALIBRATION.md), [aggregate results](results/calibration.json), and [reliability diagram](results/calibration_reliability.svg). Source-side calibration may not transfer to a different collection, and the SVM margin is not a probability before calibration.
 
+## Phase 13 — Can balancing repeated patterns improve generalization?
+
+We tested a fixed source-only component-class weighting strategy. Connected components are grouped by exact host or identical feature fingerprints; within each label class we assign equal total weight to each nonempty component-class cell. We compare four weighting schemes (uniform, class-balanced, component-balanced, combined) using logistic regression, random forest and XGBoost in all four external evaluations.
+
+Across 24 matched comparisons, component weighting improved balanced accuracy in only six and reduced it in 18. The largest observed improvement was 4.268 percentage points for class-balanced logistic regression in host-only PhiUSIIL → URL-Phish, while the biggest reduction was 17.754 points for class-balanced random forest in the reverse direction. Equalizing components can overweight rare or noisy patterns; we do not recommend it as a universally effective solution.
+
+See the [mitigation report](MITIGATION.md) and [aggregate results](results/mitigation.json). The method is an exploratory combination of established weighting ideas. It does not use target labels for training or selection, and improvement is not guaranteed.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -251,7 +259,7 @@ See the [calibration report](CALIBRATION.md), [aggregate results](results/calibr
 - Tested on two datasets. The cross-dataset experiment uses 10 URL measurements, while the original benchmark uses 47 features.
 - Related domains (such as subdomains of one site) and *near*-duplicates can still cross the split.
 - No testing over time or against attackers. Phase 5 intervals cover resampling exact test hosts for one fitted model at a time.
-- Bias handling is currently limited to class weighting and per-source reporting.
+- Bias mitigation uses class and component-class weighting and remains exploratory; no claim of general bias removal.
 - This is a research prototype, **not** a security product, and it does not claim a new method.
 
 ## Roadmap
@@ -265,6 +273,7 @@ See the [calibration report](CALIBRATION.md), [aggregate results](results/calibr
 - [x] XGBoost and approximate RBF SVM cross-dataset comparison
 - [x] Paired host-cluster statistics and multiple-testing correction
 - [x] Source-only confidence calibration and reliability audit
+- [x] Source-only component-class weighting mitigation comparison
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
@@ -295,6 +304,8 @@ SIGNIFICANCE.md      Phase 11 interpretation and reproduction
 calibration.py       source-only probability calibration audit
 plot_calibration.py  optional aggregate reliability diagrams
 CALIBRATION.md       Phase 12 findings and reproduction
+mitigation.py        source-only component-class weighting
+MITIGATION.md        Phase 13 findings and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports

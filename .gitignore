@@ -33,3 +33,4 @@ results/*.json
 !results/advanced_models.json
 !results/significance.json
 !results/calibration.json
+!results/mitigation.json

@@ -1,0 +1,1644 @@
+{
+  "schema": "offline-lexical-v1",
+  "features": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "datasets": {
+    "PhiUSIIL": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "URL-Phish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "seed": 42,
+  "bootstraps": 2000,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "xgboost": "3.5.0"
+  },
+  "method": "Fixed 2\u00d72 factorial source training weights: class prevalence empirical or equal, and within-class component mass empirical or equal. Components formed from exact normalized hosts and feature fingerprints using source rows only. Normalize weights to mean one; only estimator weighted. Fixed thresholds and hyperparameters; target covariates used for external overlap audit but no target labels used for model/weight selection.",
+  "limitations": [
+    "Exploratory method combination; not established as novel or a universally effective mitigation.",
+    "Component-class weights equalize within each class; components may span both classes. Sparse components can receive high weights and reduce weight-based effective sample size.",
+    "Intervals are unadjusted paired host-bootstrap estimates conditional on fixed fitted models, not simultaneous bounds or evidence of causal bias reduction.",
+    "Both historical datasets already informed prior exploration; no independently collected future test set."
+  ],
+  "evaluations": [
+    {
+      "source_components": 16673,
+      "largest_component_rows": 10527,
+      "weighting": {
+        "uniform": {
+          "weight_sum": 226364.0,
+          "phishing_weight_share": 0.43128766058207135,
+          "effective_sample_size": 226364.0,
+          "min_weight": 1.0,
+          "max_weight": 1.0,
+          "largest_component_weight_share": 0.04650474457069145,
+          "components_with_phishing": 16337,
+          "components_with_legitimate": 578
+        },
+        "class-balanced": {
+          "weight_sum": 226363.9999999999,
+          "phishing_weight_share": 0.5000000000000001,
+          "effective_sample_size": 222088.9930907953,
+          "min_weight": 0.8791790952025851,
+          "max_weight": 1.1593190478141517,
+          "largest_component_weight_share": 0.04357151328110756,
+          "components_with_phishing": 16337,
+          "components_with_legitimate": 578
+        },
+        "component-balanced": {
+          "weight_sum": 226364.0,
+          "phishing_weight_share": 0.43128766058207135,
+          "effective_sample_size": 4367.849295359735,
+          "min_weight": 0.002678566994643058,
+          "max_weight": 222.7266435986159,
+          "largest_component_weight_share": 0.001010330823645602,
+          "components_with_phishing": 16337,
+          "components_with_legitimate": 578
+        },
+        "component+class-balanced": {
+          "weight_sum": 226364.0,
+          "phishing_weight_share": 0.5,
+          "effective_sample_size": 5498.891948368451,
+          "min_weight": 0.003105313737736004,
+          "max_weight": 195.8166089965398,
+          "largest_component_weight_share": 0.0008956572774180351,
+          "components_with_phishing": 16337,
+          "components_with_legitimate": 578
+        }
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 uniform",
+          "family": "Logistic regression",
+          "scheme": "uniform",
+          "brier": 0.7162543572977832,
+          "f1": 0.26431,
+          "precision": 0.15262,
+          "recall": 0.98559,
+          "false_positive_rate": 0.92038,
+          "balanced_accuracy": 0.53261,
+          "pr_auc": 0.24335,
+          "roc_auc": 0.6436,
+          "confusion": {
+            "tn": 7854,
+            "fp": 90787,
+            "fn": 239,
+            "tp": 16351
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 class-balanced",
+          "family": "Logistic regression",
+          "scheme": "class-balanced",
+          "brier": 0.7234820160299769,
+          "f1": 0.26442,
+          "precision": 0.15267,
+          "recall": 0.98644,
+          "false_positive_rate": 0.92076,
+          "balanced_accuracy": 0.53284,
+          "pr_auc": 0.2431,
+          "roc_auc": 0.64335,
+          "confusion": {
+            "tn": 7816,
+            "fp": 90825,
+            "fn": 225,
+            "tp": 16365
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component-balanced",
+          "family": "Logistic regression",
+          "scheme": "component-balanced",
+          "brier": 0.6546377163175814,
+          "f1": 0.27939,
+          "precision": 0.16587,
+          "recall": 0.88511,
+          "false_positive_rate": 0.74859,
+          "balanced_accuracy": 0.56826,
+          "pr_auc": 0.12294,
+          "roc_auc": 0.44304,
+          "confusion": {
+            "tn": 24799,
+            "fp": 73842,
+            "fn": 1906,
+            "tp": 14684
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component+class-balanced",
+          "family": "Logistic regression",
+          "scheme": "component+class-balanced",
+          "brier": 0.6589182200774002,
+          "f1": 0.2834,
+          "precision": 0.1676,
+          "recall": 0.91706,
+          "false_positive_rate": 0.76603,
+          "balanced_accuracy": 0.57551,
+          "pr_auc": 0.12298,
+          "roc_auc": 0.44319,
+          "confusion": {
+            "tn": 23079,
+            "fp": 75562,
+            "fn": 1376,
+            "tp": 15214
+          }
+        },
+        {
+          "name": "Random forest \u00b7 uniform",
+          "family": "Random forest",
+          "scheme": "uniform",
+          "brier": 0.7982639742020216,
+          "f1": 0.26157,
+          "precision": 0.15077,
+          "recall": 0.98644,
+          "false_positive_rate": 0.93445,
+          "balanced_accuracy": 0.52599,
+          "pr_auc": 0.13931,
+          "roc_auc": 0.48791,
+          "confusion": {
+            "tn": 6466,
+            "fp": 92175,
+            "fn": 225,
+            "tp": 16365
+          }
+        },
+        {
+          "name": "Random forest \u00b7 class-balanced",
+          "family": "Random forest",
+          "scheme": "class-balanced",
+          "brier": 0.8007882284082399,
+          "f1": 0.26161,
+          "precision": 0.15079,
+          "recall": 0.98662,
+          "false_positive_rate": 0.93447,
+          "balanced_accuracy": 0.52607,
+          "pr_auc": 0.14612,
+          "roc_auc": 0.50948,
+          "confusion": {
+            "tn": 6464,
+            "fp": 92177,
+            "fn": 222,
+            "tp": 16368
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component-balanced",
+          "family": "Random forest",
+          "scheme": "component-balanced",
+          "brier": 0.7990059541310097,
+          "f1": 0.26107,
+          "precision": 0.1505,
+          "recall": 0.98409,
+          "false_positive_rate": 0.93425,
+          "balanced_accuracy": 0.52492,
+          "pr_auc": 0.14804,
+          "roc_auc": 0.51677,
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 264,
+            "tp": 16326
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component+class-balanced",
+          "family": "Random forest",
+          "scheme": "component+class-balanced",
+          "brier": 0.7994087795772733,
+          "f1": 0.26108,
+          "precision": 0.1505,
+          "recall": 0.98415,
+          "false_positive_rate": 0.93428,
+          "balanced_accuracy": 0.52494,
+          "pr_auc": 0.15252,
+          "roc_auc": 0.53239,
+          "confusion": {
+            "tn": 6483,
+            "fp": 92158,
+            "fn": 263,
+            "tp": 16327
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 uniform",
+          "family": "XGBoost",
+          "scheme": "uniform",
+          "brier": 0.8014545440673828,
+          "f1": 0.26165,
+          "precision": 0.15082,
+          "recall": 0.9868,
+          "false_positive_rate": 0.93445,
+          "balanced_accuracy": 0.52618,
+          "pr_auc": 0.14841,
+          "roc_auc": 0.51767,
+          "confusion": {
+            "tn": 6466,
+            "fp": 92175,
+            "fn": 219,
+            "tp": 16371
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 class-balanced",
+          "family": "XGBoost",
+          "scheme": "class-balanced",
+          "brier": 0.8014601469039917,
+          "f1": 0.26167,
+          "precision": 0.15083,
+          "recall": 0.98692,
+          "false_positive_rate": 0.93447,
+          "balanced_accuracy": 0.52623,
+          "pr_auc": 0.14841,
+          "roc_auc": 0.51768,
+          "confusion": {
+            "tn": 6464,
+            "fp": 92177,
+            "fn": 217,
+            "tp": 16373
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component-balanced",
+          "family": "XGBoost",
+          "scheme": "component-balanced",
+          "brier": 0.8018128871917725,
+          "f1": 0.26104,
+          "precision": 0.15048,
+          "recall": 0.98397,
+          "false_positive_rate": 0.93424,
+          "balanced_accuracy": 0.52486,
+          "pr_auc": 0.29836,
+          "roc_auc": 0.5261,
+          "confusion": {
+            "tn": 6487,
+            "fp": 92154,
+            "fn": 266,
+            "tp": 16324
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component+class-balanced",
+          "family": "XGBoost",
+          "scheme": "component+class-balanced",
+          "brier": 0.8018282055854797,
+          "f1": 0.26091,
+          "precision": 0.15041,
+          "recall": 0.98342,
+          "false_positive_rate": 0.93425,
+          "balanced_accuracy": 0.52459,
+          "pr_auc": 0.36165,
+          "roc_auc": 0.593,
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 275,
+            "tp": 16315
+          }
+        }
+      ],
+      "paired_component_effects": [
+        {
+          "family": "Logistic regression",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": 0.03565116692939618,
+          "balanced_accuracy_ci95": [
+            0.025494022133416228,
+            0.04590641260686828
+          ],
+          "f1_delta": 0.015081008926154438,
+          "f1_ci95": [
+            0.009471484431797534,
+            0.021617819910257813
+          ],
+          "false_positive_rate_delta": -0.17179
+        },
+        {
+          "family": "Logistic regression",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": 0.04267683747383122,
+          "balanced_accuracy_ci95": [
+            0.03556810236510834,
+            0.0498269884668628
+          ],
+          "f1_delta": 0.018983683222028314,
+          "f1_ci95": [
+            0.014434765801117043,
+            0.024221633507962838
+          ],
+          "false_positive_rate_delta": -0.15473000000000003
+        },
+        {
+          "family": "Random forest",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.0010740291483503084,
+          "balanced_accuracy_ci95": [
+            -0.0015485321555097325,
+            -0.0006690732197977918
+          ],
+          "f1_delta": -0.0005002557732056157,
+          "f1_ci95": [
+            -0.0006893165990780034,
+            -0.00033119217218762913
+          ],
+          "false_positive_rate_delta": -0.00019999999999997797
+        },
+        {
+          "family": "Random forest",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.0011393753099804282,
+          "balanced_accuracy_ci95": [
+            -0.001636022943752477,
+            -0.0007314071790409997
+          ],
+          "f1_delta": -0.0005301113094879351,
+          "f1_ci95": [
+            -0.0007213055258472525,
+            -0.00035924291866111876
+          ],
+          "false_positive_rate_delta": -0.00019000000000002348
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.0013100693640559768,
+          "balanced_accuracy_ci95": [
+            -0.001851990854962221,
+            -0.000848269705532645
+          ],
+          "f1_delta": -0.0006093302044608007,
+          "f1_ci95": [
+            -0.0008155960886147568,
+            -0.0004126619690616021
+          ],
+          "false_positive_rate_delta": -0.00021000000000004349
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.0016365254929623374,
+          "balanced_accuracy_ci95": [
+            -0.002253711026047481,
+            -0.0010917511295499731
+          ],
+          "f1_delta": -0.0007601631702638945,
+          "f1_ci95": [
+            -0.000985196781451473,
+            -0.0005381138712128032
+          ],
+          "false_positive_rate_delta": -0.00021999999999999797
+        }
+      ],
+      "bootstrap_draws_excluded": 0,
+      "target_hosts": 103005,
+      "protocol": "host-only",
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "external_split": {
+        "protocol": "host-only",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 9006,
+        "source_training_rows": 226364,
+        "source_training_phishing": 97628,
+        "source_training_legitimate": 128736,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 184232
+      }
+    },
+    {
+      "source_components": 10959,
+      "largest_component_rows": 4509,
+      "weighting": {
+        "uniform": {
+          "weight_sum": 103478.0,
+          "phishing_weight_share": 0.12216123233924119,
+          "effective_sample_size": 103478.0,
+          "min_weight": 1.0,
+          "max_weight": 1.0,
+          "largest_component_weight_share": 0.043574479599528405,
+          "components_with_phishing": 3853,
+          "components_with_legitimate": 7575
+        },
+        "class-balanced": {
+          "weight_sum": 103478.0,
+          "phishing_weight_share": 0.49999999999999983,
+          "effective_sample_size": 44387.0394479986,
+          "min_weight": 0.5695806774772395,
+          "max_weight": 4.092951507001028,
+          "largest_component_weight_share": 0.02550017096711888,
+          "components_with_phishing": 3853,
+          "components_with_legitimate": 7575
+        },
+        "component-balanced": {
+          "weight_sum": 103478.0,
+          "phishing_weight_share": 0.12216123233924119,
+          "effective_sample_size": 12246.394825883099,
+          "min_weight": 0.002671348444713039,
+          "max_weight": 11.991683168316833,
+          "largest_component_weight_share": 0.0001475917906073562,
+          "components_with_phishing": 3853,
+          "components_with_legitimate": 7575
+        },
+        "component+class-balanced": {
+          "weight_sum": 103478.0,
+          "phishing_weight_share": 0.5,
+          "effective_sample_size": 12999.649185531578,
+          "min_weight": 0.0015215484569174227,
+          "max_weight": 13.428237736828445,
+          "largest_component_weight_share": 0.0001957756118202041,
+          "components_with_phishing": 3853,
+          "components_with_legitimate": 7575
+        }
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 uniform",
+          "family": "Logistic regression",
+          "scheme": "uniform",
+          "brier": 0.25575354812640194,
+          "f1": 0.51506,
+          "precision": 0.96826,
+          "recall": 0.35085,
+          "false_positive_rate": 0.00857,
+          "balanced_accuracy": 0.67114,
+          "pr_auc": 0.66313,
+          "roc_auc": 0.52794,
+          "confusion": {
+            "tn": 133694,
+            "fp": 1156,
+            "fn": 65253,
+            "tp": 35267
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 class-balanced",
+          "family": "Logistic regression",
+          "scheme": "class-balanced",
+          "brier": 0.295748445705471,
+          "f1": 0.53463,
+          "precision": 0.54116,
+          "recall": 0.52825,
+          "false_positive_rate": 0.33387,
+          "balanced_accuracy": 0.59719,
+          "pr_auc": 0.6814,
+          "roc_auc": 0.54833,
+          "confusion": {
+            "tn": 89828,
+            "fp": 45022,
+            "fn": 47420,
+            "tp": 53100
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component-balanced",
+          "family": "Logistic regression",
+          "scheme": "component-balanced",
+          "brier": 0.293976733332981,
+          "f1": 0.36321,
+          "precision": 0.974,
+          "recall": 0.22323,
+          "false_positive_rate": 0.00444,
+          "balanced_accuracy": 0.60939,
+          "pr_auc": 0.59535,
+          "roc_auc": 0.45661,
+          "confusion": {
+            "tn": 134251,
+            "fp": 599,
+            "fn": 78081,
+            "tp": 22439
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component+class-balanced",
+          "family": "Logistic regression",
+          "scheme": "component+class-balanced",
+          "brier": 0.35603584630488894,
+          "f1": 0.42853,
+          "precision": 0.38028,
+          "recall": 0.49081,
+          "false_positive_rate": 0.59623,
+          "balanced_accuracy": 0.44729,
+          "pr_auc": 0.60703,
+          "roc_auc": 0.46749,
+          "confusion": {
+            "tn": 54449,
+            "fp": 80401,
+            "fn": 51184,
+            "tp": 49336
+          }
+        },
+        {
+          "name": "Random forest \u00b7 uniform",
+          "family": "Random forest",
+          "scheme": "uniform",
+          "brier": 0.21141539843438303,
+          "f1": 0.60231,
+          "precision": 0.98715,
+          "recall": 0.43337,
+          "false_positive_rate": 0.0042,
+          "balanced_accuracy": 0.71458,
+          "pr_auc": 0.80013,
+          "roc_auc": 0.75292,
+          "confusion": {
+            "tn": 134283,
+            "fp": 567,
+            "fn": 56958,
+            "tp": 43562
+          }
+        },
+        {
+          "name": "Random forest \u00b7 class-balanced",
+          "family": "Random forest",
+          "scheme": "class-balanced",
+          "brier": 0.1976405523424625,
+          "f1": 0.6705,
+          "precision": 0.91102,
+          "recall": 0.53045,
+          "false_positive_rate": 0.03862,
+          "balanced_accuracy": 0.74592,
+          "pr_auc": 0.77627,
+          "roc_auc": 0.7307,
+          "confusion": {
+            "tn": 129642,
+            "fp": 5208,
+            "fn": 47199,
+            "tp": 53321
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component-balanced",
+          "family": "Random forest",
+          "scheme": "component-balanced",
+          "brier": 0.22448453398285134,
+          "f1": 0.51683,
+          "precision": 0.99642,
+          "recall": 0.3489,
+          "false_positive_rate": 0.00093,
+          "balanced_accuracy": 0.67398,
+          "pr_auc": 0.74943,
+          "roc_auc": 0.67568,
+          "confusion": {
+            "tn": 134724,
+            "fp": 126,
+            "fn": 65449,
+            "tp": 35071
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component+class-balanced",
+          "family": "Random forest",
+          "scheme": "component+class-balanced",
+          "brier": 0.2655469660160528,
+          "f1": 0.52327,
+          "precision": 0.49779,
+          "recall": 0.55149,
+          "false_positive_rate": 0.41474,
+          "balanced_accuracy": 0.56837,
+          "pr_auc": 0.68068,
+          "roc_auc": 0.60315,
+          "confusion": {
+            "tn": 78922,
+            "fp": 55928,
+            "fn": 45084,
+            "tp": 55436
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 uniform",
+          "family": "XGBoost",
+          "scheme": "uniform",
+          "brier": 0.21117345988750458,
+          "f1": 0.6171,
+          "precision": 0.98907,
+          "recall": 0.44845,
+          "false_positive_rate": 0.00369,
+          "balanced_accuracy": 0.72238,
+          "pr_auc": 0.78933,
+          "roc_auc": 0.74032,
+          "confusion": {
+            "tn": 134352,
+            "fp": 498,
+            "fn": 55442,
+            "tp": 45078
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 class-balanced",
+          "family": "XGBoost",
+          "scheme": "class-balanced",
+          "brier": 0.19234739243984222,
+          "f1": 0.68958,
+          "precision": 0.89722,
+          "recall": 0.55999,
+          "false_positive_rate": 0.04782,
+          "balanced_accuracy": 0.75609,
+          "pr_auc": 0.78261,
+          "roc_auc": 0.73182,
+          "confusion": {
+            "tn": 128402,
+            "fp": 6448,
+            "fn": 44230,
+            "tp": 56290
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component-balanced",
+          "family": "XGBoost",
+          "scheme": "component-balanced",
+          "brier": 0.23426026105880737,
+          "f1": 0.51231,
+          "precision": 0.99856,
+          "recall": 0.34454,
+          "false_positive_rate": 0.00037,
+          "balanced_accuracy": 0.67208,
+          "pr_auc": 0.75057,
+          "roc_auc": 0.64894,
+          "confusion": {
+            "tn": 134800,
+            "fp": 50,
+            "fn": 65887,
+            "tp": 34633
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component+class-balanced",
+          "family": "XGBoost",
+          "scheme": "component+class-balanced",
+          "brier": 0.24061506986618042,
+          "f1": 0.54361,
+          "precision": 0.52329,
+          "recall": 0.56556,
+          "false_positive_rate": 0.38405,
+          "balanced_accuracy": 0.59076,
+          "pr_auc": 0.7201,
+          "roc_auc": 0.62886,
+          "confusion": {
+            "tn": 83061,
+            "fp": 51789,
+            "fn": 43670,
+            "tp": 56850
+          }
+        }
+      ],
+      "paired_component_effects": [
+        {
+          "family": "Logistic regression",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.06174293967992317,
+          "balanced_accuracy_ci95": [
+            -0.06667062704035995,
+            -0.05779111509328836
+          ],
+          "f1_delta": -0.15184697365315036,
+          "f1_ci95": [
+            -0.1632049434327522,
+            -0.1426654874087365
+          ],
+          "false_positive_rate_delta": -0.004129999999999999
+        },
+        {
+          "family": "Logistic regression",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.14990173013566388,
+          "balanced_accuracy_ci95": [
+            -0.1529585731019371,
+            -0.14734287480557617
+          ],
+          "f1_delta": -0.10610027852854453,
+          "f1_ci95": [
+            -0.10995929391378069,
+            -0.10292556642613362
+          ],
+          "false_positive_rate_delta": 0.26236000000000004
+        },
+        {
+          "family": "Random forest",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.04060022587771628,
+          "balanced_accuracy_ci95": [
+            -0.043483795930885236,
+            -0.037619861577595906
+          ],
+          "f1_delta": -0.08548773274699428,
+          "f1_ci95": [
+            -0.09224190168163057,
+            -0.07794861472231672
+          ],
+          "false_positive_rate_delta": -0.0032699999999999995
+        },
+        {
+          "family": "Random forest",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.17754051383676228,
+          "balanced_accuracy_ci95": [
+            -0.17996186196959488,
+            -0.17533357740490263
+          ],
+          "f1_delta": -0.1472303229007489,
+          "f1_ci95": [
+            -0.15023342290949748,
+            -0.14440573616060604
+          ],
+          "false_positive_rate_delta": 0.37612
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.05029372992732939,
+          "balanced_accuracy_ci95": [
+            -0.05272177355110011,
+            -0.047733879068477085
+          ],
+          "f1_delta": -0.10478996686173259,
+          "f1_ci95": [
+            -0.11148894590896266,
+            -0.09741652849702315
+          ],
+          "false_positive_rate_delta": -0.00332
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.16533091033780445,
+          "balanced_accuracy_ci95": [
+            -0.16767104444457875,
+            -0.1630767462963949
+          ],
+          "f1_delta": -0.1459777764993021,
+          "f1_ci95": [
+            -0.14927101142812424,
+            -0.142311115780943
+          ],
+          "false_positive_rate_delta": 0.33623000000000003
+        }
+      ],
+      "bootstrap_draws_excluded": 0,
+      "target_hosts": 220077,
+      "protocol": "host-only",
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "external_split": {
+        "protocol": "host-only",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 11753,
+        "source_training_rows": 103478,
+        "source_training_phishing": 12641,
+        "source_training_legitimate": 90837,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 74898
+      }
+    },
+    {
+      "source_components": 15042,
+      "largest_component_rows": 812,
+      "weighting": {
+        "uniform": {
+          "weight_sum": 42132.0,
+          "phishing_weight_share": 0.9586300199373398,
+          "effective_sample_size": 42132.0,
+          "min_weight": 1.0,
+          "max_weight": 1.0,
+          "largest_component_weight_share": 0.019272761796259374,
+          "components_with_phishing": 14818,
+          "components_with_legitimate": 308
+        },
+        "class-balanced": {
+          "weight_sum": 42132.0,
+          "phishing_weight_share": 0.5000000000000002,
+          "effective_sample_size": 6683.568499003211,
+          "min_weight": 0.5215776572829236,
+          "max_weight": 12.08605851979346,
+          "largest_component_weight_share": 0.02442038609974115,
+          "components_with_phishing": 14818,
+          "components_with_legitimate": 308
+        },
+        "component-balanced": {
+          "weight_sum": 42132.0,
+          "phishing_weight_share": 0.9586300199373398,
+          "effective_sample_size": 19284.46124363675,
+          "min_weight": 0.0033567382766399806,
+          "max_weight": 5.659090909090909,
+          "largest_component_weight_share": 0.00019901173430462803,
+          "components_with_phishing": 14818,
+          "components_with_legitimate": 308
+        },
+        "component+class-balanced": {
+          "weight_sum": 42132.0,
+          "phishing_weight_share": 0.5,
+          "effective_sample_size": 2058.3865775974305,
+          "min_weight": 0.0017507996864417992,
+          "max_weight": 68.3961038961039,
+          "largest_component_weight_share": 0.0016571193686863847,
+          "components_with_phishing": 14818,
+          "components_with_legitimate": 308
+        }
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 uniform",
+          "family": "Logistic regression",
+          "scheme": "uniform",
+          "brier": 0.6513090027302263,
+          "f1": 0.28485,
+          "precision": 0.16856,
+          "recall": 0.91869,
+          "false_positive_rate": 0.76216,
+          "balanced_accuracy": 0.57826,
+          "pr_auc": 0.246,
+          "roc_auc": 0.53675,
+          "confusion": {
+            "tn": 23461,
+            "fp": 75180,
+            "fn": 1349,
+            "tp": 15241
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 class-balanced",
+          "family": "Logistic regression",
+          "scheme": "class-balanced",
+          "brier": 0.63892979275083,
+          "f1": 0.23983,
+          "precision": 0.14412,
+          "recall": 0.71398,
+          "false_positive_rate": 0.71312,
+          "balanced_accuracy": 0.50043,
+          "pr_auc": 0.23889,
+          "roc_auc": 0.54965,
+          "confusion": {
+            "tn": 28298,
+            "fp": 70343,
+            "fn": 4745,
+            "tp": 11845
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component-balanced",
+          "family": "Logistic regression",
+          "scheme": "component-balanced",
+          "brier": 0.6502075012155011,
+          "f1": 0.28349,
+          "precision": 0.16811,
+          "recall": 0.9038,
+          "false_positive_rate": 0.7522,
+          "balanced_accuracy": 0.5758,
+          "pr_auc": 0.2299,
+          "roc_auc": 0.51864,
+          "confusion": {
+            "tn": 24443,
+            "fp": 74198,
+            "fn": 1596,
+            "tp": 14994
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component+class-balanced",
+          "family": "Logistic regression",
+          "scheme": "component+class-balanced",
+          "brier": 0.6449760202145107,
+          "f1": 0.22991,
+          "precision": 0.13829,
+          "recall": 0.68119,
+          "false_positive_rate": 0.71387,
+          "balanced_accuracy": 0.48366,
+          "pr_auc": 0.22761,
+          "roc_auc": 0.54061,
+          "confusion": {
+            "tn": 28224,
+            "fp": 70417,
+            "fn": 5289,
+            "tp": 11301
+          }
+        },
+        {
+          "name": "Random forest \u00b7 uniform",
+          "family": "Random forest",
+          "scheme": "uniform",
+          "brier": 0.7932776479385006,
+          "f1": 0.2616,
+          "precision": 0.1508,
+          "recall": 0.98656,
+          "false_positive_rate": 0.93441,
+          "balanced_accuracy": 0.52607,
+          "pr_auc": 0.15352,
+          "roc_auc": 0.539,
+          "confusion": {
+            "tn": 6470,
+            "fp": 92171,
+            "fn": 223,
+            "tp": 16367
+          }
+        },
+        {
+          "name": "Random forest \u00b7 class-balanced",
+          "family": "Random forest",
+          "scheme": "class-balanced",
+          "brier": 0.7946506047290265,
+          "f1": 0.26108,
+          "precision": 0.1505,
+          "recall": 0.98415,
+          "false_positive_rate": 0.93427,
+          "balanced_accuracy": 0.52494,
+          "pr_auc": 0.13847,
+          "roc_auc": 0.48351,
+          "confusion": {
+            "tn": 6484,
+            "fp": 92157,
+            "fn": 263,
+            "tp": 16327
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component-balanced",
+          "family": "Random forest",
+          "scheme": "component-balanced",
+          "brier": 0.7974753228165038,
+          "f1": 0.26144,
+          "precision": 0.1507,
+          "recall": 0.98577,
+          "false_positive_rate": 0.93435,
+          "balanced_accuracy": 0.52571,
+          "pr_auc": 0.14523,
+          "roc_auc": 0.50912,
+          "confusion": {
+            "tn": 6476,
+            "fp": 92165,
+            "fn": 236,
+            "tp": 16354
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component+class-balanced",
+          "family": "Random forest",
+          "scheme": "component+class-balanced",
+          "brier": 0.7966876640374992,
+          "f1": 0.26098,
+          "precision": 0.15045,
+          "recall": 0.98373,
+          "false_positive_rate": 0.93427,
+          "balanced_accuracy": 0.52473,
+          "pr_auc": 0.14966,
+          "roc_auc": 0.5237,
+          "confusion": {
+            "tn": 6484,
+            "fp": 92157,
+            "fn": 270,
+            "tp": 16320
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 uniform",
+          "family": "XGBoost",
+          "scheme": "uniform",
+          "brier": 0.8010634779930115,
+          "f1": 0.26177,
+          "precision": 0.15089,
+          "recall": 0.98728,
+          "false_positive_rate": 0.93443,
+          "balanced_accuracy": 0.52643,
+          "pr_auc": 0.3815,
+          "roc_auc": 0.62593,
+          "confusion": {
+            "tn": 6468,
+            "fp": 92173,
+            "fn": 211,
+            "tp": 16379
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 class-balanced",
+          "family": "XGBoost",
+          "scheme": "class-balanced",
+          "brier": 0.8013262748718262,
+          "f1": 0.26086,
+          "precision": 0.15038,
+          "recall": 0.98318,
+          "false_positive_rate": 0.93425,
+          "balanced_accuracy": 0.52447,
+          "pr_auc": 0.28167,
+          "roc_auc": 0.60463,
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 279,
+            "tp": 16311
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component-balanced",
+          "family": "XGBoost",
+          "scheme": "component-balanced",
+          "brier": 0.8026278018951416,
+          "f1": 0.26131,
+          "precision": 0.15063,
+          "recall": 0.98523,
+          "false_positive_rate": 0.93435,
+          "balanced_accuracy": 0.52544,
+          "pr_auc": 0.39351,
+          "roc_auc": 0.62819,
+          "confusion": {
+            "tn": 6476,
+            "fp": 92165,
+            "fn": 245,
+            "tp": 16345
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component+class-balanced",
+          "family": "XGBoost",
+          "scheme": "component+class-balanced",
+          "brier": 0.8015384078025818,
+          "f1": 0.26069,
+          "precision": 0.15028,
+          "recall": 0.98246,
+          "false_positive_rate": 0.93425,
+          "balanced_accuracy": 0.52411,
+          "pr_auc": 0.27931,
+          "roc_auc": 0.60162,
+          "confusion": {
+            "tn": 6486,
+            "fp": 92155,
+            "fn": 291,
+            "tp": 16299
+          }
+        }
+      ],
+      "paired_component_effects": [
+        {
+          "family": "Logistic regression",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.0024665973081715586,
+          "balanced_accuracy_ci95": [
+            -0.0042384378398868106,
+            -0.0007969893647036418
+          ],
+          "f1_delta": -0.001360536832902881,
+          "f1_ci95": [
+            -0.0021620538333477915,
+            -0.0005404510110196965
+          ],
+          "false_positive_rate_delta": -0.009959999999999969
+        },
+        {
+          "family": "Logistic regression",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.016770516503123112,
+          "balanced_accuracy_ci95": [
+            -0.022078269289251426,
+            -0.011227651558793243
+          ],
+          "f1_delta": -0.00992065301070591,
+          "f1_ci95": [
+            -0.012339861860995123,
+            -0.0069106408291518765
+          ],
+          "false_positive_rate_delta": 0.0007500000000000284
+        },
+        {
+          "family": "Random forest",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.00036138897355875166,
+          "balanced_accuracy_ci95": [
+            -0.000637589378555592,
+            -0.0001478084670376996
+          ],
+          "f1_delta": -0.00016808960002645534,
+          "f1_ci95": [
+            -0.0002855707068797217,
+            -7.081564162160912e-05
+          ],
+          "false_positive_rate_delta": -5.999999999994898e-05
+        },
+        {
+          "family": "Random forest",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.00021097046413498521,
+          "balanced_accuracy_ci95": [
+            -0.0003931081551806881,
+            -5.943742922490692e-05
+          ],
+          "f1_delta": -9.73274957016268e-05,
+          "f1_ci95": [
+            -0.00017538077180453415,
+            -2.7394347260204654e-05
+          ],
+          "false_positive_rate_delta": 0.0
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.0009841625936379828,
+          "balanced_accuracy_ci95": [
+            -0.001427202980847242,
+            -0.0006147289019448416
+          ],
+          "f1_delta": -0.00045568186578420766,
+          "f1_ci95": [
+            -0.0006325233344844528,
+            -0.0002946071325312636
+          ],
+          "false_positive_rate_delta": -7.999999999996898e-05
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.0003616636528029904,
+          "balanced_accuracy_ci95": [
+            -0.0006628176413945669,
+            -0.00010469917964588149
+          ],
+          "f1_delta": -0.00016689877466097292,
+          "f1_ci95": [
+            -0.0002981946540549389,
+            -5.1761157583570976e-05
+          ],
+          "false_positive_rate_delta": 0.0
+        }
+      ],
+      "bootstrap_draws_excluded": 0,
+      "target_hosts": 103005,
+      "protocol": "strict",
+      "source": "PhiUSIIL",
+      "target": "URL-Phish",
+      "external_split": {
+        "protocol": "strict",
+        "source_original_rows": 235370,
+        "target_rows": 115231,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 9006,
+        "source_feature_fingerprint_overlapping_rows": 191117,
+        "source_union_overlapping_rows_removed": 193238,
+        "source_training_rows": 42132,
+        "source_training_phishing": 40389,
+        "source_training_legitimate": 1743,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      }
+    },
+    {
+      "source_components": 9168,
+      "largest_component_rows": 1998,
+      "weighting": {
+        "uniform": {
+          "weight_sum": 28580.0,
+          "phishing_weight_share": 0.18778866340097972,
+          "effective_sample_size": 28580.0,
+          "min_weight": 1.0,
+          "max_weight": 1.0,
+          "largest_component_weight_share": 0.06990902729181246,
+          "components_with_phishing": 2732,
+          "components_with_legitimate": 6563
+        },
+        "class-balanced": {
+          "weight_sum": 28580.0,
+          "phishing_weight_share": 0.5,
+          "effective_sample_size": 17436.552974107803,
+          "min_weight": 0.6156033257226554,
+          "max_weight": 2.6625675423886714,
+          "largest_component_weight_share": 0.043179474220686416,
+          "components_with_phishing": 2732,
+          "components_with_legitimate": 6563
+        },
+        "component-balanced": {
+          "weight_sum": 28580.0,
+          "phishing_weight_share": 0.18778866340097972,
+          "effective_sample_size": 10838.862813583959,
+          "min_weight": 0.0017720188205147152,
+          "max_weight": 3.5369495657473715,
+          "largest_component_weight_share": 0.00019249280760309822,
+          "components_with_phishing": 2732,
+          "components_with_legitimate": 6563
+        },
+        "component+class-balanced": {
+          "weight_sum": 28580.000000000004,
+          "phishing_weight_share": 0.49999999999999994,
+          "effective_sample_size": 9181.5486828727,
+          "min_weight": 0.0010908606791519958,
+          "max_weight": 5.230600292825769,
+          "largest_component_weight_share": 0.00025920077706134264,
+          "components_with_phishing": 2732,
+          "components_with_legitimate": 6563
+        }
+      },
+      "models": [
+        {
+          "name": "Logistic regression \u00b7 uniform",
+          "family": "Logistic regression",
+          "scheme": "uniform",
+          "brier": 0.2960789315262613,
+          "f1": 0.49566,
+          "precision": 0.61581,
+          "recall": 0.41474,
+          "false_positive_rate": 0.19287,
+          "balanced_accuracy": 0.61093,
+          "pr_auc": 0.61478,
+          "roc_auc": 0.48591,
+          "confusion": {
+            "tn": 108841,
+            "fp": 26009,
+            "fn": 58830,
+            "tp": 41690
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 class-balanced",
+          "family": "Logistic regression",
+          "scheme": "class-balanced",
+          "brier": 0.39385414601769286,
+          "f1": 0.41426,
+          "precision": 0.34051,
+          "recall": 0.52877,
+          "false_positive_rate": 0.76337,
+          "balanced_accuracy": 0.3827,
+          "pr_auc": 0.6279,
+          "roc_auc": 0.49327,
+          "confusion": {
+            "tn": 31909,
+            "fp": 102941,
+            "fn": 47368,
+            "tp": 53152
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component-balanced",
+          "family": "Logistic regression",
+          "scheme": "component-balanced",
+          "brier": 0.3039353464992705,
+          "f1": 0.46178,
+          "precision": 0.69419,
+          "recall": 0.34596,
+          "false_positive_rate": 0.11361,
+          "balanced_accuracy": 0.61618,
+          "pr_auc": 0.57989,
+          "roc_auc": 0.44618,
+          "confusion": {
+            "tn": 119530,
+            "fp": 15320,
+            "fn": 65744,
+            "tp": 34776
+          }
+        },
+        {
+          "name": "Logistic regression \u00b7 component+class-balanced",
+          "family": "Logistic regression",
+          "scheme": "component+class-balanced",
+          "brier": 0.39572730062480765,
+          "f1": 0.40705,
+          "precision": 0.34148,
+          "recall": 0.50379,
+          "false_positive_rate": 0.7242,
+          "balanced_accuracy": 0.38979,
+          "pr_auc": 0.5914,
+          "roc_auc": 0.45582,
+          "confusion": {
+            "tn": 37191,
+            "fp": 97659,
+            "fn": 49879,
+            "tp": 50641
+          }
+        },
+        {
+          "name": "Random forest \u00b7 uniform",
+          "family": "Random forest",
+          "scheme": "uniform",
+          "brier": 0.229302945820756,
+          "f1": 0.56634,
+          "precision": 0.96027,
+          "recall": 0.40159,
+          "false_positive_rate": 0.01238,
+          "balanced_accuracy": 0.6946,
+          "pr_auc": 0.6859,
+          "roc_auc": 0.62462,
+          "confusion": {
+            "tn": 133180,
+            "fp": 1670,
+            "fn": 60152,
+            "tp": 40368
+          }
+        },
+        {
+          "name": "Random forest \u00b7 class-balanced",
+          "family": "Random forest",
+          "scheme": "class-balanced",
+          "brier": 0.24980086463496634,
+          "f1": 0.51852,
+          "precision": 0.5423,
+          "recall": 0.49674,
+          "false_positive_rate": 0.31252,
+          "balanced_accuracy": 0.59211,
+          "pr_auc": 0.68594,
+          "roc_auc": 0.61793,
+          "confusion": {
+            "tn": 92707,
+            "fp": 42143,
+            "fn": 50588,
+            "tp": 49932
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component-balanced",
+          "family": "Random forest",
+          "scheme": "component-balanced",
+          "brier": 0.21757775044210861,
+          "f1": 0.55184,
+          "precision": 0.97864,
+          "recall": 0.38426,
+          "false_positive_rate": 0.00625,
+          "balanced_accuracy": 0.68901,
+          "pr_auc": 0.70808,
+          "roc_auc": 0.65247,
+          "confusion": {
+            "tn": 134007,
+            "fp": 843,
+            "fn": 61894,
+            "tp": 38626
+          }
+        },
+        {
+          "name": "Random forest \u00b7 component+class-balanced",
+          "family": "Random forest",
+          "scheme": "component+class-balanced",
+          "brier": 0.24921754726865972,
+          "f1": 0.47085,
+          "precision": 0.45626,
+          "recall": 0.4864,
+          "false_positive_rate": 0.43209,
+          "balanced_accuracy": 0.52715,
+          "pr_auc": 0.67577,
+          "roc_auc": 0.5963,
+          "confusion": {
+            "tn": 76582,
+            "fp": 58268,
+            "fn": 51627,
+            "tp": 48893
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 uniform",
+          "family": "XGBoost",
+          "scheme": "uniform",
+          "brier": 0.22988134622573853,
+          "f1": 0.55151,
+          "precision": 0.70077,
+          "recall": 0.45468,
+          "false_positive_rate": 0.14472,
+          "balanced_accuracy": 0.65498,
+          "pr_auc": 0.71632,
+          "roc_auc": 0.66762,
+          "confusion": {
+            "tn": 115334,
+            "fp": 19516,
+            "fn": 54816,
+            "tp": 45704
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 class-balanced",
+          "family": "XGBoost",
+          "scheme": "class-balanced",
+          "brier": 0.29698240756988525,
+          "f1": 0.50542,
+          "precision": 0.47406,
+          "recall": 0.54122,
+          "false_positive_rate": 0.44759,
+          "balanced_accuracy": 0.54681,
+          "pr_auc": 0.68738,
+          "roc_auc": 0.61128,
+          "confusion": {
+            "tn": 74493,
+            "fp": 60357,
+            "fn": 46117,
+            "tp": 54403
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component-balanced",
+          "family": "XGBoost",
+          "scheme": "component-balanced",
+          "brier": 0.23442335426807404,
+          "f1": 0.54688,
+          "precision": 0.98301,
+          "recall": 0.37881,
+          "false_positive_rate": 0.00488,
+          "balanced_accuracy": 0.68697,
+          "pr_auc": 0.706,
+          "roc_auc": 0.60829,
+          "confusion": {
+            "tn": 134192,
+            "fp": 658,
+            "fn": 62442,
+            "tp": 38078
+          }
+        },
+        {
+          "name": "XGBoost \u00b7 component+class-balanced",
+          "family": "XGBoost",
+          "scheme": "component+class-balanced",
+          "brier": 0.2557868957519531,
+          "f1": 0.54375,
+          "precision": 0.50128,
+          "recall": 0.59408,
+          "false_positive_rate": 0.44058,
+          "balanced_accuracy": 0.57675,
+          "pr_auc": 0.71666,
+          "roc_auc": 0.63348,
+          "confusion": {
+            "tn": 75438,
+            "fp": 59412,
+            "fn": 40803,
+            "tp": 59717
+          }
+        }
+      ],
+      "paired_component_effects": [
+        {
+          "family": "Logistic regression",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": 0.00524175953562056,
+          "balanced_accuracy_ci95": [
+            -0.0015035305745483979,
+            0.0099655302825464
+          ],
+          "f1_delta": -0.03387978252744411,
+          "f1_ci95": [
+            -0.04677138215834106,
+            -0.024789904240297745
+          ],
+          "false_positive_rate_delta": -0.07926000000000001
+        },
+        {
+          "family": "Logistic regression",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": 0.007094672036149885,
+          "balanced_accuracy_ci95": [
+            0.0041635158620852274,
+            0.009401656757646515
+          ],
+          "f1_delta": -0.007208773596385054,
+          "f1_ci95": [
+            -0.010927596708361076,
+            -0.004391237973890664
+          ],
+          "false_positive_rate_delta": -0.03917000000000004
+        },
+        {
+          "family": "Random forest",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": -0.0055985722592537535,
+          "balanced_accuracy_ci95": [
+            -0.007566538934328054,
+            -0.003931095953727904
+          ],
+          "f1_delta": -0.014494552465789012,
+          "f1_ci95": [
+            -0.018679722040148415,
+            -0.010986347231093175
+          ],
+          "false_positive_rate_delta": -0.00613
+        },
+        {
+          "family": "Random forest",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": -0.06495677980618697,
+          "balanced_accuracy_ci95": [
+            -0.06646915027267006,
+            -0.06348116015243732
+          ],
+          "f1_delta": -0.04767101741678442,
+          "f1_ci95": [
+            -0.04944769568875291,
+            -0.04592662427847178
+          ],
+          "false_positive_rate_delta": 0.11956999999999995
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "uniform",
+          "mitigation": "component-balanced",
+          "balanced_accuracy_delta": 0.0319893860047884,
+          "balanced_accuracy_ci95": [
+            0.02992673625668708,
+            0.03413856177057667
+          ],
+          "f1_delta": -0.004636727294005771,
+          "f1_ci95": [
+            -0.009232987704919704,
+            -1.9360599929608396e-05
+          ],
+          "false_positive_rate_delta": -0.13984
+        },
+        {
+          "family": "XGBoost",
+          "baseline": "class-balanced",
+          "mitigation": "component+class-balanced",
+          "balanced_accuracy_delta": 0.02993644395085482,
+          "balanced_accuracy_ci95": [
+            0.027772379049655398,
+            0.03189569187137515
+          ],
+          "f1_delta": 0.03833314339142613,
+          "f1_ci95": [
+            0.03535530995070612,
+            0.041040149156390225
+          ],
+          "false_positive_rate_delta": -0.007009999999999961
+        }
+      ],
+      "bootstrap_draws_excluded": 0,
+      "target_hosts": 220077,
+      "protocol": "strict",
+      "source": "URL-Phish",
+      "target": "PhiUSIIL",
+      "external_split": {
+        "protocol": "strict",
+        "source_original_rows": 115231,
+        "target_rows": 235370,
+        "source_exact_url_overlapping_rows": 595,
+        "source_exact_host_overlapping_rows": 11753,
+        "source_feature_fingerprint_overlapping_rows": 81801,
+        "source_union_overlapping_rows_removed": 86651,
+        "source_training_rows": 28580,
+        "source_training_phishing": 5367,
+        "source_training_legitimate": 23213,
+        "remaining_exact_url_overlap": 0,
+        "remaining_exact_host_overlap": 0,
+        "remaining_feature_fingerprint_overlap": 0
+      }
+    }
+  ]
+}
