@@ -1,0 +1,1651 @@
+{
+  "preparation": {
+    "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "raw_rows": 235795,
+    "original_label_counts": {
+      "1": 134850,
+      "0": 100945
+    },
+    "label_semantics": {
+      "0": "phishing",
+      "1": "legitimate"
+    },
+    "removed_exact_url_duplicates": 425,
+    "conflicting_duplicate_url_labels": 0,
+    "remaining_rows": 235370,
+    "remaining_label_counts": {
+      "1": 134850,
+      "0": 100520
+    },
+    "distinct_normalized_exact_domains": 220086,
+    "numeric_features_kept": [
+      "URLLength",
+      "DomainLength",
+      "IsDomainIP",
+      "CharContinuationRate",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef"
+    ],
+    "excluded_probability_and_similarity_fields": [
+      "URLSimilarityIndex",
+      "TLDLegitimateProb",
+      "URLCharProb"
+    ],
+    "excluded_non_numeric_columns": [
+      "FILENAME",
+      "URL",
+      "Domain",
+      "TLD",
+      "Title"
+    ],
+    "group_definition": "Normalized exact domain field; not a registrable-domain or temporal split.",
+    "note": "Exclusions are conservative safeguards, not proof that other columns are leakage-free."
+  },
+  "folds": 5,
+  "model_seed": 42,
+  "threshold": 0.5,
+  "splitter": "GroupKFold (deterministic, size-balanced, not class-stratified)",
+  "features": [
+    "URLLength",
+    "DomainLength",
+    "IsDomainIP",
+    "CharContinuationRate",
+    "TLDLength",
+    "NoOfSubDomain",
+    "HasObfuscation",
+    "NoOfObfuscatedChar",
+    "ObfuscationRatio",
+    "NoOfLettersInURL",
+    "LetterRatioInURL",
+    "NoOfDegitsInURL",
+    "DegitRatioInURL",
+    "NoOfEqualsInURL",
+    "NoOfQMarkInURL",
+    "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL",
+    "SpacialCharRatioInURL",
+    "IsHTTPS"
+  ],
+  "versions": {
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "protocols": {
+    "full": {
+      "groups": 184939,
+      "largest_group": 1192,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80583,
+          "test_phishing": 19937,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 37086,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19937,
+                "legitimate": 27137,
+                "metrics": {
+                  "f1": 0.99471,
+                  "precision": 0.99929,
+                  "recall": 0.99017,
+                  "false_positive_rate": 0.00052,
+                  "balanced_accuracy": 0.99483,
+                  "pr_auc": 0.99879,
+                  "roc_auc": 0.99853,
+                  "confusion": {
+                    "tn": 27123,
+                    "fp": 14,
+                    "fn": 196,
+                    "tp": 19741
+                  }
+                },
+                "false_alarm_rate": 0.0005159007996462394
+              },
+              "familiar": {
+                "rows": 37086,
+                "phishing": 10151,
+                "legitimate": 26935,
+                "metrics": {
+                  "f1": 0.9948,
+                  "precision": 0.9998,
+                  "recall": 0.98985,
+                  "false_positive_rate": 7e-05,
+                  "balanced_accuracy": 0.99489,
+                  "pr_auc": 0.99694,
+                  "roc_auc": 0.99733,
+                  "confusion": {
+                    "tn": 26933,
+                    "fp": 2,
+                    "fn": 103,
+                    "tp": 10048
+                  }
+                },
+                "false_alarm_rate": 7.425283088917764e-05
+              },
+              "unfamiliar": {
+                "rows": 9988,
+                "phishing": 9786,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99461,
+                  "precision": 0.99876,
+                  "recall": 0.9905,
+                  "false_positive_rate": 0.05941,
+                  "balanced_accuracy": 0.96555,
+                  "pr_auc": 0.99993,
+                  "roc_auc": 0.99682,
+                  "confusion": {
+                    "tn": 190,
+                    "fp": 12,
+                    "fn": 93,
+                    "tp": 9693
+                  }
+                },
+                "false_alarm_rate": 0.0594059405940594
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19937,
+                "legitimate": 27137,
+                "metrics": {
+                  "f1": 0.99484,
+                  "precision": 0.99864,
+                  "recall": 0.99107,
+                  "false_positive_rate": 0.00099,
+                  "balanced_accuracy": 0.99504,
+                  "pr_auc": 0.99893,
+                  "roc_auc": 0.99862,
+                  "confusion": {
+                    "tn": 27110,
+                    "fp": 27,
+                    "fn": 178,
+                    "tp": 19759
+                  }
+                },
+                "false_alarm_rate": 0.0009949515421748903
+              },
+              "familiar": {
+                "rows": 37086,
+                "phishing": 10151,
+                "legitimate": 26935,
+                "metrics": {
+                  "f1": 0.9957,
+                  "precision": 0.9998,
+                  "recall": 0.99163,
+                  "false_positive_rate": 7e-05,
+                  "balanced_accuracy": 0.99578,
+                  "pr_auc": 0.99717,
+                  "roc_auc": 0.99736,
+                  "confusion": {
+                    "tn": 26933,
+                    "fp": 2,
+                    "fn": 85,
+                    "tp": 10066
+                  }
+                },
+                "false_alarm_rate": 7.425283088917764e-05
+              },
+              "unfamiliar": {
+                "rows": 9988,
+                "phishing": 9786,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99395,
+                  "precision": 0.99743,
+                  "recall": 0.9905,
+                  "false_positive_rate": 0.12376,
+                  "balanced_accuracy": 0.93337,
+                  "pr_auc": 0.99994,
+                  "roc_auc": 0.99709,
+                  "confusion": {
+                    "tn": 177,
+                    "fp": 25,
+                    "fn": 93,
+                    "tp": 9693
+                  }
+                },
+                "false_alarm_rate": 0.12376237623762376
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80307,
+          "test_phishing": 20213,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 38090,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20213,
+                "legitimate": 26861,
+                "metrics": {
+                  "f1": 0.99605,
+                  "precision": 0.99975,
+                  "recall": 0.99238,
+                  "false_positive_rate": 0.00019,
+                  "balanced_accuracy": 0.9961,
+                  "pr_auc": 0.99872,
+                  "roc_auc": 0.99836,
+                  "confusion": {
+                    "tn": 26856,
+                    "fp": 5,
+                    "fn": 154,
+                    "tp": 20059
+                  }
+                },
+                "false_alarm_rate": 0.00018614347939391684
+              },
+              "familiar": {
+                "rows": 38090,
+                "phishing": 11431,
+                "legitimate": 26659,
+                "metrics": {
+                  "f1": 0.99552,
+                  "precision": 0.99982,
+                  "recall": 0.99125,
+                  "false_positive_rate": 8e-05,
+                  "balanced_accuracy": 0.99559,
+                  "pr_auc": 0.99716,
+                  "roc_auc": 0.9973,
+                  "confusion": {
+                    "tn": 26657,
+                    "fp": 2,
+                    "fn": 100,
+                    "tp": 11331
+                  }
+                },
+                "false_alarm_rate": 7.502156870100153e-05
+              },
+              "unfamiliar": {
+                "rows": 8984,
+                "phishing": 8782,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99675,
+                  "precision": 0.99966,
+                  "recall": 0.99385,
+                  "false_positive_rate": 0.01485,
+                  "balanced_accuracy": 0.9895,
+                  "pr_auc": 0.99994,
+                  "roc_auc": 0.99756,
+                  "confusion": {
+                    "tn": 199,
+                    "fp": 3,
+                    "fn": 54,
+                    "tp": 8728
+                  }
+                },
+                "false_alarm_rate": 0.01485148514851485
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20213,
+                "legitimate": 26861,
+                "metrics": {
+                  "f1": 0.99645,
+                  "precision": 0.9992,
+                  "recall": 0.99372,
+                  "false_positive_rate": 0.0006,
+                  "balanced_accuracy": 0.99656,
+                  "pr_auc": 0.99901,
+                  "roc_auc": 0.99869,
+                  "confusion": {
+                    "tn": 26845,
+                    "fp": 16,
+                    "fn": 127,
+                    "tp": 20086
+                  }
+                },
+                "false_alarm_rate": 0.0005956591340605338
+              },
+              "familiar": {
+                "rows": 38090,
+                "phishing": 11431,
+                "legitimate": 26659,
+                "metrics": {
+                  "f1": 0.99614,
+                  "precision": 0.99982,
+                  "recall": 0.99248,
+                  "false_positive_rate": 8e-05,
+                  "balanced_accuracy": 0.9962,
+                  "pr_auc": 0.99776,
+                  "roc_auc": 0.99776,
+                  "confusion": {
+                    "tn": 26657,
+                    "fp": 2,
+                    "fn": 86,
+                    "tp": 11345
+                  }
+                },
+                "false_alarm_rate": 7.502156870100153e-05
+              },
+              "unfamiliar": {
+                "rows": 8984,
+                "phishing": 8782,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99686,
+                  "precision": 0.9984,
+                  "recall": 0.99533,
+                  "false_positive_rate": 0.06931,
+                  "balanced_accuracy": 0.96301,
+                  "pr_auc": 0.99995,
+                  "roc_auc": 0.9976,
+                  "confusion": {
+                    "tn": 188,
+                    "fp": 14,
+                    "fn": 41,
+                    "tp": 8741
+                  }
+                },
+                "false_alarm_rate": 0.06930693069306931
+              }
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80397,
+          "test_phishing": 20123,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 37297,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20123,
+                "legitimate": 26951,
+                "metrics": {
+                  "f1": 0.99551,
+                  "precision": 0.9996,
+                  "recall": 0.99145,
+                  "false_positive_rate": 0.0003,
+                  "balanced_accuracy": 0.99558,
+                  "pr_auc": 0.9987,
+                  "roc_auc": 0.99838,
+                  "confusion": {
+                    "tn": 26943,
+                    "fp": 8,
+                    "fn": 172,
+                    "tp": 19951
+                  }
+                },
+                "false_alarm_rate": 0.00029683499684612816
+              },
+              "familiar": {
+                "rows": 37297,
+                "phishing": 10563,
+                "legitimate": 26734,
+                "metrics": {
+                  "f1": 0.99458,
+                  "precision": 0.9999,
+                  "recall": 0.9893,
+                  "false_positive_rate": 4e-05,
+                  "balanced_accuracy": 0.99463,
+                  "pr_auc": 0.99666,
+                  "roc_auc": 0.99704,
+                  "confusion": {
+                    "tn": 26733,
+                    "fp": 1,
+                    "fn": 113,
+                    "tp": 10450
+                  }
+                },
+                "false_alarm_rate": 3.740555098376599e-05
+              },
+              "unfamiliar": {
+                "rows": 9777,
+                "phishing": 9560,
+                "legitimate": 217,
+                "metrics": {
+                  "f1": 0.99654,
+                  "precision": 0.99926,
+                  "recall": 0.99383,
+                  "false_positive_rate": 0.03226,
+                  "balanced_accuracy": 0.98079,
+                  "pr_auc": 0.99996,
+                  "roc_auc": 0.99837,
+                  "confusion": {
+                    "tn": 210,
+                    "fp": 7,
+                    "fn": 59,
+                    "tp": 9501
+                  }
+                },
+                "false_alarm_rate": 0.03225806451612903
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20123,
+                "legitimate": 26951,
+                "metrics": {
+                  "f1": 0.99601,
+                  "precision": 0.9988,
+                  "recall": 0.99324,
+                  "false_positive_rate": 0.00089,
+                  "balanced_accuracy": 0.99618,
+                  "pr_auc": 0.99863,
+                  "roc_auc": 0.99817,
+                  "confusion": {
+                    "tn": 26927,
+                    "fp": 24,
+                    "fn": 136,
+                    "tp": 19987
+                  }
+                },
+                "false_alarm_rate": 0.0008905049905383845
+              },
+              "familiar": {
+                "rows": 37297,
+                "phishing": 10563,
+                "legitimate": 26734,
+                "metrics": {
+                  "f1": 0.99486,
+                  "precision": 0.99962,
+                  "recall": 0.99015,
+                  "false_positive_rate": 0.00015,
+                  "balanced_accuracy": 0.995,
+                  "pr_auc": 0.99654,
+                  "roc_auc": 0.99662,
+                  "confusion": {
+                    "tn": 26730,
+                    "fp": 4,
+                    "fn": 104,
+                    "tp": 10459
+                  }
+                },
+                "false_alarm_rate": 0.00014962220393506396
+              },
+              "unfamiliar": {
+                "rows": 9777,
+                "phishing": 9560,
+                "legitimate": 217,
+                "metrics": {
+                  "f1": 0.99728,
+                  "precision": 0.99791,
+                  "recall": 0.99665,
+                  "false_positive_rate": 0.09217,
+                  "balanced_accuracy": 0.95224,
+                  "pr_auc": 0.99995,
+                  "roc_auc": 0.9979,
+                  "confusion": {
+                    "tn": 197,
+                    "fp": 20,
+                    "fn": 32,
+                    "tp": 9528
+                  }
+                },
+                "false_alarm_rate": 0.09216589861751152
+              }
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80378,
+          "test_phishing": 20142,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 37375,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20142,
+                "legitimate": 26932,
+                "metrics": {
+                  "f1": 0.99584,
+                  "precision": 0.99955,
+                  "recall": 0.99216,
+                  "false_positive_rate": 0.00033,
+                  "balanced_accuracy": 0.99591,
+                  "pr_auc": 0.99861,
+                  "roc_auc": 0.99826,
+                  "confusion": {
+                    "tn": 26923,
+                    "fp": 9,
+                    "fn": 158,
+                    "tp": 19984
+                  }
+                },
+                "false_alarm_rate": 0.00033417495915639387
+              },
+              "familiar": {
+                "rows": 37375,
+                "phishing": 10645,
+                "legitimate": 26730,
+                "metrics": {
+                  "f1": 0.99533,
+                  "precision": 0.99991,
+                  "recall": 0.99079,
+                  "false_positive_rate": 4e-05,
+                  "balanced_accuracy": 0.99538,
+                  "pr_auc": 0.99706,
+                  "roc_auc": 0.9974,
+                  "confusion": {
+                    "tn": 26729,
+                    "fp": 1,
+                    "fn": 98,
+                    "tp": 10547
+                  }
+                },
+                "false_alarm_rate": 3.7411148522259634e-05
+              },
+              "unfamiliar": {
+                "rows": 9699,
+                "phishing": 9497,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99641,
+                  "precision": 0.99915,
+                  "recall": 0.99368,
+                  "false_positive_rate": 0.0396,
+                  "balanced_accuracy": 0.97704,
+                  "pr_auc": 0.99994,
+                  "roc_auc": 0.99715,
+                  "confusion": {
+                    "tn": 194,
+                    "fp": 8,
+                    "fn": 60,
+                    "tp": 9437
+                  }
+                },
+                "false_alarm_rate": 0.039603960396039604
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20142,
+                "legitimate": 26932,
+                "metrics": {
+                  "f1": 0.99639,
+                  "precision": 0.9991,
+                  "recall": 0.99369,
+                  "false_positive_rate": 0.00067,
+                  "balanced_accuracy": 0.99651,
+                  "pr_auc": 0.99889,
+                  "roc_auc": 0.99849,
+                  "confusion": {
+                    "tn": 26914,
+                    "fp": 18,
+                    "fn": 127,
+                    "tp": 20015
+                  }
+                },
+                "false_alarm_rate": 0.0006683499183127877
+              },
+              "familiar": {
+                "rows": 37375,
+                "phishing": 10645,
+                "legitimate": 26730,
+                "metrics": {
+                  "f1": 0.99632,
+                  "precision": 0.99981,
+                  "recall": 0.99286,
+                  "false_positive_rate": 7e-05,
+                  "balanced_accuracy": 0.99639,
+                  "pr_auc": 0.99744,
+                  "roc_auc": 0.9974,
+                  "confusion": {
+                    "tn": 26728,
+                    "fp": 2,
+                    "fn": 76,
+                    "tp": 10569
+                  }
+                },
+                "false_alarm_rate": 7.482229704451927e-05
+              },
+              "unfamiliar": {
+                "rows": 9699,
+                "phishing": 9497,
+                "legitimate": 202,
+                "metrics": {
+                  "f1": 0.99647,
+                  "precision": 0.99831,
+                  "recall": 0.99463,
+                  "false_positive_rate": 0.07921,
+                  "balanced_accuracy": 0.95771,
+                  "pr_auc": 0.99994,
+                  "roc_auc": 0.99696,
+                  "confusion": {
+                    "tn": 186,
+                    "fp": 16,
+                    "fn": 51,
+                    "tp": 9446
+                  }
+                },
+                "false_alarm_rate": 0.07920792079207921
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80415,
+          "test_phishing": 20105,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 37669,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20105,
+                "legitimate": 26969,
+                "metrics": {
+                  "f1": 0.9951,
+                  "precision": 0.99935,
+                  "recall": 0.9909,
+                  "false_positive_rate": 0.00048,
+                  "balanced_accuracy": 0.99521,
+                  "pr_auc": 0.99843,
+                  "roc_auc": 0.99796,
+                  "confusion": {
+                    "tn": 26956,
+                    "fp": 13,
+                    "fn": 183,
+                    "tp": 19922
+                  }
+                },
+                "false_alarm_rate": 0.000482034928992547
+              },
+              "familiar": {
+                "rows": 37669,
+                "phishing": 10949,
+                "legitimate": 26720,
+                "metrics": {
+                  "f1": 0.99477,
+                  "precision": 0.99972,
+                  "recall": 0.98986,
+                  "false_positive_rate": 0.00011,
+                  "balanced_accuracy": 0.99487,
+                  "pr_auc": 0.9963,
+                  "roc_auc": 0.99643,
+                  "confusion": {
+                    "tn": 26717,
+                    "fp": 3,
+                    "fn": 111,
+                    "tp": 10838
+                  }
+                },
+                "false_alarm_rate": 0.0001122754491017964
+              },
+              "unfamiliar": {
+                "rows": 9405,
+                "phishing": 9156,
+                "legitimate": 249,
+                "metrics": {
+                  "f1": 0.99551,
+                  "precision": 0.9989,
+                  "recall": 0.99214,
+                  "false_positive_rate": 0.04016,
+                  "balanced_accuracy": 0.97599,
+                  "pr_auc": 0.99993,
+                  "roc_auc": 0.9974,
+                  "confusion": {
+                    "tn": 239,
+                    "fp": 10,
+                    "fn": 72,
+                    "tp": 9084
+                  }
+                },
+                "false_alarm_rate": 0.040160642570281124
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20105,
+                "legitimate": 26969,
+                "metrics": {
+                  "f1": 0.99604,
+                  "precision": 0.9986,
+                  "recall": 0.99348,
+                  "false_positive_rate": 0.00104,
+                  "balanced_accuracy": 0.99622,
+                  "pr_auc": 0.9987,
+                  "roc_auc": 0.99834,
+                  "confusion": {
+                    "tn": 26941,
+                    "fp": 28,
+                    "fn": 131,
+                    "tp": 19974
+                  }
+                },
+                "false_alarm_rate": 0.0010382290778301012
+              },
+              "familiar": {
+                "rows": 37669,
+                "phishing": 10949,
+                "legitimate": 26720,
+                "metrics": {
+                  "f1": 0.99528,
+                  "precision": 0.99954,
+                  "recall": 0.99105,
+                  "false_positive_rate": 0.00019,
+                  "balanced_accuracy": 0.99543,
+                  "pr_auc": 0.99687,
+                  "roc_auc": 0.99704,
+                  "confusion": {
+                    "tn": 26715,
+                    "fp": 5,
+                    "fn": 98,
+                    "tp": 10851
+                  }
+                },
+                "false_alarm_rate": 0.00018712574850299402
+              },
+              "unfamiliar": {
+                "rows": 9405,
+                "phishing": 9156,
+                "legitimate": 249,
+                "metrics": {
+                  "f1": 0.99694,
+                  "precision": 0.99749,
+                  "recall": 0.9964,
+                  "false_positive_rate": 0.09237,
+                  "balanced_accuracy": 0.95201,
+                  "pr_auc": 0.99994,
+                  "roc_auc": 0.99776,
+                  "confusion": {
+                    "tn": 226,
+                    "fp": 23,
+                    "fn": 33,
+                    "tp": 9123
+                  }
+                },
+                "false_alarm_rate": 0.09236947791164658
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "Logistic regression \u00b7 baseline": {
+          "all": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99545,
+              "precision": 0.99951,
+              "recall": 0.99141,
+              "false_positive_rate": 0.00036,
+              "balanced_accuracy": 0.99553,
+              "pr_auc": 0.99866,
+              "roc_auc": 0.99829,
+              "confusion": {
+                "tn": 134801,
+                "fp": 49,
+                "fn": 863,
+                "tp": 99657
+              }
+            },
+            "false_alarm_rate": 0.00036336670374490177
+          },
+          "familiar": {
+            "rows": 187517,
+            "phishing": 53739,
+            "legitimate": 133778,
+            "metrics": {
+              "f1": 0.99501,
+              "precision": 0.99983,
+              "recall": 0.99023,
+              "false_positive_rate": 7e-05,
+              "balanced_accuracy": 0.99508,
+              "pr_auc": 0.99684,
+              "roc_auc": 0.99708,
+              "confusion": {
+                "tn": 133769,
+                "fp": 9,
+                "fn": 525,
+                "tp": 53214
+              }
+            },
+            "false_alarm_rate": 6.727563575475789e-05
+          },
+          "unfamiliar": {
+            "rows": 47853,
+            "phishing": 46781,
+            "legitimate": 1072,
+            "metrics": {
+              "f1": 0.99595,
+              "precision": 0.99914,
+              "recall": 0.99277,
+              "false_positive_rate": 0.03731,
+              "balanced_accuracy": 0.97773,
+              "pr_auc": 0.99994,
+              "roc_auc": 0.99747,
+              "confusion": {
+                "tn": 1032,
+                "fp": 40,
+                "fn": 338,
+                "tp": 46443
+              }
+            },
+            "false_alarm_rate": 0.03731343283582089
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "all": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99595,
+              "precision": 0.99887,
+              "recall": 0.99305,
+              "false_positive_rate": 0.00084,
+              "balanced_accuracy": 0.9961,
+              "pr_auc": 0.99885,
+              "roc_auc": 0.99849,
+              "confusion": {
+                "tn": 134737,
+                "fp": 113,
+                "fn": 699,
+                "tp": 99821
+              }
+            },
+            "false_alarm_rate": 0.0008379681127178347
+          },
+          "familiar": {
+            "rows": 187517,
+            "phishing": 53739,
+            "legitimate": 133778,
+            "metrics": {
+              "f1": 0.99567,
+              "precision": 0.99972,
+              "recall": 0.99164,
+              "false_positive_rate": 0.00011,
+              "balanced_accuracy": 0.99577,
+              "pr_auc": 0.99721,
+              "roc_auc": 0.99729,
+              "confusion": {
+                "tn": 133763,
+                "fp": 15,
+                "fn": 449,
+                "tp": 53290
+              }
+            },
+            "false_alarm_rate": 0.00011212605959126313
+          },
+          "unfamiliar": {
+            "rows": 47853,
+            "phishing": 46781,
+            "legitimate": 1072,
+            "metrics": {
+              "f1": 0.99627,
+              "precision": 0.9979,
+              "recall": 0.99466,
+              "false_positive_rate": 0.09142,
+              "balanced_accuracy": 0.95162,
+              "pr_auc": 0.99994,
+              "roc_auc": 0.99745,
+              "confusion": {
+                "tn": 974,
+                "fp": 98,
+                "fn": 250,
+                "tp": 46531
+              }
+            },
+            "false_alarm_rate": 0.0914179104477612
+          }
+        }
+      }
+    },
+    "address": {
+      "groups": 31562,
+      "largest_group": 8269,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80507,
+          "test_phishing": 20013,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 0,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20013,
+                "legitimate": 27061,
+                "metrics": {
+                  "f1": 0.99609,
+                  "precision": 0.9994,
+                  "recall": 0.9928,
+                  "false_positive_rate": 0.00044,
+                  "balanced_accuracy": 0.99618,
+                  "pr_auc": 0.99854,
+                  "roc_auc": 0.99826,
+                  "confusion": {
+                    "tn": 27049,
+                    "fp": 12,
+                    "fn": 144,
+                    "tp": 19869
+                  }
+                },
+                "false_alarm_rate": 0.0004434425926610251
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 20013,
+                "legitimate": 27061,
+                "metrics": {
+                  "f1": 0.99609,
+                  "precision": 0.9994,
+                  "recall": 0.9928,
+                  "false_positive_rate": 0.00044,
+                  "balanced_accuracy": 0.99618,
+                  "pr_auc": 0.99854,
+                  "roc_auc": 0.99826,
+                  "confusion": {
+                    "tn": 27049,
+                    "fp": 12,
+                    "fn": 144,
+                    "tp": 19869
+                  }
+                },
+                "false_alarm_rate": 0.0004434425926610251
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20013,
+                "legitimate": 27061,
+                "metrics": {
+                  "f1": 0.99632,
+                  "precision": 0.99905,
+                  "recall": 0.9936,
+                  "false_positive_rate": 0.0007,
+                  "balanced_accuracy": 0.99645,
+                  "pr_auc": 0.99769,
+                  "roc_auc": 0.99684,
+                  "confusion": {
+                    "tn": 27042,
+                    "fp": 19,
+                    "fn": 128,
+                    "tp": 19885
+                  }
+                },
+                "false_alarm_rate": 0.0007021174383799564
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 20013,
+                "legitimate": 27061,
+                "metrics": {
+                  "f1": 0.99632,
+                  "precision": 0.99905,
+                  "recall": 0.9936,
+                  "false_positive_rate": 0.0007,
+                  "balanced_accuracy": 0.99645,
+                  "pr_auc": 0.99769,
+                  "roc_auc": 0.99684,
+                  "confusion": {
+                    "tn": 27042,
+                    "fp": 19,
+                    "fn": 128,
+                    "tp": 19885
+                  }
+                },
+                "false_alarm_rate": 0.0007021174383799564
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 78996,
+          "test_phishing": 21524,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 0,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 21524,
+                "legitimate": 25550,
+                "metrics": {
+                  "f1": 0.99585,
+                  "precision": 0.99902,
+                  "recall": 0.99271,
+                  "false_positive_rate": 0.00082,
+                  "balanced_accuracy": 0.99594,
+                  "pr_auc": 0.99881,
+                  "roc_auc": 0.99845,
+                  "confusion": {
+                    "tn": 25529,
+                    "fp": 21,
+                    "fn": 157,
+                    "tp": 21367
+                  }
+                },
+                "false_alarm_rate": 0.0008219178082191781
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 21524,
+                "legitimate": 25550,
+                "metrics": {
+                  "f1": 0.99585,
+                  "precision": 0.99902,
+                  "recall": 0.99271,
+                  "false_positive_rate": 0.00082,
+                  "balanced_accuracy": 0.99594,
+                  "pr_auc": 0.99881,
+                  "roc_auc": 0.99845,
+                  "confusion": {
+                    "tn": 25529,
+                    "fp": 21,
+                    "fn": 157,
+                    "tp": 21367
+                  }
+                },
+                "false_alarm_rate": 0.0008219178082191781
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 21524,
+                "legitimate": 25550,
+                "metrics": {
+                  "f1": 0.99648,
+                  "precision": 0.9986,
+                  "recall": 0.99438,
+                  "false_positive_rate": 0.00117,
+                  "balanced_accuracy": 0.9966,
+                  "pr_auc": 0.99831,
+                  "roc_auc": 0.99778,
+                  "confusion": {
+                    "tn": 25520,
+                    "fp": 30,
+                    "fn": 121,
+                    "tp": 21403
+                  }
+                },
+                "false_alarm_rate": 0.0011741682974559687
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 21524,
+                "legitimate": 25550,
+                "metrics": {
+                  "f1": 0.99648,
+                  "precision": 0.9986,
+                  "recall": 0.99438,
+                  "false_positive_rate": 0.00117,
+                  "balanced_accuracy": 0.9966,
+                  "pr_auc": 0.99831,
+                  "roc_auc": 0.99778,
+                  "confusion": {
+                    "tn": 25520,
+                    "fp": 30,
+                    "fn": 121,
+                    "tp": 21403
+                  }
+                },
+                "false_alarm_rate": 0.0011741682974559687
+              }
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 80158,
+          "test_phishing": 20362,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 0,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20362,
+                "legitimate": 26712,
+                "metrics": {
+                  "f1": 0.99611,
+                  "precision": 0.99951,
+                  "recall": 0.99273,
+                  "false_positive_rate": 0.00037,
+                  "balanced_accuracy": 0.99618,
+                  "pr_auc": 0.99856,
+                  "roc_auc": 0.9983,
+                  "confusion": {
+                    "tn": 26702,
+                    "fp": 10,
+                    "fn": 148,
+                    "tp": 20214
+                  }
+                },
+                "false_alarm_rate": 0.00037436358191075174
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 20362,
+                "legitimate": 26712,
+                "metrics": {
+                  "f1": 0.99611,
+                  "precision": 0.99951,
+                  "recall": 0.99273,
+                  "false_positive_rate": 0.00037,
+                  "balanced_accuracy": 0.99618,
+                  "pr_auc": 0.99856,
+                  "roc_auc": 0.9983,
+                  "confusion": {
+                    "tn": 26702,
+                    "fp": 10,
+                    "fn": 148,
+                    "tp": 20214
+                  }
+                },
+                "false_alarm_rate": 0.00037436358191075174
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 20362,
+                "legitimate": 26712,
+                "metrics": {
+                  "f1": 0.99626,
+                  "precision": 0.99896,
+                  "recall": 0.99357,
+                  "false_positive_rate": 0.00079,
+                  "balanced_accuracy": 0.99639,
+                  "pr_auc": 0.99818,
+                  "roc_auc": 0.99768,
+                  "confusion": {
+                    "tn": 26691,
+                    "fp": 21,
+                    "fn": 131,
+                    "tp": 20231
+                  }
+                },
+                "false_alarm_rate": 0.0007861635220125787
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 20362,
+                "legitimate": 26712,
+                "metrics": {
+                  "f1": 0.99626,
+                  "precision": 0.99896,
+                  "recall": 0.99357,
+                  "false_positive_rate": 0.00079,
+                  "balanced_accuracy": 0.99639,
+                  "pr_auc": 0.99818,
+                  "roc_auc": 0.99768,
+                  "confusion": {
+                    "tn": 26691,
+                    "fp": 21,
+                    "fn": 131,
+                    "tp": 20231
+                  }
+                },
+                "false_alarm_rate": 0.0007861635220125787
+              }
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 81131,
+          "test_phishing": 19389,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 0,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19389,
+                "legitimate": 27685,
+                "metrics": {
+                  "f1": 0.99596,
+                  "precision": 0.99964,
+                  "recall": 0.99232,
+                  "false_positive_rate": 0.00025,
+                  "balanced_accuracy": 0.99603,
+                  "pr_auc": 0.9988,
+                  "roc_auc": 0.99859,
+                  "confusion": {
+                    "tn": 27678,
+                    "fp": 7,
+                    "fn": 149,
+                    "tp": 19240
+                  }
+                },
+                "false_alarm_rate": 0.00025284450063211124
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 19389,
+                "legitimate": 27685,
+                "metrics": {
+                  "f1": 0.99596,
+                  "precision": 0.99964,
+                  "recall": 0.99232,
+                  "false_positive_rate": 0.00025,
+                  "balanced_accuracy": 0.99603,
+                  "pr_auc": 0.9988,
+                  "roc_auc": 0.99859,
+                  "confusion": {
+                    "tn": 27678,
+                    "fp": 7,
+                    "fn": 149,
+                    "tp": 19240
+                  }
+                },
+                "false_alarm_rate": 0.00025284450063211124
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19389,
+                "legitimate": 27685,
+                "metrics": {
+                  "f1": 0.99615,
+                  "precision": 0.99793,
+                  "recall": 0.99438,
+                  "false_positive_rate": 0.00144,
+                  "balanced_accuracy": 0.99647,
+                  "pr_auc": 0.99852,
+                  "roc_auc": 0.99829,
+                  "confusion": {
+                    "tn": 27645,
+                    "fp": 40,
+                    "fn": 109,
+                    "tp": 19280
+                  }
+                },
+                "false_alarm_rate": 0.0014448257178977786
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 19389,
+                "legitimate": 27685,
+                "metrics": {
+                  "f1": 0.99615,
+                  "precision": 0.99793,
+                  "recall": 0.99438,
+                  "false_positive_rate": 0.00144,
+                  "balanced_accuracy": 0.99647,
+                  "pr_auc": 0.99852,
+                  "roc_auc": 0.99829,
+                  "confusion": {
+                    "tn": 27645,
+                    "fp": 40,
+                    "fn": 109,
+                    "tp": 19280
+                  }
+                },
+                "false_alarm_rate": 0.0014448257178977786
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_rows": 188296,
+          "test_rows": 47074,
+          "train_phishing": 81288,
+          "test_phishing": 19232,
+          "domain_overlap": 0,
+          "full_overlap_rows": 0,
+          "address_overlap_rows": 0,
+          "models": {
+            "Logistic regression \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19232,
+                "legitimate": 27842,
+                "metrics": {
+                  "f1": 0.99301,
+                  "precision": 0.99979,
+                  "recall": 0.98632,
+                  "false_positive_rate": 0.00014,
+                  "balanced_accuracy": 0.99309,
+                  "pr_auc": 0.99812,
+                  "roc_auc": 0.99781,
+                  "confusion": {
+                    "tn": 27838,
+                    "fp": 4,
+                    "fn": 263,
+                    "tp": 18969
+                  }
+                },
+                "false_alarm_rate": 0.0001436678399540263
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 19232,
+                "legitimate": 27842,
+                "metrics": {
+                  "f1": 0.99301,
+                  "precision": 0.99979,
+                  "recall": 0.98632,
+                  "false_positive_rate": 0.00014,
+                  "balanced_accuracy": 0.99309,
+                  "pr_auc": 0.99812,
+                  "roc_auc": 0.99781,
+                  "confusion": {
+                    "tn": 27838,
+                    "fp": 4,
+                    "fn": 263,
+                    "tp": 18969
+                  }
+                },
+                "false_alarm_rate": 0.0001436678399540263
+              }
+            },
+            "Random forest \u00b7 baseline": {
+              "all": {
+                "rows": 47074,
+                "phishing": 19232,
+                "legitimate": 27842,
+                "metrics": {
+                  "f1": 0.99333,
+                  "precision": 0.99895,
+                  "recall": 0.98778,
+                  "false_positive_rate": 0.00072,
+                  "balanced_accuracy": 0.99353,
+                  "pr_auc": 0.99703,
+                  "roc_auc": 0.99621,
+                  "confusion": {
+                    "tn": 27822,
+                    "fp": 20,
+                    "fn": 235,
+                    "tp": 18997
+                  }
+                },
+                "false_alarm_rate": 0.0007183391997701314
+              },
+              "familiar": {
+                "rows": 0,
+                "phishing": 0,
+                "legitimate": 0,
+                "metrics": null,
+                "false_alarm_rate": null
+              },
+              "unfamiliar": {
+                "rows": 47074,
+                "phishing": 19232,
+                "legitimate": 27842,
+                "metrics": {
+                  "f1": 0.99333,
+                  "precision": 0.99895,
+                  "recall": 0.98778,
+                  "false_positive_rate": 0.00072,
+                  "balanced_accuracy": 0.99353,
+                  "pr_auc": 0.99703,
+                  "roc_auc": 0.99621,
+                  "confusion": {
+                    "tn": 27822,
+                    "fp": 20,
+                    "fn": 235,
+                    "tp": 18997
+                  }
+                },
+                "false_alarm_rate": 0.0007183391997701314
+              }
+            }
+          }
+        }
+      ],
+      "pooled": {
+        "Logistic regression \u00b7 baseline": {
+          "all": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99543,
+              "precision": 0.99946,
+              "recall": 0.99143,
+              "false_positive_rate": 0.0004,
+              "balanced_accuracy": 0.99552,
+              "pr_auc": 0.99863,
+              "roc_auc": 0.99828,
+              "confusion": {
+                "tn": 134796,
+                "fp": 54,
+                "fn": 861,
+                "tp": 99659
+              }
+            },
+            "false_alarm_rate": 0.00040044493882091214
+          },
+          "familiar": {
+            "rows": 0,
+            "phishing": 0,
+            "legitimate": 0,
+            "metrics": null,
+            "false_alarm_rate": null
+          },
+          "unfamiliar": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99543,
+              "precision": 0.99946,
+              "recall": 0.99143,
+              "false_positive_rate": 0.0004,
+              "balanced_accuracy": 0.99552,
+              "pr_auc": 0.99863,
+              "roc_auc": 0.99828,
+              "confusion": {
+                "tn": 134796,
+                "fp": 54,
+                "fn": 861,
+                "tp": 99659
+              }
+            },
+            "false_alarm_rate": 0.00040044493882091214
+          }
+        },
+        "Random forest \u00b7 baseline": {
+          "all": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99574,
+              "precision": 0.9987,
+              "recall": 0.9928,
+              "false_positive_rate": 0.00096,
+              "balanced_accuracy": 0.99592,
+              "pr_auc": 0.99803,
+              "roc_auc": 0.99741,
+              "confusion": {
+                "tn": 134720,
+                "fp": 130,
+                "fn": 724,
+                "tp": 99796
+              }
+            },
+            "false_alarm_rate": 0.00096403411197627
+          },
+          "familiar": {
+            "rows": 0,
+            "phishing": 0,
+            "legitimate": 0,
+            "metrics": null,
+            "false_alarm_rate": null
+          },
+          "unfamiliar": {
+            "rows": 235370,
+            "phishing": 100520,
+            "legitimate": 134850,
+            "metrics": {
+              "f1": 0.99574,
+              "precision": 0.9987,
+              "recall": 0.9928,
+              "false_positive_rate": 0.00096,
+              "balanced_accuracy": 0.99592,
+              "pr_auc": 0.99803,
+              "roc_auc": 0.99741,
+              "confusion": {
+                "tn": 134720,
+                "fp": 130,
+                "fn": 724,
+                "tp": 99796
+              }
+            },
+            "false_alarm_rate": 0.00096403411197627
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Previously inspected dataset; exploratory validation, not an independent new dataset.",
+    "Exact numeric equality does not prove duplicate websites; protocol comparisons change training and test partitions.",
+    "Groups use exact domains, not registrable domains, near-duplicates or chronological separation.",
+    "Pooled out-of-fold predictions come from different fitted models; folds are descriptive, not independent confidence intervals."
+  ]
+}

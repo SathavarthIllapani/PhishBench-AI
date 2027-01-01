@@ -113,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 31 automated tests with:
+Full outputs are in [`results/`](results/). Run the 36 automated tests with:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -192,6 +192,14 @@ There is a catch. In the address-only test, 46,945 test records had the same mea
 
 See the [full comparison and explanation](SHORTCUTS.md) and [saved results](results/shortcuts.json). These tests investigate one dataset. They cannot tell us how well a detector will handle future sites.
 
+## Phase 7 — Does the false-alarm pattern repeat?
+
+We divided PhiUSIIL into five group-separated folds so every record is tested exactly once per protocol. The two baseline address-only models were evaluated with full-feature grouping and stricter address-feature grouping.
+
+With full-feature grouping, the random forest falsely flagged **15 of 133,778** familiar legitimate records (0.011%) and **98 of 1,072** unfamiliar legitimate records (9.142%). The direction of the difference held in 5 of five folds. This expands the earlier exploratory result, but the subsets have different class mixes and are from the same dataset.
+
+See the [five-fold validation report](GROUP_VALIDATION.md) and [aggregate results](results/group_validation.json) for the stricter grouping experiment and caveats.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -211,6 +219,7 @@ See the [full comparison and explanation](SHORTCUTS.md) and [saved results](resu
 - [x] Dashboard and offline benchmark
 - [x] Dataset audit
 - [x] Duplicate-aware, domain-separated testing
+- [x] Five-fold group validation of false alarms
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
@@ -228,6 +237,8 @@ reliability.py       repeat training and resample test hosts
 RELIABILITY.md       Phase 5 results and reproduction guide
 shortcuts.py         feature removal and shuffling experiments
 SHORTCUTS.md         Phase 6 evidence and reproduction guide
+group_validation.py five-fold address familiarity evaluation
+GROUP_VALIDATION.md  Phase 7 findings and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports

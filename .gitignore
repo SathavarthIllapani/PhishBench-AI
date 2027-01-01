@@ -27,3 +27,4 @@ results/*.json
 !results/cross_dataset_host_only.json
 !results/reliability.json
 !results/shortcuts.json
+!results/group_validation.json
