@@ -256,6 +256,10 @@ The main finding is not that phishing detection is solved. It is that a model ca
 
 The [new overlap audit](DOMAIN_OVERLAP.md) groups related subdomains using an offline Public Suffix List and adds a bounded one-edit URL path/query screen. On 350,601 cleaned records, registrable-domain grouping removes another 15,007 PhiUSIIL source rows beyond exact-host exclusion; detected near links remove another 1,828. Combining these rules transitively with exact ten-feature fingerprints creates a giant component covering 89.45% of the combined data. The stricter protocol changes class balance substantially and is not automatically better. Only 5.35% of rows meet the narrow near-duplicate screen, so zero detected overlap does not imply zero near-duplicates. See the [aggregate report](results/domain_overlap.json).
 
+## Phase 16 — Frozen third-dataset validation (results pending)
+
+The [external validation protocol](EXTERNAL_VALIDATION_PROTOCOL.md) freezes the evaluation design before inspecting third-collection records. The [implementation guide](EXTERNAL_VALIDATION.md) covers Wangchuk's 2026 dataset, source-only fitting, disjoint target subsets and grouped uncertainty. Historical source pooling removed 595 repeated exact-URL records, retaining 350,006. The third dataset download was blocked in the research environment, so **no real third-dataset metrics are available yet**. Download the pinned release and run the evaluator to complete this phase.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -284,7 +288,8 @@ The [new overlap audit](DOMAIN_OVERLAP.md) groups related subdomains using an of
 - [x] Source-only component-class weighting mitigation comparison
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [x] Audit registrable domains and bounded lexical near-duplicates
-- [ ] Validate broader near-duplicate coverage and grouping on an independent dataset
+- [x] Implement a frozen third-collection evaluation and source-pooling audit
+- [ ] Run the real third-collection benchmark and validate broader near-duplicate coverage
 - [x] Test on a second dataset in both directions
 - [ ] Test on newer data collected independently
 - [x] Repeated cross-dataset runs and host-based uncertainty ranges
@@ -313,6 +318,9 @@ SIGNIFICANCE.md      Phase 11 interpretation and reproduction
 calibration.py       source-only probability calibration audit
 plot_calibration.py  optional aggregate reliability diagrams
 CALIBRATION.md       Phase 12 findings and reproduction
+external_validation.py  frozen third-collection evaluation
+EXTERNAL_VALIDATION_PROTOCOL.md  fixed evaluation plan
+EXTERNAL_VALIDATION.md  target acquisition and reproduction
 domain_overlap.py    registrable-domain and bounded near-duplicate audit
 DOMAIN_OVERLAP.md    Phase 15 findings and reproduction
 mitigation.py        source-only component-class weighting

@@ -35,3 +35,4 @@ results/*.json
 !results/calibration.json
 !results/mitigation.json
 !results/domain_overlap.json
+!results/external_validation_source_audit.json
