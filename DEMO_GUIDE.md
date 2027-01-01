@@ -46,6 +46,7 @@ python advanced_models.py --phiusiil "$PHI" --urlphish "$URL"
 python significance.py --phiusiil "$PHI" --urlphish "$URL"
 python calibration.py --phiusiil "$PHI" --urlphish "$URL"
 python mitigation.py --phiusiil "$PHI" --urlphish "$URL"
+python domain_overlap.py --phiusiil "$PHI" --urlphish "$URL" --benchmark --output results/domain_overlap_local.json
 ```
 
 Full runs can take substantial time and memory; execute individually and review outputs. Default arguments are documented via `--help` and the research notes. Re-running may replace saved aggregates; use `--output` for separate files when supported. Verify exact dataset versions, seed, package versions and split counts before comparing; small numerical differences across platforms may occur. Do not publish raw data or sensitive URL records.
@@ -60,6 +61,7 @@ Full runs can take substantial time and memory; execute individually and review 
 | Repeatability and feature shift | results/reliability.json; results/domain_shift.json |
 | Explanation and paired statistics | results/explanations.json; results/significance.json |
 | Confidence and weighting | results/calibration.json; results/mitigation.json |
+| Registrable-domain and bounded near-duplicate overlap | results/domain_overlap.json |
 
 ## Explain the terminology
 

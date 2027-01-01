@@ -34,3 +34,4 @@ results/*.json
 !results/significance.json
 !results/calibration.json
 !results/mitigation.json
+!results/domain_overlap.json

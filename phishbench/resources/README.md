@@ -1,0 +1,3 @@
+# Offline Public Suffix List snapshot
+
+The compressed Public Suffix List (PSL) is copied byte-for-byte from the Tcl cookiejar 0.2 distribution installed in the research execution environment. The original source header identifies https://publicsuffix.org/list/public_suffix_list.dat and retains the Mozilla Public License 2.0 notice (https://mozilla.org/MPL/2.0/). Both ICANN and PRIVATE rules are included. The original upstream publication date is not known. The experiment records the snapshot's SHA-256 and rule count. This bundled, reproducible snapshot is intentionally not refreshed at runtime.

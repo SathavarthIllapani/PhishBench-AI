@@ -252,6 +252,10 @@ See the [mitigation report](MITIGATION.md) and [aggregate results](results/mitig
 
 The main finding is not that phishing detection is solved. It is that a model can score extremely well inside one collection while performing poorly or confidently making mistakes on another. The completed studies and negative mitigation findings are summarized in the [working manuscript](MANUSCRIPT.md). The [demo and reproduction guide](DEMO_GUIDE.md) explains the project from scratch, and the [proposed supervised research extension](RESEARCH_PROPOSAL.md) outlines a fresh third-dataset study. These are working research materials, not a peer-reviewed publication or a claim of affiliation with any professor.
 
+## Phase 15 — Registrable-domain and near-duplicate overlap
+
+The [new overlap audit](DOMAIN_OVERLAP.md) groups related subdomains using an offline Public Suffix List and adds a bounded one-edit URL path/query screen. On 350,601 cleaned records, registrable-domain grouping removes another 15,007 PhiUSIIL source rows beyond exact-host exclusion; detected near links remove another 1,828. Combining these rules transitively with exact ten-feature fingerprints creates a giant component covering 89.45% of the combined data. The stricter protocol changes class balance substantially and is not automatically better. Only 5.35% of rows meet the narrow near-duplicate screen, so zero detected overlap does not imply zero near-duplicates. See the [aggregate report](results/domain_overlap.json).
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -261,7 +265,7 @@ The main finding is not that phishing detection is solved. It is that a model ca
 ## Limitations
 
 - Tested on two datasets. The cross-dataset experiment uses 10 URL measurements, while the original benchmark uses 47 features.
-- Related domains (such as subdomains of one site) and *near*-duplicates can still cross the split.
+- Earlier exact-host splits may share related domains and near-duplicates. Phase 15 audits registrable domains and detected near links, but has limited lexical coverage and no semantic duplicate guarantee.
 - No testing over time or against attackers. Phase 5 intervals cover resampling exact test hosts for one fitted model at a time.
 - Bias mitigation uses class and component-class weighting and remains exploratory; no claim of general bias removal.
 - This is a research prototype, **not** a security product, and it does not claim a new method.
@@ -279,7 +283,8 @@ The main finding is not that phishing detection is solved. It is that a model ca
 - [x] Source-only confidence calibration and reliability audit
 - [x] Source-only component-class weighting mitigation comparison
 - [x] Test potential shortcuts by removing and shuffling feature groups
-- [ ] Separate by registrable domain and near-duplicates
+- [x] Audit registrable domains and bounded lexical near-duplicates
+- [ ] Validate broader near-duplicate coverage and grouping on an independent dataset
 - [x] Test on a second dataset in both directions
 - [ ] Test on newer data collected independently
 - [x] Repeated cross-dataset runs and host-based uncertainty ranges
@@ -308,6 +313,8 @@ SIGNIFICANCE.md      Phase 11 interpretation and reproduction
 calibration.py       source-only probability calibration audit
 plot_calibration.py  optional aggregate reliability diagrams
 CALIBRATION.md       Phase 12 findings and reproduction
+domain_overlap.py    registrable-domain and bounded near-duplicate audit
+DOMAIN_OVERLAP.md    Phase 15 findings and reproduction
 mitigation.py        source-only component-class weighting
 MITIGATION.md        Phase 13 findings and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)

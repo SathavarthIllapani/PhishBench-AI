@@ -1,0 +1,517 @@
+{
+  "schema_version": "domain-overlap-v1",
+  "seed": 42,
+  "psl": {
+    "compressed_sha256": "22b8b49a17178863832dbbb646946b38f0f879cb1cd5cb3e7490e62a055fc623",
+    "exact_rules": 8714,
+    "wildcard_rules": 65,
+    "exception_rules": 8,
+    "private_rules_included": true,
+    "source": "Bundled offline PSL snapshot; original publication date unknown."
+  },
+  "features": [
+    "url_length",
+    "host_length",
+    "letter_count",
+    "digit_count",
+    "other_char_count",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "has_https",
+    "host_dot_count"
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "datasets": {
+    "phiusiil": {
+      "raw_rows": 235795,
+      "raw_label_counts": {
+        "1": 134850,
+        "0": 100945
+      },
+      "original_phishing_label": 0,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 425,
+      "invalid_records_removed": 0,
+      "clean_rows": 235370,
+      "phishing_rows": 100520,
+      "legitimate_rows": 134850,
+      "distinct_exact_hosts": 220077,
+      "input_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "urlphish": {
+      "raw_rows": 116600,
+      "raw_label_counts": {
+        "0": 100000,
+        "1": 16600
+      },
+      "original_phishing_label": 1,
+      "blank_records_removed": 0,
+      "conflicting_url_records_removed": 0,
+      "exact_url_duplicates_removed": 1369,
+      "invalid_records_removed": 0,
+      "clean_rows": 115231,
+      "phishing_rows": 16590,
+      "legitimate_rows": 98641,
+      "distinct_exact_hosts": 103005,
+      "input_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    }
+  },
+  "benchmark_requested": true,
+  "limitations": [
+    "PSL snapshot includes private suffixes but may be stale; unclassified hosts remain exact.",
+    "Near links are defined only for eligible host-independent path/query strings, including exact payload equality and edit distance at most one; this is not page-content similarity or a phishing-campaign identifier.",
+    "Oversized candidate buckets are skipped for approximate matching; zero crossing means zero detected links only.",
+    "Transitive grouping may merge unrelated records; exact coarse numeric fingerprints are not website identity. Shared domain/feature evidence within either collection can connect source rows indirectly to target components.",
+    "Near-link counts count representative graph edges, not all possible pairs; changing the split changes these counts. The combined split is illustrative and not class- or row-stratified.",
+    "Target covariates influence component construction; target labels are used only for reporting and evaluation; these are previously inspected datasets."
+  ],
+  "near_duplicate_audit": {
+    "domain_status_rows": {
+      "registrable": 349770,
+      "suffix-only": 207,
+      "ip": 619,
+      "unknown": 5
+    },
+    "eligible_rows": 18761,
+    "ineligible_rows": 331840,
+    "distinct_eligible_payloads": 15942,
+    "exact_payload_links": 2819,
+    "one_edit_links": 733,
+    "anchor_buckets": 22245,
+    "skipped_oversized_buckets": 9,
+    "distinct_payloads_touching_skipped_bucket": 2413,
+    "rows_touching_skipped_bucket": 2461,
+    "candidate_checks_including_repeated_anchors": 32079,
+    "minimum_payload_length": 32,
+    "maximum_payload_length": 256,
+    "anchor_characters": 16,
+    "max_distinct_payloads_per_bucket": 128,
+    "detected_links_between_original_collections": 0
+  },
+  "protocols": {
+    "exact-host": {
+      "components": 316888,
+      "largest_component_rows": 1817,
+      "directions": [
+        {
+          "train_rows": 226364,
+          "test_rows": 115231,
+          "train_phishing": 97628,
+          "test_phishing": 16590,
+          "train_legitimate": 128736,
+          "test_legitimate": 98641,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 1377,
+          "test_rows_matching_train_feature_fingerprint": 81083,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "PhiUSIIL \u2192 URL-Phish",
+          "original_source_rows": 235370,
+          "source_rows_removed": 9006,
+          "models": [],
+          "fit_status": "audit only"
+        },
+        {
+          "train_rows": 103478,
+          "test_rows": 235370,
+          "train_phishing": 12641,
+          "test_phishing": 100520,
+          "train_legitimate": 90837,
+          "test_legitimate": 134850,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 1511,
+          "test_rows_matching_train_feature_fingerprint": 190265,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "URL-Phish \u2192 PhiUSIIL",
+          "original_source_rows": 115231,
+          "source_rows_removed": 11753,
+          "models": [],
+          "fit_status": "audit only"
+        }
+      ],
+      "within_combined": {
+        "train_rows": 260444,
+        "test_rows": 90157,
+        "train_phishing": 85035,
+        "test_phishing": 32075,
+        "train_legitimate": 175409,
+        "test_legitimate": 58082,
+        "shared_exact_hosts": 0,
+        "shared_registrable_keys": 3187,
+        "test_rows_matching_train_feature_fingerprint": 78767,
+        "cross_partition_detected_near_links": 968,
+        "shared_components": 0
+      }
+    },
+    "registrable": {
+      "components": 278429,
+      "largest_component_rows": 3192,
+      "directions": [
+        {
+          "train_rows": 211357,
+          "test_rows": 115231,
+          "train_phishing": 85687,
+          "test_phishing": 16590,
+          "train_legitimate": 125670,
+          "test_legitimate": 98641,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 80395,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "PhiUSIIL \u2192 URL-Phish",
+          "original_source_rows": 235370,
+          "source_rows_removed": 24013,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.26431,
+              "precision": 0.15262,
+              "recall": 0.98535,
+              "false_positive_rate": 0.9201,
+              "balanced_accuracy": 0.53262,
+              "pr_auc": 0.24029,
+              "roc_auc": 0.6382,
+              "confusion": {
+                "tn": 7881,
+                "fp": 90760,
+                "fn": 243,
+                "tp": 16347
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.26161,
+              "precision": 0.1508,
+              "recall": 0.98662,
+              "false_positive_rate": 0.93444,
+              "balanced_accuracy": 0.52609,
+              "pr_auc": 0.14521,
+              "roc_auc": 0.50809,
+              "confusion": {
+                "tn": 6467,
+                "fp": 92174,
+                "fn": 222,
+                "tp": 16368
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        },
+        {
+          "train_rows": 93244,
+          "test_rows": 235370,
+          "train_phishing": 7158,
+          "test_phishing": 100520,
+          "train_legitimate": 86086,
+          "test_legitimate": 134850,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 183190,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "URL-Phish \u2192 PhiUSIIL",
+          "original_source_rows": 115231,
+          "source_rows_removed": 21987,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.4411,
+              "precision": 0.99814,
+              "recall": 0.28311,
+              "false_positive_rate": 0.00039,
+              "balanced_accuracy": 0.64136,
+              "pr_auc": 0.684,
+              "roc_auc": 0.55169,
+              "confusion": {
+                "tn": 134797,
+                "fp": 53,
+                "fn": 72062,
+                "tp": 28458
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.57045,
+              "precision": 0.99665,
+              "recall": 0.39958,
+              "false_positive_rate": 0.001,
+              "balanced_accuracy": 0.69929,
+              "pr_auc": 0.78689,
+              "roc_auc": 0.72521,
+              "confusion": {
+                "tn": 134715,
+                "fp": 135,
+                "fn": 60354,
+                "tp": 40166
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        }
+      ],
+      "within_combined": {
+        "train_rows": 259884,
+        "test_rows": 90717,
+        "train_phishing": 84710,
+        "test_phishing": 32400,
+        "train_legitimate": 175174,
+        "test_legitimate": 58317,
+        "shared_exact_hosts": 0,
+        "shared_registrable_keys": 0,
+        "test_rows_matching_train_feature_fingerprint": 78509,
+        "cross_partition_detected_near_links": 1250,
+        "shared_components": 0
+      }
+    },
+    "registrable-near": {
+      "components": 277787,
+      "largest_component_rows": 3851,
+      "directions": [
+        {
+          "train_rows": 209529,
+          "test_rows": 115231,
+          "train_phishing": 83860,
+          "test_phishing": 16590,
+          "train_legitimate": 125669,
+          "test_legitimate": 98641,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 80391,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "PhiUSIIL \u2192 URL-Phish",
+          "original_source_rows": 235370,
+          "source_rows_removed": 25841,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.26427,
+              "precision": 0.1526,
+              "recall": 0.98517,
+              "false_positive_rate": 0.9201,
+              "balanced_accuracy": 0.53253,
+              "pr_auc": 0.23764,
+              "roc_auc": 0.63385,
+              "confusion": {
+                "tn": 7881,
+                "fp": 90760,
+                "fn": 246,
+                "tp": 16344
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.26161,
+              "precision": 0.1508,
+              "recall": 0.98662,
+              "false_positive_rate": 0.93443,
+              "balanced_accuracy": 0.52609,
+              "pr_auc": 0.1382,
+              "roc_auc": 0.47908,
+              "confusion": {
+                "tn": 6468,
+                "fp": 92173,
+                "fn": 222,
+                "tp": 16368
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        },
+        {
+          "train_rows": 93034,
+          "test_rows": 235370,
+          "train_phishing": 6948,
+          "test_phishing": 100520,
+          "train_legitimate": 86086,
+          "test_legitimate": 134850,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 183189,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "URL-Phish \u2192 PhiUSIIL",
+          "original_source_rows": 115231,
+          "source_rows_removed": 22197,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.44136,
+              "precision": 0.99755,
+              "recall": 0.28337,
+              "false_positive_rate": 0.00052,
+              "balanced_accuracy": 0.64142,
+              "pr_auc": 0.68672,
+              "roc_auc": 0.56051,
+              "confusion": {
+                "tn": 134780,
+                "fp": 70,
+                "fn": 72036,
+                "tp": 28484
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.57263,
+              "precision": 0.99586,
+              "recall": 0.40185,
+              "false_positive_rate": 0.00125,
+              "balanced_accuracy": 0.7003,
+              "pr_auc": 0.78952,
+              "roc_auc": 0.73061,
+              "confusion": {
+                "tn": 134682,
+                "fp": 168,
+                "fn": 60126,
+                "tp": 40394
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        }
+      ],
+      "within_combined": {
+        "train_rows": 262868,
+        "test_rows": 87733,
+        "train_phishing": 87765,
+        "test_phishing": 29345,
+        "train_legitimate": 175103,
+        "test_legitimate": 58388,
+        "shared_exact_hosts": 0,
+        "shared_registrable_keys": 0,
+        "test_rows_matching_train_feature_fingerprint": 74688,
+        "cross_partition_detected_near_links": 0,
+        "shared_components": 0
+      }
+    },
+    "registrable-near-feature": {
+      "components": 14837,
+      "largest_component_rows": 313620,
+      "directions": [
+        {
+          "train_rows": 19819,
+          "test_rows": 115231,
+          "train_phishing": 19146,
+          "test_phishing": 16590,
+          "train_legitimate": 673,
+          "test_legitimate": 98641,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 0,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "PhiUSIIL \u2192 URL-Phish",
+          "original_source_rows": 235370,
+          "source_rows_removed": 215551,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.28658,
+              "precision": 0.16797,
+              "recall": 0.97517,
+              "false_positive_rate": 0.81239,
+              "balanced_accuracy": 0.58139,
+              "pr_auc": 0.26113,
+              "roc_auc": 0.51453,
+              "confusion": {
+                "tn": 18506,
+                "fp": 80135,
+                "fn": 412,
+                "tp": 16178
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.26147,
+              "precision": 0.15071,
+              "recall": 0.98644,
+              "false_positive_rate": 0.93493,
+              "balanced_accuracy": 0.52576,
+              "pr_auc": 0.14861,
+              "roc_auc": 0.52349,
+              "confusion": {
+                "tn": 6419,
+                "fp": 92222,
+                "fn": 225,
+                "tp": 16365
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        },
+        {
+          "train_rows": 8998,
+          "test_rows": 235370,
+          "train_phishing": 2832,
+          "test_phishing": 100520,
+          "train_legitimate": 6166,
+          "test_legitimate": 134850,
+          "shared_exact_hosts": 0,
+          "shared_registrable_keys": 0,
+          "test_rows_matching_train_feature_fingerprint": 0,
+          "cross_partition_detected_near_links": 0,
+          "shared_components": 0,
+          "direction": "URL-Phish \u2192 PhiUSIIL",
+          "original_source_rows": 115231,
+          "source_rows_removed": 106233,
+          "models": [
+            {
+              "name": "Logistic regression \u00b7 baseline",
+              "f1": 0.5199,
+              "precision": 0.6744,
+              "recall": 0.42299,
+              "false_positive_rate": 0.15223,
+              "balanced_accuracy": 0.63538,
+              "pr_auc": 0.62372,
+              "roc_auc": 0.48963,
+              "confusion": {
+                "tn": 114322,
+                "fp": 20528,
+                "fn": 58001,
+                "tp": 42519
+              }
+            },
+            {
+              "name": "Random forest \u00b7 baseline",
+              "f1": 0.5682,
+              "precision": 0.98768,
+              "recall": 0.39882,
+              "false_positive_rate": 0.00371,
+              "balanced_accuracy": 0.69755,
+              "pr_auc": 0.70411,
+              "roc_auc": 0.65919,
+              "confusion": {
+                "tn": 134350,
+                "fp": 500,
+                "fn": 60431,
+                "tp": 40089
+              }
+            }
+          ],
+          "fit_status": "two fixed baseline models"
+        }
+      ],
+      "within_combined": {
+        "train_rows": 341643,
+        "test_rows": 8958,
+        "train_phishing": 110324,
+        "test_phishing": 6786,
+        "train_legitimate": 231319,
+        "test_legitimate": 2172,
+        "shared_exact_hosts": 0,
+        "shared_registrable_keys": 0,
+        "test_rows_matching_train_feature_fingerprint": 0,
+        "cross_partition_detected_near_links": 0,
+        "shared_components": 0
+      }
+    }
+  }
+}
