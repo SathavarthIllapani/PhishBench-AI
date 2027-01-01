@@ -113,7 +113,7 @@ python duplicate_aware.py "data/phiusiil+phishing+url+dataset.zip"
 
 On Windows without an activated environment, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-Full outputs are in [`results/`](results/). Run the 62 automated tests with (two checks require the optional advanced dependencies):
+Full outputs are in [`results/`](results/). Run the 69 automated tests with (two checks require the optional advanced dependencies):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -232,6 +232,14 @@ All eight model configurations are compared in pairs on identical target records
 
 See the [statistical comparison](SIGNIFICANCE.md) and [aggregate report](results/significance.json). These tests condition on fixed fitted models and assume independent exchangeability across exact hosts; they do not establish performance on future websites or remove uncertainty from training randomness.
 
+## Phase 12 — Can we trust the detector's confidence?
+
+We held back one source-only fold using exact-host and identical-feature connected components. Each of eight classifier setups was trained on the other four folds, then a sigmoid calibration map was fitted on the held-back source labels. Raw probabilities and calibrated probabilities are evaluated on the same external target records, without tuning on target labels.
+
+Source calibration decreased target Brier score in only 9 of 24 probability-producing comparisons and increased it in 15. For weighted XGBoost trained on PhiUSIIL and tested on URL-Phish under host-only exclusion, 92,314 of 114,990 raw high-confidence predictions were wrong (80.28%). Calibrating on source labels did not resolve this. These are descriptive single-seed estimates, not deployment probabilities.
+
+See the [calibration report](CALIBRATION.md), [aggregate results](results/calibration.json), and [reliability diagram](results/calibration_reliability.svg). Source-side calibration may not transfer to a different collection, and the SVM margin is not a probability before calibration.
+
 ## Design choices
 
 - **Three columns removed** (`URLSimilarityIndex`, `TLDLegitimateProb`, `URLCharProb`) because it is unclear how they were calculated, so they might leak the answer. 47 numeric features remain for the first two real-data experiments.
@@ -256,6 +264,7 @@ See the [statistical comparison](SIGNIFICANCE.md) and [aggregate report](results
 - [x] Exact finite-background Shapley explanation comparison
 - [x] XGBoost and approximate RBF SVM cross-dataset comparison
 - [x] Paired host-cluster statistics and multiple-testing correction
+- [x] Source-only confidence calibration and reliability audit
 - [x] Test potential shortcuts by removing and shuffling feature groups
 - [ ] Separate by registrable domain and near-duplicates
 - [x] Test on a second dataset in both directions
@@ -283,6 +292,9 @@ advanced_models.py   boosting and approximate nonlinear SVM
 ADVANCED_MODELS.md   Phase 10 cross-dataset comparison
 significance.py      paired host-level statistical tests
 SIGNIFICANCE.md      Phase 11 interpretation and reproduction
+calibration.py       source-only probability calibration audit
+plot_calibration.py  optional aggregate reliability diagrams
+CALIBRATION.md       Phase 12 findings and reproduction
 app.py, static/      web dashboard (FastAPI + HTML/JS)
 tests/               automated checks
 results/             saved experiment reports
